@@ -1,0 +1,64 @@
+:root {
+  /* Brand Core & Surfaces */
+  --entrekia-midnight-ink: #111A2B;
+  --entrekia-brand-navy: #08294B;
+  --entrekia-brand-navy-mid: #06315A;
+  --entrekia-brand-navy-deep: #033B6C;
+  --entrekia-navy-glass: #153C63;
+  --entrekia-dark-slate-text: #9FB0C7;
+
+  /* Action & Accent */
+  --entrekia-brand-blue: #0065CA;
+  --entrekia-brand-blue-hover: #1673D1;
+  --entrekia-brand-cyan: #11A1E8;
+  --entrekia-gradient-mid: #0371D0;
+  --entrekia-gradient-end: #437EEA;
+  --entrekia-brand-orange: #F36A13;
+  --entrekia-brand-orange-hover: #EB5C0D;
+  --entrekia-brand-amber: #F5A158;
+
+  /* Semantic Status & Tints */
+  --entrekia-coral-danger: #DD4C4C;
+  --entrekia-mint-surface: #EBFCF4;
+  --entrekia-mint-ink: #0F766E;
+  --entrekia-mint-border: #A7F3D0;
+  --entrekia-emerald-ink: #1D5743;
+  --entrekia-ice-surface: #F0F7FF;
+  --entrekia-cream-surface: #FEF5EC;
+
+  /* Neutrals */
+  --entrekia-surface: #FFFFFF;
+  --entrekia-surface-subtle: #F8FAFC;
+  --entrekia-surface-muted: #F1F5F9;
+  --entrekia-outline: #E2E8F0;
+  --entrekia-outline-strong: #CBD5E1;
+  --entrekia-slate-body: #334155;
+  --entrekia-slate-muted: #475569;
+  --entrekia-slate-subtle: #64748B;
+
+  /* Gradients */
+  --entrekia-gradient-headline: linear-gradient(90deg, #0371D0 0%, #11A1E8 50%, #437EEA 100%);
+  --entrekia-gradient-navy: linear-gradient(90deg, #08294B 0%, #06315A 50%, #033B6C 100%);
+  --entrekia-gradient-navy-cta: linear-gradient(90deg, #08294B 0%, #033B6C 100%);
+
+  /* Elevation */
+  --entrekia-shadow-cta: 0 8px 20px -4px rgba(243, 106, 19, 0.35);
+  --entrekia-shadow-cta-lg: 0 10px 24px -6px rgba(243, 106, 19, 0.42);
+  --entrekia-shadow-card: 0 12px 30px rgba(17, 26, 43, 0.08);
+  --entrekia-shadow-elevated: 0 18px 40px -12px rgba(17, 26, 43, 0.14);
+  --entrekia-shadow-hero-media: 0 24px 60px -15px rgba(17, 26, 43, 0.14);
+  --entrekia-shadow-dark-card: 0 18px 40px rgba(0, 0, 0, 0.28);
+
+  /* Radii */
+  --entrekia-radius-sm: 6px;
+  --entrekia-radius-default: 8px;
+  --entrekia-radius-md: 12px;
+  --entrekia-radius-lg: 16px;
+  --entrekia-radius-full: 9999px;
+
+  /* Motion */
+  --entrekia-duration-state: 150ms;
+  --entrekia-duration-enter: 240ms;
+  --entrekia-ease-state: ease-out;
+  --entrekia-ease-enter: cubic-bezier(0.2, 0, 0, 1);
+}

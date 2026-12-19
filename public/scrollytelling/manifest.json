@@ -1,0 +1,12 @@
+{
+  "totalFrames": 99,
+  "width": 1280,
+  "height": 720,
+  "fps": 10,
+  "durationSeconds": 9.87,
+  "clipBoundaries": {
+    "scene1End": 0.2616,
+    "scene2End": 0.6245,
+    "scene3End": 1
+  }
+}

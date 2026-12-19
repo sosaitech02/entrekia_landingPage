@@ -1,0 +1,142 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+
+@theme inline {
+  /* Official ENTREKIA Palette */
+  --color-midnight-ink: var(--entrekia-midnight-ink);
+  --color-brand-navy: var(--entrekia-brand-navy);
+  --color-brand-navy-mid: var(--entrekia-brand-navy-mid);
+  --color-brand-navy-deep: var(--entrekia-brand-navy-deep);
+  --color-navy-glass: var(--entrekia-navy-glass);
+  --color-dark-slate-text: var(--entrekia-dark-slate-text);
+
+  --color-brand-blue: var(--entrekia-brand-blue);
+  --color-brand-blue-hover: var(--entrekia-brand-blue-hover);
+  --color-brand-cyan: var(--entrekia-brand-cyan);
+  --color-gradient-mid: var(--entrekia-gradient-mid);
+  --color-gradient-end: var(--entrekia-gradient-end);
+
+  --color-brand-orange: var(--entrekia-brand-orange);
+  --color-brand-orange-hover: var(--entrekia-brand-orange-hover);
+  --color-brand-amber: var(--entrekia-brand-amber);
+
+  --color-coral-danger: var(--entrekia-coral-danger);
+  --color-mint-surface: var(--entrekia-mint-surface);
+  --color-mint-ink: var(--entrekia-mint-ink);
+  --color-mint-border: var(--entrekia-mint-border);
+  --color-emerald-ink: var(--entrekia-emerald-ink);
+  --color-ice-surface: var(--entrekia-ice-surface);
+  --color-cream-surface: var(--entrekia-cream-surface);
+
+  --color-surface: var(--entrekia-surface);
+  --color-surface-subtle: var(--entrekia-surface-subtle);
+  --color-surface-muted: var(--entrekia-surface-muted);
+  --color-outline: var(--entrekia-outline);
+  --color-outline-strong: var(--entrekia-outline-strong);
+  --color-slate-body: var(--entrekia-slate-body);
+  --color-slate-muted: var(--entrekia-slate-muted);
+  --color-slate-subtle: var(--entrekia-slate-subtle);
+
+  /* Typography */
+  --font-display: var(--font-manrope), "Manrope", system-ui, sans-serif;
+  --font-sans: var(--font-inter), "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Elevation */
+  --shadow-cta: var(--entrekia-shadow-cta);
+  --shadow-cta-lg: var(--entrekia-shadow-cta-lg);
+  --shadow-card: var(--entrekia-shadow-card);
+  --shadow-elevated: var(--entrekia-shadow-elevated);
+  --shadow-hero-media: var(--entrekia-shadow-hero-media);
+  --shadow-dark-card: var(--entrekia-shadow-dark-card);
+
+  /* Radii */
+  --radius-sm: var(--entrekia-radius-sm);
+  --radius-md: var(--entrekia-radius-md);
+  --radius-lg: var(--entrekia-radius-lg);
+}
+
+@layer base {
+  html {
+    background-color: var(--entrekia-surface);
+    color: var(--entrekia-midnight-ink);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--entrekia-surface);
+    color: var(--entrekia-midnight-ink);
+    font-family: var(--font-inter), "Inter", system-ui, -apple-system, sans-serif;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-manrope), "Manrope", system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  code,
+  kbd,
+  pre,
+  .font-mono {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.text-gradient-entrekia {
+  background-image: var(--entrekia-gradient-headline);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bg-gradient-entrekia-navy {
+  background-image: var(--entrekia-gradient-navy);
+}
+
+/* Custom Range Slider (TimeCalculator) */
+input[type="range"].entrekia-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  border-radius: 9999px;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].entrekia-slider:focus-visible {
+  outline: 2px solid #0065ca;
+  outline-offset: 4px;
+}
+
+input[type="range"].entrekia-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: #0065ca;
+  border: 3px solid #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 101, 202, 0.38);
+  cursor: pointer;
+  transition: transform 150ms ease-out;
+}
+
+input[type="range"].entrekia-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.08);
+}
+
+input[type="range"].entrekia-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: #0065ca;
+  border: 3px solid #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 101, 202, 0.38);
+  cursor: pointer;
+  transition: transform 150ms ease-out;
+}
