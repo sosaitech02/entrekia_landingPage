@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "check:i18n": "node scripts/check-i18n.mjs",
     "build:frames": "node scripts/build-scrollytelling.mjs"
   },
   "dependencies": {
@@ -15,6 +16,7 @@
     "lenis": "^1.3.32",
     "lucide-react": "^1.94.0",
     "next": "16.5.3",
+    "next-intl": "^4.17.4",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "tailwind-merge": "^3.7.3"
