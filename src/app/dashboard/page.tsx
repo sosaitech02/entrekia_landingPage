@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { EntrekiaLogo } from "@/components/brand/EntrekiaLogo";
 import { buttonVariants } from "@/components/ui/Button";
+import { SmoothAnchorLink } from "@/components/ui/SmoothAnchorLink";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { TrackingCode } from "@/components/ui/TrackingCode";
 import {
@@ -61,18 +62,18 @@ export default function DashboardPage() {
 
   return (
     <div className="flex min-h-screen flex-col bg-surface-subtle text-midnight-ink">
-      {/* Barra superior Navy */}
-      <header className="bg-brand-navy text-white">
-        <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-4 px-5 sm:px-8">
+      {/* Barra superior unificada */}
+      <header className="sticky top-0 z-50 w-full border-b border-outline bg-white/95 backdrop-blur-md">
+        <div className="relative mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-4">
-            <Link
+            <SmoothAnchorLink
               href="/"
-              aria-label="ENTREKIA Inicio"
-              className="rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-amber"
+              ariaLabel="ENTREKIA — Ir al inicio"
+              className="shrink-0 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2"
             >
-              <EntrekiaLogo variant="dark" size="sm" showWordmark />
-            </Link>
-            <span className="hidden rounded-full border border-white/20 bg-white/10 px-3 py-1 font-mono text-[11px] font-semibold text-brand-amber sm:inline-flex">
+              <EntrekiaLogo variant="light" size="md" showWordmark />
+            </SmoothAnchorLink>
+            <span className="hidden rounded-full bg-cream-surface px-3 py-1 font-mono text-[11px] font-semibold text-brand-orange sm:inline-flex">
               Fase Piloto · Multi-Empresa
             </span>
           </div>
@@ -81,7 +82,7 @@ export default function DashboardPage() {
             <Link
               href="/"
               className={buttonVariants({
-                variant: "dark-outline",
+                variant: "ghost",
                 size: "sm",
                 className: "hidden sm:inline-flex",
               })}

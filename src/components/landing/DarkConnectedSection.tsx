@@ -63,6 +63,14 @@ const CONNECTED_PILLARS: ConnectedPillar[] = [
   },
 ];
 
+const COMPATIBILITY_CHIPS = [
+  "WhatsApp Business API (Meta)",
+  "Exportación PDF y Excel",
+  "Lectores QR / Cámara móvil",
+  "Roles y Auditoría",
+  "Respaldo en la Nube",
+] as const;
+
 export function DarkConnectedSection() {
   return (
     <section
@@ -160,6 +168,21 @@ export function DarkConnectedSection() {
         <p className="text-center font-sans text-[15px] font-semibold text-white">
           Escala desde 1 oficina hasta múltiples sucursales sin cambiar de sistema.
         </p>
+
+        {/* Compatibilidad Técnica Real */}
+        <div
+          aria-label="Compatibilidad técnica real de ENTREKIA"
+          className="mt-7 flex flex-wrap items-center justify-center gap-2.5"
+        >
+          {COMPATIBILITY_CHIPS.map((chip) => (
+            <span
+              key={chip}
+              className="inline-flex items-center rounded-full border border-white/15 bg-white/8 px-3.5 py-1.5 font-mono text-[11.5px] font-medium text-outline-strong backdrop-blur-xs"
+            >
+              {chip}
+            </span>
+          ))}
+        </div>
       </div>
     </section>
   );

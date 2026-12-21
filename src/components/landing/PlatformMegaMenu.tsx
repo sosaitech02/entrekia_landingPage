@@ -1,0 +1,303 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import {
+  ArrowRight,
+  BarChart3,
+  ChevronDown,
+  ClipboardList,
+  MapPin,
+  MessageCircle,
+  Package,
+  QrCode,
+  ShieldAlert,
+  ShieldCheck,
+  Sparkles,
+  Truck,
+  Upload,
+  Wallet,
+  type LucideIcon,
+} from "lucide-react";
+import { SmoothAnchorLink } from "@/components/ui/SmoothAnchorLink";
+import { cn } from "@/lib/cn";
+import {
+  PLATFORM_CATEGORIES,
+  type PlatformCategoryId,
+  type PlatformIconName,
+} from "@/data/platform-nav";
+
+const ICON_MAP: Record<PlatformIconName, LucideIcon> = {
+  package: Package,
+  clipboard: ClipboardList,
+  "shield-alert": ShieldAlert,
+  "shield-check": ShieldCheck,
+  "qr-code": QrCode,
+  "message-circle": MessageCircle,
+  "map-pin": MapPin,
+  truck: Truck,
+  wallet: Wallet,
+  "bar-chart": BarChart3,
+  upload: Upload,
+  sparkles: Sparkles,
+};
+
+const HOVER_CLOSE_DELAY_MS = 120;
+
+export interface PlatformMegaMenuProps {
+  isActive?: boolean;
+}
+
+export function PlatformMegaMenu({ isActive = false }: PlatformMegaMenuProps) {
+  const [open, setOpen] = useState(false);
+  const [activeCategoryId, setActiveCategoryId] =
+    useState<PlatformCategoryId>("operacion");
+
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
+  const closeTimerRef = useRef<number | null>(null);
+
+  const clearCloseTimer = useCallback(() => {
+    if (closeTimerRef.current !== null) {
+      window.clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+  }, []);
+
+  const openMenu = useCallback(() => {
+    clearCloseTimer();
+    setOpen(true);
+  }, [clearCloseTimer]);
+
+  const scheduleClose = useCallback(() => {
+    clearCloseTimer();
+    closeTimerRef.current = window.setTimeout(() => {
+      setOpen(false);
+    }, HOVER_CLOSE_DELAY_MS);
+  }, [clearCloseTimer]);
+
+  const closeImmediately = useCallback(() => {
+    clearCloseTimer();
+    setOpen(false);
+  }, [clearCloseTimer]);
+
+  useEffect(() => {
+    return () => clearCloseTimer();
+  }, [clearCloseTimer]);
+
+  useEffect(() => {
+    if (!open) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeImmediately();
+        triggerRef.current?.focus();
+      }
+    };
+
+    const handlePointerDown = (event: PointerEvent) => {
+      const target = event.target as Node | null;
+      if (containerRef.current && target && !containerRef.current.contains(target)) {
+        closeImmediately();
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    document.addEventListener("pointerdown", handlePointerDown);
+
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("pointerdown", handlePointerDown);
+    };
+  }, [open, closeImmediately]);
+
+  const activeCategory =
+    PLATFORM_CATEGORIES.find((cat) => cat.id === activeCategoryId) ??
+    PLATFORM_CATEGORIES[0];
+
+  return (
+    <div
+      ref={containerRef}
+      className="relative"
+      onMouseEnter={openMenu}
+      onMouseLeave={scheduleClose}
+    >
+      <button
+        ref={triggerRef}
+        type="button"
+        aria-expanded={open}
+        aria-controls="platform-mega-menu"
+        aria-haspopup="true"
+        onClick={() => (open ? closeImmediately() : openMenu())}
+        className={cn(
+          "relative inline-flex items-center gap-1 whitespace-nowrap rounded px-1.5 py-1 font-sans text-[14px] font-medium transition-colors duration-150 ease-out cursor-pointer",
+          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2",
+          open || isActive
+            ? "text-[#0065CA]"
+            : "text-slate-muted hover:text-midnight-ink"
+        )}
+      >
+        <span>Plataforma</span>
+        <ChevronDown
+          aria-hidden="true"
+          className={cn(
+            "h-4 w-4 transition-transform duration-150 ease-out",
+            open && "rotate-180 text-[#0065CA]",
+            isActive && "text-[#0065CA]"
+          )}
+        />
+        {isActive && (
+          <span
+            aria-hidden="true"
+            className="absolute inset-x-1.5 -bottom-[17px] h-[2px] rounded-full bg-[#0065CA]"
+          />
+        )}
+      </button>
+
+      {/* Lazy-mounted panel: 0 DOM nodes in initial SSR HTML */}
+      {open && (
+        <div
+          id="platform-mega-menu"
+          role="region"
+          aria-label="Módulos de la plataforma ENTREKIA"
+          onMouseEnter={openMenu}
+          onMouseLeave={scheduleClose}
+          className="fixed left-1/2 top-16 z-50 w-[min(96vw,1060px)] -translate-x-1/2 pt-2.5"
+        >
+          <div className="grid grid-cols-[240px_1fr_275px] overflow-hidden rounded-2xl border border-[#E2E8F0] bg-surface shadow-2xl">
+            {/* Columna Izquierda: 3 Categorías + Pie fijo */}
+            <div className="flex flex-col justify-between border-r border-outline bg-surface-subtle/75 p-4">
+              <div>
+                <p className="mb-2.5 px-2.5 font-sans text-[11px] font-bold uppercase tracking-[0.08em] text-slate-subtle">
+                  Categorías
+                </p>
+                <div className="flex flex-col gap-1" role="tablist" aria-label="Categorías de plataforma">
+                  {PLATFORM_CATEGORIES.map((category) => {
+                    const isActive = category.id === activeCategory.id;
+                    return (
+                      <button
+                        key={category.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={isActive}
+                        onMouseEnter={() => setActiveCategoryId(category.id)}
+                        onFocus={() => setActiveCategoryId(category.id)}
+                        onClick={() => setActiveCategoryId(category.id)}
+                        className={cn(
+                          "w-full rounded-lg border-l-2 px-3 py-2.5 text-left transition-colors duration-150 cursor-pointer",
+                          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue",
+                          isActive
+                            ? "border-l-[#0065CA] bg-surface text-brand-blue shadow-xs"
+                            : "border-l-transparent text-midnight-ink hover:bg-surface/70"
+                        )}
+                      >
+                        <span className="block font-display text-[13.5px] font-bold leading-snug">
+                          {category.label}
+                        </span>
+                        <span className="mt-0.5 block font-sans text-[11.5px] leading-snug text-slate-subtle">
+                          {category.subtitle}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="mt-4 border-t border-outline pt-3">
+                <SmoothAnchorLink
+                  href="/#funcionalidades"
+                  onNavigate={closeImmediately}
+                  className="inline-flex items-center gap-1.5 rounded px-2 py-1 font-sans text-[13px] font-semibold text-brand-blue transition-colors hover:text-brand-blue-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue"
+                >
+                  <span>Ver las 12 funcionalidades →</span>
+                </SmoothAnchorLink>
+              </div>
+            </div>
+
+            {/* Columna Central: Grilla 2x2 de módulos reales */}
+            <div className="p-5">
+              <p className="mb-3 font-sans text-[11px] font-bold uppercase tracking-[0.08em] text-brand-blue">
+                {activeCategory.label}
+              </p>
+
+              <div className="grid grid-cols-2 gap-3">
+                {activeCategory.items.map((item) => {
+                  const Icon = ICON_MAP[item.icon];
+                  return (
+                    <SmoothAnchorLink
+                      key={item.id}
+                      href={item.href}
+                      highlightFeature={item.highlightFeature}
+                      onNavigate={closeImmediately}
+                      className="group flex items-start gap-3 rounded-xl border border-transparent p-3 transition-colors duration-150 hover:border-outline hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F0F7FF] text-[#0065CA] transition-colors group-hover:bg-brand-blue group-hover:text-white"
+                      >
+                        <Icon className="h-4 w-4 stroke-[1.9]" />
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span className="font-display text-[13.5px] font-bold leading-snug text-midnight-ink group-hover:text-brand-blue">
+                            {item.title}
+                          </span>
+                          {item.badge && (
+                            <span className="inline-flex items-center rounded-full bg-surface-muted px-2 py-0.5 font-sans text-[10.5px] font-semibold text-slate-muted">
+                              {item.badge}
+                            </span>
+                          )}
+                        </div>
+                        <p className="mt-0.5 font-sans text-[12px] leading-[1.45] text-slate-muted">
+                          {item.description}
+                        </p>
+                      </div>
+                    </SmoothAnchorLink>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Columna Derecha: Destacado */}
+            <div className="flex flex-col justify-between border-l border-outline bg-surface-subtle/50 p-5">
+              <div>
+                <p className="mb-3 font-sans text-[11px] font-bold uppercase tracking-[0.08em] text-slate-subtle">
+                  Destacado
+                </p>
+
+                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-outline bg-surface">
+                  <Image
+                    src="/images/hero-warehouse.webp"
+                    alt="Sucursal de paquetería ENTREKIA operando el corredor Miami a Managua"
+                    fill
+                    sizes="240px"
+                    className="object-cover"
+                  />
+                </div>
+
+                <h3 className="mt-3.5 font-display text-[15px] font-bold leading-snug text-midnight-ink">
+                  Demo Interactiva en Vivo
+                </h3>
+                <p className="mt-1 font-sans text-[12.5px] leading-[1.5] text-slate-muted">
+                  Prueba escaneo QR, cierre de manifiestos y alertas de WhatsApp en
+                  el corredor Miami ↔ Managua.
+                </p>
+              </div>
+
+              <Link
+                href="/demo"
+                onClick={closeImmediately}
+                className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-brand-blue px-3.5 py-2 font-sans text-[13px] font-semibold text-white transition-colors hover:bg-brand-blue-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2"
+              >
+                <span>Explorar Demo</span>
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

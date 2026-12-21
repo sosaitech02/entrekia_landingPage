@@ -19,6 +19,7 @@ import { cn } from "@/lib/cn";
 import { EntrekiaLogo } from "@/components/brand/EntrekiaLogo";
 import { Button, buttonVariants } from "@/components/ui/Button";
 import { StatusBadge } from "@/components/ui/StatusBadge";
+import { TrackingSandboxBar } from "@/components/landing/TrackingSandboxBar";
 import {
   MOCK_INCIDENTS,
   MOCK_MANIFESTS,
@@ -33,7 +34,25 @@ import type {
   WhatsAppNotification,
 } from "@/types/courier";
 
-type DemoTabId = "reception" | "manifest" | "whatsapp" | "incidents";
+export type DemoTabId = "reception" | "manifest" | "whatsapp" | "incidents";
+
+export function resolveDemoTab(tabParam: string | null | undefined): DemoTabId {
+  const normalized = (tabParam ?? "").trim().toLowerCase();
+  switch (normalized) {
+    case "manifiesto":
+    case "manifest":
+      return "manifest";
+    case "whatsapp":
+      return "whatsapp";
+    case "incidencias":
+    case "incidents":
+      return "incidents";
+    case "recepcion":
+    case "reception":
+    default:
+      return "reception";
+  }
+}
 
 const TAB_CONFIG: {
   id: DemoTabId;
@@ -113,10 +132,14 @@ function formatTimeShort(iso: string): string {
 
 export interface InteractiveDemoProps {
   standalone?: boolean;
+  initialTab?: DemoTabId;
 }
 
-export function InteractiveDemo({ standalone = false }: InteractiveDemoProps) {
-  const [activeTab, setActiveTab] = useState<DemoTabId>("reception");
+export function InteractiveDemo({
+  standalone = false,
+  initialTab = "reception",
+}: InteractiveDemoProps) {
+  const [activeTab, setActiveTab] = useState<DemoTabId>(initialTab);
 
   // Shared live operational state seeded from mock-courier.ts
   const [packages, setPackages] = useState<Package[]>(MOCK_PACKAGES);
@@ -465,14 +488,18 @@ export function InteractiveDemo({ standalone = false }: InteractiveDemoProps) {
     >
       <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-10">
         {!standalone && (
-          <header className="mb-8 flex flex-col items-center gap-3.5 text-center">
-            <span className="font-sans text-[12px] font-bold uppercase tracking-[0.08em] text-brand-blue">
-              EXPLORA EL PRODUCTO
-            </span>
-            <h2 className="font-display text-[28px] font-extrabold leading-[1.15] tracking-[-0.02em] text-midnight-ink text-balance lg:text-[36px]">
-              Mira Cómo Funciona una Operación Real en ENTREKIA
-            </h2>
-          </header>
+          <>
+            <header className="mb-8 flex flex-col items-center gap-3.5 text-center">
+              <span className="font-sans text-[12px] font-bold uppercase tracking-[0.08em] text-brand-blue">
+                EXPLORA EL PRODUCTO
+              </span>
+              <h2 className="font-display text-[28px] font-extrabold leading-[1.15] tracking-[-0.02em] text-midnight-ink text-balance lg:text-[36px]">
+                Mira Cómo Funciona una Operación Real en ENTREKIA
+              </h2>
+            </header>
+
+            <TrackingSandboxBar />
+          </>
         )}
 
         {/* 4 Pestañas Horizontales Interactivas */}
@@ -610,7 +637,7 @@ export function InteractiveDemo({ standalone = false }: InteractiveDemoProps) {
             {/* TAB 1 — RECEPCIÓN Y TRACKING                                 */}
             {/* ============================================================ */}
             {activeTab === "reception" && (
-              <div className="flex flex-col gap-5">
+              <div key="reception" className="animate-tab-enter flex flex-col gap-5">
                 <form
                   onSubmit={handleQuickReceptionSubmit}
                   className="grid grid-cols-1 gap-3 rounded-xl border border-outline bg-surface-subtle p-4 sm:grid-cols-2 lg:grid-cols-12"
@@ -765,7 +792,7 @@ export function InteractiveDemo({ standalone = false }: InteractiveDemoProps) {
             {/* TAB 2 — MANIFIESTO EN 1 CLIC                                 */}
             {/* ============================================================ */}
             {activeTab === "manifest" && (
-              <div className="flex flex-col gap-5">
+              <div key="manifest" className="animate-tab-enter flex flex-col gap-5">
                 <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-outline bg-surface-subtle p-4">
                   <div className="flex flex-wrap items-center gap-5">
                     <div>
@@ -973,7 +1000,10 @@ export function InteractiveDemo({ standalone = false }: InteractiveDemoProps) {
             {/* TAB 3 — WHATSAPP + PORTAL CLIENTE                            */}
             {/* ============================================================ */}
             {activeTab === "whatsapp" && activeWaPackage && (
-              <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1.15fr_0.85fr]">
+              <div
+                key="whatsapp"
+                className="animate-tab-enter grid grid-cols-1 gap-5 lg:grid-cols-[1.15fr_0.85fr]"
+              >
                 {/* Columna Izquierda: Selector de paquete + Portal Cliente */}
                 <div className="flex flex-col gap-4">
                   <div className="space-y-2">
@@ -1114,7 +1144,7 @@ export function InteractiveDemo({ standalone = false }: InteractiveDemoProps) {
             {/* TAB 4 — CONTROL DE INCIDENCIAS                               */}
             {/* ============================================================ */}
             {activeTab === "incidents" && (
-              <div className="flex flex-col gap-5">
+              <div key="incidents" className="animate-tab-enter flex flex-col gap-5">
                 <form
                   onSubmit={handleCreateIncident}
                   className="grid grid-cols-1 gap-3 rounded-xl border border-outline bg-surface-subtle p-4 sm:grid-cols-2 lg:grid-cols-[0.8fr_1fr_1.4fr_auto]"

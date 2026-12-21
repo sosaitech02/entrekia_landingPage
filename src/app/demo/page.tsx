@@ -1,30 +1,36 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, ExternalLink } from "lucide-react";
+import { DemoTabsFromQuery } from "@/components/app/DemoTabsFromQuery";
 import { EntrekiaLogo } from "@/components/brand/EntrekiaLogo";
 import { InteractiveDemo } from "@/components/landing/InteractiveDemo";
 import { buttonVariants } from "@/components/ui/Button";
+import { SmoothAnchorLink } from "@/components/ui/SmoothAnchorLink";
 import { CONTACT_INFO, WHATSAPP_DEMO_URL } from "@/lib/constants";
 
 export const metadata: Metadata = {
   title: "Demo Interactiva en Vivo",
   description:
     "Explora en tiempo real recepción con escaneo QR, cierre de manifiestos en 1 clic, avisos automáticos por WhatsApp y control de incidencias en ENTREKIA.",
+  alternates: {
+    canonical: "/demo",
+  },
 };
 
 export default function DemoPage() {
   return (
     <div className="flex min-h-screen flex-col bg-surface-subtle text-midnight-ink">
-      <header className="sticky top-0 z-40 border-b border-outline bg-white/95 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-4 px-5 sm:px-8">
+      <header className="sticky top-0 z-50 w-full border-b border-outline bg-white/95 backdrop-blur-md">
+        <div className="relative mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-4">
-            <Link
+            <SmoothAnchorLink
               href="/"
-              aria-label="Volver al inicio de ENTREKIA"
-              className="rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue"
+              ariaLabel="ENTREKIA — Ir al inicio"
+              className="shrink-0 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2"
             >
-              <EntrekiaLogo variant="light" size="sm" showWordmark />
-            </Link>
+              <EntrekiaLogo variant="light" size="md" showWordmark />
+            </SmoothAnchorLink>
             <span className="hidden rounded-full bg-ice-surface px-3 py-1 font-mono text-[11.5px] font-semibold text-brand-blue sm:inline-flex">
               Demo Interactiva · MIA → MGA
             </span>
@@ -83,7 +89,9 @@ export default function DemoPage() {
           </div>
         </div>
 
-        <InteractiveDemo standalone />
+        <Suspense fallback={<InteractiveDemo standalone />}>
+          <DemoTabsFromQuery />
+        </Suspense>
       </main>
 
       <footer className="border-t border-outline bg-surface py-5">

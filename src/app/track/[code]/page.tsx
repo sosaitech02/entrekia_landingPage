@@ -15,6 +15,7 @@ import {
 import { EntrekiaLogo } from "@/components/brand/EntrekiaLogo";
 import { TrackingSearchForm } from "@/components/app/TrackingSearchForm";
 import { buttonVariants } from "@/components/ui/Button";
+import { SmoothAnchorLink } from "@/components/ui/SmoothAnchorLink";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { TrackingCode } from "@/components/ui/TrackingCode";
 import {
@@ -356,15 +357,15 @@ export default function TrackCodePage({
 }) {
   return (
     <div className="flex min-h-screen flex-col bg-surface-subtle text-midnight-ink">
-      <header className="border-b border-outline bg-white/95 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-[1120px] items-center justify-between gap-4 px-5 sm:px-8">
-          <Link
+      <header className="sticky top-0 z-50 w-full border-b border-outline bg-white/95 backdrop-blur-md">
+        <div className="relative mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+          <SmoothAnchorLink
             href="/"
-            aria-label="ENTREKIA Inicio"
-            className="rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue"
+            ariaLabel="ENTREKIA — Ir al inicio"
+            className="shrink-0 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2"
           >
-            <EntrekiaLogo variant="light" size="sm" showWordmark />
-          </Link>
+            <EntrekiaLogo variant="light" size="md" showWordmark />
+          </SmoothAnchorLink>
 
           <div className="flex items-center gap-2.5">
             <Link

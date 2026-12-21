@@ -1,13 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { Plus } from "lucide-react";
 import { cn } from "@/lib/cn";
-
-export interface FaqItem {
-  id: string;
-  question: string;
-  answer: string;
-}
+import type { FaqItem } from "@/data/faq";
 
 export interface FaqAccordionProps {
   items: readonly FaqItem[];
@@ -37,15 +33,15 @@ export function FaqAccordion({ items }: FaqAccordionProps) {
                 <span className="font-display text-[16px] font-bold leading-[1.35] tracking-[-0.01em] text-midnight-ink">
                   {item.question}
                 </span>
-                <span
+                <Plus
                   aria-hidden="true"
                   className={cn(
-                    "shrink-0 font-mono text-[20px] font-semibold leading-none transition-colors",
-                    isOpen ? "text-brand-blue" : "text-slate-muted"
+                    "h-5 w-5 shrink-0 transition-transform duration-200 ease-out",
+                    isOpen
+                      ? "rotate-45 text-brand-blue"
+                      : "rotate-0 text-slate-muted"
                   )}
-                >
-                  {isOpen ? "−" : "+"}
-                </span>
+                />
               </button>
             </h3>
 
@@ -53,12 +49,19 @@ export function FaqAccordion({ items }: FaqAccordionProps) {
               id={panelId}
               role="region"
               aria-labelledby={buttonId}
-              hidden={!isOpen}
-              className="pr-8 pt-3"
+              aria-hidden={!isOpen}
+              className={cn(
+                "grid transition-[grid-template-rows,opacity] duration-250 ease-out",
+                isOpen
+                  ? "grid-rows-[1fr] opacity-100"
+                  : "grid-rows-[0fr] opacity-0"
+              )}
             >
-              <p className="font-sans text-[15px] leading-[1.55] text-slate-muted">
-                {item.answer}
-              </p>
+              <div className="overflow-hidden">
+                <p className="pr-8 pt-3 font-sans text-[15px] leading-[1.55] text-slate-muted">
+                  {item.answer}
+                </p>
+              </div>
             </div>
           </div>
         );

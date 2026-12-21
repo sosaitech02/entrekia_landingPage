@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono, Manrope } from "next/font/google";
+import { RouteTransitionBar } from "@/components/ui/RouteTransitionBar";
 import { SITE_URL } from "@/lib/constants";
 import "./globals.css";
 
@@ -68,6 +69,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${manrope.variable} ${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-surface text-midnight-ink font-sans">
+        <RouteTransitionBar />
         {children}
       </body>
     </html>

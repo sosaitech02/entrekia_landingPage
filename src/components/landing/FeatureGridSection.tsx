@@ -15,9 +15,11 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { SectionHeader } from "@/components/ui/SectionHeader";
+import { FeatureHighlightListener } from "./FeatureHighlightListener";
 
 interface FeatureItem {
   id: string;
+  slug?: string;
   title: string;
   description: string;
   icon: LucideIcon;
@@ -64,6 +66,7 @@ const FEATURES: FeatureItem[] = [
   },
   {
     id: "card-feature-6",
+    slug: "escaneo",
     title: "Escaneo y Códigos QR/Barras",
     description:
       "Recepción ágil desde computadora o celular escaneando etiquetas y vinculando automáticamente el casillero del cliente.",
@@ -78,6 +81,7 @@ const FEATURES: FeatureItem[] = [
   },
   {
     id: "card-feature-8",
+    slug: "retiro",
     title: "Retiro en Oficina y Delivery",
     description:
       "Gestiona retiros en sucursal o coordina entregas a domicilio con asignación de repartidor, intentos y prueba fotográfica.",
@@ -85,6 +89,7 @@ const FEATURES: FeatureItem[] = [
   },
   {
     id: "card-feature-9",
+    slug: "compras",
     title: "Compras por Encargo",
     description:
       "Control ordenado de cotizaciones, anticipos, compras realizadas y enlace directo con el paquete al llegar a bodega.",
@@ -99,6 +104,7 @@ const FEATURES: FeatureItem[] = [
   },
   {
     id: "card-feature-11",
+    slug: "reportes",
     title: "Reportes y Métricas en Tiempo Real",
     description:
       "Visualiza paquetes recibidos, en tránsito, listos para entrega, incidencias abiertas e ingresos vs. gastos sin armar hojas manuales.",
@@ -106,6 +112,7 @@ const FEATURES: FeatureItem[] = [
   },
   {
     id: "card-feature-12",
+    slug: "ia-ocr",
     title: "Asistente IA y Escaneo OCR",
     description:
       "Próxima evolución: respuestas conversacionales 24/7 para tarifas y horarios, más lectura inteligente de etiquetas con cámara.",
@@ -120,6 +127,7 @@ export function FeatureGridSection() {
       id="funcionalidades"
       className="w-full scroll-mt-20 bg-surface py-16 lg:py-20"
     >
+      <FeatureHighlightListener />
       <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-16">
         <SectionHeader
           eyebrow="CATÁLOGO DE FUNCIONALIDADES"
@@ -134,8 +142,9 @@ export function FeatureGridSection() {
             return (
               <article
                 key={feature.id}
+                data-feature-slug={feature.slug}
                 className={cn(
-                  "flex h-full flex-col gap-4 rounded-xl bg-surface p-6 transition-shadow duration-150 ease-out",
+                  "flex h-full flex-col gap-4 rounded-xl bg-surface p-6 transition-all duration-300 ease-out",
                   feature.featured
                     ? "border border-outline-strong shadow-card"
                     : "border border-outline hover:border-outline-strong hover:shadow-card"

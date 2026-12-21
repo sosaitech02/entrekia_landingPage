@@ -11,10 +11,10 @@ export const LazyScrollytellingCanvas = dynamic(
       <section
         id="como-funciona"
         aria-label="Cargando recorrido interactivo"
-        className="w-full bg-[#EEF3F9]"
+        className="w-full scroll-mt-20 bg-[#EEF3F9]"
       >
-        <div className="mx-auto flex min-h-[calc(100svh-76px)] w-full items-center justify-center px-4 py-3">
-          <div className="aspect-video w-full max-w-[min(100%,1440px,calc((100svh-104px)*16/9))] max-h-[calc(100svh-104px)] animate-pulse rounded-xl bg-surface-muted/60" />
+        <div className="mx-auto flex min-h-[calc(100svh-64px)] w-full items-center justify-center px-4 py-3">
+          <div className="aspect-video w-full max-w-[min(100%,1440px,calc((100svh-88px)*16/9))] max-h-[calc(100svh-88px)] animate-pulse rounded-xl bg-surface-muted/60" />
         </div>
       </section>
     ),

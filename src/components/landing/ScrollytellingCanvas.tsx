@@ -22,6 +22,7 @@ import {
   Wifi,
 } from "lucide-react";
 import { buttonVariants } from "@/components/ui/Button";
+import { SmoothAnchorLink } from "@/components/ui/SmoothAnchorLink";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { computeCssMatrix3d, type Point2D } from "@/lib/homography";
 import {
@@ -57,7 +58,7 @@ interface ScrollytellingManifest {
 
 const DEFAULT_TOTAL_FRAMES = 99;
 const PRELOAD_CONCURRENCY = 8;
-const VIDEO_FREEZE_PROGRESS = 0.85;
+const VIDEO_FREEZE_PROGRESS = 0.78;
 
 function getFrameUrl(zeroBasedIndex: number): string {
   const num = String(zeroBasedIndex + 1).padStart(3, "0");
@@ -414,21 +415,52 @@ export function ScrollytellingCanvas() {
           gsap.set("[data-wa-msg='2']", { autoAlpha: 0, y: 12, scale: 0.96 });
           gsap.set("[data-wa-msg='3']", { autoAlpha: 0, y: 12, scale: 0.96 });
 
+          // Phase-locked frame proxy inside the scrubbed timeline so canvas & HUDs NEVER desync
+          const frameProxy = { progress: 0 };
+
           const tl = gsap.timeline({
             defaults: { ease: "power2.out" },
             scrollTrigger: {
+              id: "entrekia-scrollytelling",
               trigger: pinEl,
-              start: "top 76px",
+              start: "top 64px",
               end: "+=3800",
               pin: true,
               scrub: 0.6,
               anticipatePin: 1,
               invalidateOnRefresh: true,
-              onUpdate: (self) => {
-                const progress = self.progress;
+              onRefresh: (self) => {
+                // Force immediate sync if jumping by anchor directly to start/end
+                const syncedProgress = self.progress;
                 const total = totalFramesRef.current;
-                // Mapear video únicamente a 0.00 -> 0.85; congelar frame_099.webp de 0.85 -> 1.00
-                const videoProgress = Math.min(progress / VIDEO_FREEZE_PROGRESS, 1);
+                const videoProgress = Math.min(
+                  syncedProgress / VIDEO_FREEZE_PROGRESS,
+                  1
+                );
+                const targetIdx = Math.min(
+                  total - 1,
+                  Math.max(0, Math.round(videoProgress * (total - 1)))
+                );
+                scheduleDraw(targetIdx, true);
+              },
+            },
+          });
+
+          // Normalized 0.00 -> 1.00 phase-locked frame & progress driver
+          tl.to(
+            frameProxy,
+            {
+              progress: 1,
+              duration: 1,
+              ease: "none",
+              onUpdate: () => {
+                const progress = frameProxy.progress;
+                const total = totalFramesRef.current;
+                // Mapear los 99 frames a 0.00 -> 0.78; congelar frame_099.webp de 0.78 -> 1.00 (22%)
+                const videoProgress = Math.min(
+                  progress / VIDEO_FREEZE_PROGRESS,
+                  1
+                );
                 const targetIdx = Math.min(
                   total - 1,
                   Math.max(0, Math.round(videoProgress * (total - 1)))
@@ -441,79 +473,77 @@ export function ScrollytellingCanvas() {
                 }
               },
             },
-          });
+            0
+          );
 
-          // Normalized 0.00 -> 1.00 timeline anchor
-          tl.to({}, { duration: 1 }, 0);
-
-          // Ultrawide seamless backdrop transition: #EEF3F9 (0.000-0.272) -> #08294B (0.272-0.357)
+          // Ultrawide seamless backdrop transition: #EEF3F9 (0.000-0.250) -> #08294B (0.250-0.328)
           tl.to(
             [sectionEl, pinEl],
-            { backgroundColor: "#08294B", duration: 0.085, ease: "none" },
-            0.272
+            { backgroundColor: "#08294B", duration: 0.078, ease: "none" },
+            0.25
           );
 
-          // --- ESCENA 1 (0.000 - 0.172): Recepción y Escaneo ---
-          tl.to("[data-excel-strike]", { scaleX: 1, duration: 0.06 }, 0.05);
-          tl.to("[data-excel-row]", { opacity: 0.45, duration: 0.05 }, 0.068);
+          // --- ESCENA 1 (0.000 - 0.158): Recepción y Escaneo ---
+          tl.to("[data-excel-strike]", { scaleX: 1, duration: 0.055 }, 0.045);
+          tl.to("[data-excel-row]", { opacity: 0.45, duration: 0.045 }, 0.062);
           tl.to(
             "[data-scene='1']",
-            { autoAlpha: 0, y: -18, duration: 0.032, ease: "power2.in" },
-            0.14
+            { autoAlpha: 0, y: -18, duration: 0.03, ease: "power2.in" },
+            0.128
           );
 
-          // --- ESCENA 2 (0.172 - 0.396): Manifiesto Cerrado ---
-          tl.to("[data-scene='2']", { autoAlpha: 1, y: 0, duration: 0.04 }, 0.172);
+          // --- ESCENA 2 (0.158 - 0.363): Manifiesto Cerrado ---
+          tl.to("[data-scene='2']", { autoAlpha: 1, y: 0, duration: 0.037 }, 0.158);
           tl.to(
             "[data-scene='2']",
-            { autoAlpha: 0, y: -18, duration: 0.034, ease: "power2.in" },
-            0.362
+            { autoAlpha: 0, y: -18, duration: 0.033, ease: "power2.in" },
+            0.33
           );
 
-          // --- ESCENA 3 (0.396 - 0.637): Ruta Miami-Managua e Incidencias ---
-          tl.to("[data-scene='3']", { autoAlpha: 1, y: 0, duration: 0.04 }, 0.396);
-          // At 0.544: INC-09 switches from open coral alert to isolated & resolved mint badge
+          // --- ESCENA 3 (0.363 - 0.585): Ruta Miami-Managua e Incidencias ---
+          tl.to("[data-scene='3']", { autoAlpha: 1, y: 0, duration: 0.037 }, 0.363);
+          // At 0.500: INC-09 switches from open coral alert to isolated & resolved mint badge
           tl.to(
             "[data-incident-open]",
-            { autoAlpha: 0, y: -8, duration: 0.03 },
-            0.544
+            { autoAlpha: 0, y: -8, duration: 0.028 },
+            0.5
           );
           tl.to(
             "[data-incident-resolved]",
-            { autoAlpha: 1, y: 0, duration: 0.035 },
-            0.554
+            { autoAlpha: 1, y: 0, duration: 0.032 },
+            0.51
           );
           tl.to(
             "[data-scene='3']",
-            { autoAlpha: 0, y: -18, duration: 0.034, ease: "power2.in" },
-            0.603
+            { autoAlpha: 0, y: -18, duration: 0.032, ease: "power2.in" },
+            0.553
           );
 
-          // --- ESCENA 4 (0.800 - 1.000): Bot de WhatsApp con frame_099 congelado ---
-          tl.to("[data-scene='4']", { autoAlpha: 1, duration: 0.015 }, 0.79);
-          // Copy izquierdo: fade-in 0.800 -> 0.850
+          // --- ESCENA 4 (0.730 - 1.000): Bot de WhatsApp con frame_099 congelado (0.78 -> 1.00) ---
+          tl.to("[data-scene='4']", { autoAlpha: 1, duration: 0.015 }, 0.72);
+          // Copy izquierdo: fade-in 0.730 -> 0.775
           tl.to(
             "[data-scene4-copy]",
-            { autoAlpha: 1, y: 0, duration: 0.05 },
-            0.8
+            { autoAlpha: 1, y: 0, duration: 0.045 },
+            0.73
           );
-          // Pantalla WhatsApp (matrix3d): fade-in limpio 0.850 -> 0.875 con el móvil inmóvil
-          tl.to("[data-phone-screen]", { autoAlpha: 1, duration: 0.025 }, 0.85);
-          // 3 burbujas progresivas en 0.880, 0.915 y 0.950
+          // Pantalla WhatsApp (matrix3d): fade-in limpio 0.780 -> 0.805 con el móvil inmóvil
+          tl.to("[data-phone-screen]", { autoAlpha: 1, duration: 0.025 }, 0.78);
+          // 3 burbujas progresivas espaciadas cómodamente en 0.810, 0.865 y 0.920
           tl.to(
             "[data-wa-msg='1']",
-            { autoAlpha: 1, y: 0, scale: 1, duration: 0.028 },
-            0.88
+            { autoAlpha: 1, y: 0, scale: 1, duration: 0.032 },
+            0.81
           );
           tl.to(
             "[data-wa-msg='2']",
-            { autoAlpha: 1, y: 0, scale: 1, duration: 0.028 },
-            0.915
+            { autoAlpha: 1, y: 0, scale: 1, duration: 0.032 },
+            0.865
           );
           tl.to(
             "[data-wa-msg='3']",
-            { autoAlpha: 1, y: 0, scale: 1, duration: 0.035 },
-            0.95
+            { autoAlpha: 1, y: 0, scale: 1, duration: 0.038 },
+            0.92
           );
         }
       );
@@ -573,19 +603,19 @@ export function ScrollytellingCanvas() {
       ref={sectionRef}
       id="como-funciona"
       aria-label="Recorrido interactivo de la operación courier en ENTREKIA"
-      className="relative w-full scroll-mt-[76px] bg-[#EEF3F9]"
+      className="relative w-full scroll-mt-20 bg-[#EEF3F9]"
     >
       {/* DESKTOP 3D SCROLLYTELLING ENGINE (>= 768px & motion enabled) */}
       {effectiveMode === "desktop" && (
         <>
         <div
           ref={pinContainerRef}
-          className="relative flex h-[calc(100svh-76px)] min-h-[calc(100svh-76px)] w-full items-center justify-center overflow-hidden bg-[#EEF3F9] py-3"
+          className="relative flex h-[calc(100svh-64px)] min-h-[calc(100svh-64px)] w-full items-center justify-center overflow-hidden bg-[#EEF3F9] py-3"
         >
           {/* Locked 16:9 spatial stage constrained in both width and height (safe on 1366x768, 1280x720, 1920+) */}
           <div
             ref={stageRef}
-            className="relative mx-auto aspect-video w-full max-w-[min(100%,1440px,calc((100svh-104px)*16/9))] max-h-[calc(100svh-104px)] overflow-hidden"
+            className="relative mx-auto aspect-video w-full max-w-[min(100%,1440px,calc((100svh-88px)*16/9))] max-h-[calc(100svh-88px)] overflow-hidden"
           >
             <canvas
               ref={canvasRef}
@@ -869,8 +899,8 @@ export function ScrollytellingCanvas() {
                     monto a pagar y enlace directo al portal de rastreo.
                   </p>
                   <div className="mt-5">
-                    <a
-                      href="#demo"
+                    <SmoothAnchorLink
+                      href="/#demo"
                       className={buttonVariants({
                         variant: "primary",
                         size: "md",
@@ -879,7 +909,7 @@ export function ScrollytellingCanvas() {
                     >
                       Probar Demo Interactiva
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                    </a>
+                    </SmoothAnchorLink>
                   </div>
                 </div>
               </div>
@@ -1216,8 +1246,8 @@ export function ScrollytellingCanvas() {
                   </div>
                 </div>
                 <div className="mt-4">
-                  <a
-                    href="#demo"
+                  <SmoothAnchorLink
+                    href="/#demo"
                     className={buttonVariants({
                       variant: "primary",
                       size: "sm",
@@ -1225,7 +1255,7 @@ export function ScrollytellingCanvas() {
                     })}
                   >
                     Probar Demo Interactiva →
-                  </a>
+                  </SmoothAnchorLink>
                 </div>
               </article>
             </div>
@@ -1237,9 +1267,9 @@ export function ScrollytellingCanvas() {
       {effectiveMode === "pending" && (
         <div
           aria-hidden="true"
-          className="mx-auto flex min-h-[calc(100svh-76px)] w-full items-center justify-center bg-[#EEF3F9]"
+          className="mx-auto flex min-h-[calc(100svh-64px)] w-full items-center justify-center bg-[#EEF3F9]"
         >
-          <div className="aspect-video w-full max-w-[min(100%,1440px,calc((100svh-104px)*16/9))] max-h-[calc(100svh-104px)] bg-[#EEF3F9]" />
+          <div className="aspect-video w-full max-w-[min(100%,1440px,calc((100svh-88px)*16/9))] max-h-[calc(100svh-88px)] bg-[#EEF3F9]" />
         </div>
       )}
     </section>

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Check, CheckCheck, MessageCircle, Sparkles } from "lucide-react";
 import { buttonVariants } from "@/components/ui/Button";
+import { SmoothAnchorLink } from "@/components/ui/SmoothAnchorLink";
 import { WHATSAPP_DIAGNOSIS_URL } from "@/lib/constants";
 
 const HERO_BENEFITS = [
@@ -73,8 +74,8 @@ export function HeroSection() {
 
             {/* Fila de 2 Botones CTA */}
             <div className="flex flex-wrap items-center gap-3.5 pt-1">
-              <a
-                href="#demo"
+              <SmoothAnchorLink
+                href="/#demo"
                 className={buttonVariants({
                   variant: "primary",
                   size: "lg",
@@ -82,7 +83,7 @@ export function HeroSection() {
                 })}
               >
                 Ver Demo Interactiva →
-              </a>
+              </SmoothAnchorLink>
 
               <a
                 href={WHATSAPP_DIAGNOSIS_URL}
