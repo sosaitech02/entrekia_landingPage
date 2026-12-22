@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useSyncExternalStore } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { cn } from "@/lib/cn";
 import { buttonVariants } from "@/components/ui/Button";
@@ -10,14 +10,90 @@ import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 type OperationalProfile = "single" | "multi";
 
+interface CalculatorState {
+  packages: number;
+  profile: OperationalProfile;
+}
+
 const MIN_PACKAGES = 100;
 const MAX_PACKAGES = 3000;
+const CALCULATOR_STORAGE_KEY = "entrekia:calculator-state";
+
+const DEFAULT_CALCULATOR_STATE: CalculatorState = {
+  packages: 600,
+  profile: "single",
+};
+
+const listeners = new Set<() => void>();
+let cachedClientState: CalculatorState | null = null;
+
+function clampPackages(val: number): number {
+  if (!Number.isFinite(val)) return DEFAULT_CALCULATOR_STATE.packages;
+  return Math.min(MAX_PACKAGES, Math.max(MIN_PACKAGES, Math.round(val / 50) * 50));
+}
+
+function readStoredCalculatorState(): CalculatorState {
+  if (cachedClientState) return cachedClientState;
+  try {
+    const raw = window.sessionStorage.getItem(CALCULATOR_STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw) as Partial<CalculatorState>;
+      const packages = clampPackages(
+        typeof parsed.packages === "number"
+          ? parsed.packages
+          : DEFAULT_CALCULATOR_STATE.packages
+      );
+      const profile: OperationalProfile =
+        parsed.profile === "multi" ? "multi" : "single";
+      cachedClientState = { packages, profile };
+      return cachedClientState;
+    }
+  } catch {
+    // Ignore storage failures in restricted contexts
+  }
+  cachedClientState = DEFAULT_CALCULATOR_STATE;
+  return cachedClientState;
+}
+
+function writeCalculatorState(next: CalculatorState) {
+  cachedClientState = next;
+  try {
+    window.sessionStorage.setItem(CALCULATOR_STORAGE_KEY, JSON.stringify(next));
+  } catch {
+    // Ignore storage failures in restricted contexts
+  }
+  for (const listener of listeners) {
+    listener();
+  }
+}
+
+function subscribeCalculatorState(listener: () => void) {
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+  };
+}
+
+function getServerCalculatorState(): CalculatorState {
+  return DEFAULT_CALCULATOR_STATE;
+}
 
 export function TimeCalculator() {
   const locale = useLocale() as AppLocale;
   const t = useTranslations("Calculator");
-  const [packages, setPackages] = useState<number>(600);
-  const [profile, setProfile] = useState<OperationalProfile>("single");
+  const { packages, profile } = useSyncExternalStore(
+    subscribeCalculatorState,
+    readStoredCalculatorState,
+    getServerCalculatorState
+  );
+
+  function setPackages(nextPackages: number) {
+    writeCalculatorState({ packages: clampPackages(nextPackages), profile });
+  }
+
+  function setProfile(nextProfile: OperationalProfile) {
+    writeCalculatorState({ packages, profile: nextProfile });
+  }
 
   const factor = profile === "single" ? 1.0 : 1.25;
   const manualHours = Math.round(packages * 0.12 * factor);

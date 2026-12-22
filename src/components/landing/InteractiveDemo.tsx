@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useRef, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import { createPortal } from "react-dom";
 import { useLocale, useTranslations } from "next-intl";
 import {
   AlertTriangle,
@@ -129,12 +130,15 @@ export function InteractiveDemo({
     null
   );
 
-  // Tab 2: Manifest selection, closure snapshot & print modal
-  const [selectedCodes, setSelectedCodes] = useState<string[]>([
-    "ETK-4082",
-    "ETK-4083",
-    "ETK-4084",
-    "ETK-4085",
+  // Tab 2: Manifest selection (inicializada con los paquetes reales ya incluidos en MNF-1904)
+  const baseManifest = initialData.manifests[0];
+  const baseManifestCodeSet = useMemo(
+    () => new Set(baseManifest.packageCodes),
+    [baseManifest.packageCodes]
+  );
+
+  const [selectedCodes, setSelectedCodes] = useState<string[]>(() => [
+    ...initialData.manifests[0].packageCodes,
   ]);
   const [closedSnapshot, setClosedSnapshot] = useState<{
     code: string;
@@ -144,6 +148,15 @@ export function InteractiveDemo({
     items: Package[];
   } | null>(null);
   const [showPrintModal, setShowPrintModal] = useState(false);
+
+  // Marca <body> cuando el documento imprimible del manifiesto está abierto para @media print en 1 página
+  useEffect(() => {
+    const active = Boolean(showPrintModal && closedSnapshot);
+    document.body.classList.toggle("entrekia-printing-manifest", active);
+    return () => {
+      document.body.classList.remove("entrekia-printing-manifest");
+    };
+  }, [showPrintModal, closedSnapshot]);
 
   // Tab 3: WhatsApp + Client Portal
   const [selectedWaCode, setSelectedWaCode] = useState<string>("ETK-4083");
@@ -173,6 +186,31 @@ export function InteractiveDemo({
     const sum = selectedManifestPackages.reduce((acc, p) => acc + p.weightLbs, 0);
     return Number(sum.toFixed(1));
   }, [selectedManifestPackages]);
+
+  // Suma únicamente paquetes NUEVOS que no pertenecían al lote base MNF-1904 (evita doble conteo / libras infladas)
+  const newManifestPackages = useMemo(
+    () =>
+      selectedManifestPackages.filter(
+        (p) =>
+          !baseManifestCodeSet.has(p.trackingCode) &&
+          p.manifestCode !== baseManifest.code
+      ),
+    [selectedManifestPackages, baseManifestCodeSet, baseManifest.code]
+  );
+
+  const newManifestWeight = useMemo(
+    () =>
+      Number(
+        newManifestPackages.reduce((acc, p) => acc + p.weightLbs, 0).toFixed(1)
+      ),
+    [newManifestPackages]
+  );
+
+  const projectedBatchCount =
+    baseManifest.packageCount + newManifestPackages.length;
+  const projectedBatchWeight = Number(
+    (baseManifest.totalWeightLbs + newManifestWeight).toFixed(1)
+  );
 
   const activeWaPackage = useMemo(
     () =>
@@ -296,15 +334,8 @@ export function InteractiveDemo({
   function handleCloseManifest() {
     if (selectedManifestPackages.length === 0 || closedSnapshot) return;
     const nowIso = new Date().toISOString();
-    const baseExtraCount = Math.max(0, manifest.packageCount - 3);
-    const baseExtraWeight = Math.max(
-      0,
-      Number((manifest.totalWeightLbs - 11.4).toFixed(1))
-    );
-    const snapshotCount = baseExtraCount + selectedManifestPackages.length;
-    const snapshotWeight = Number(
-      (baseExtraWeight + selectedManifestWeight).toFixed(1)
-    );
+    const snapshotCount = projectedBatchCount;
+    const snapshotWeight = projectedBatchWeight;
 
     const snapshot = {
       code: manifest.code,
@@ -869,9 +900,9 @@ export function InteractiveDemo({
                               ),
                             })
                           : t("manifestTab.batchSummary", {
-                              count: manifest.packageCount,
+                              count: projectedBatchCount,
                               weight: formatWeightLbs(
-                                manifest.totalWeightLbs,
+                                projectedBatchWeight,
                                 locale
                               ),
                             })}
@@ -989,104 +1020,149 @@ export function InteractiveDemo({
                   </table>
                 </div>
 
-                {showPrintModal && closedSnapshot && (
-                  <div
-                    role="dialog"
-                    aria-modal="true"
-                    aria-label={t("manifestTab.printModal.ariaLabel", {
-                      code: closedSnapshot.code,
-                    })}
-                    className="fixed inset-0 z-50 flex items-center justify-center bg-midnight-ink/60 p-4 backdrop-blur-xs"
-                  >
-                    <div className="w-full max-w-lg rounded-2xl border border-outline bg-surface p-6 shadow-2xl">
-                      <div className="flex items-start justify-between gap-4 border-b border-outline pb-4">
-                        <div>
-                          <span className="font-mono text-[11px] font-semibold uppercase text-brand-blue">
-                            {t("manifestTab.printModal.eyebrow")}
-                          </span>
-                          <h4 className="mt-1 font-display text-[20px] font-bold text-midnight-ink">
-                            {t("manifestTab.printModal.title", {
-                              code: closedSnapshot.code,
-                            })}
-                          </h4>
-                          <p className="font-mono text-[12px] text-slate-subtle">
-                            {t("manifestTab.printModal.closedAt", {
-                              time: formatCourierTimestamp(
-                                closedSnapshot.closedAt,
-                                locale,
-                                "time"
-                              ),
-                            })}
-                          </p>
-                        </div>
-                        <button
-                          type="button"
-                          onClick={() => setShowPrintModal(false)}
-                          aria-label={t("manifestTab.printModal.closeAria")}
-                          className="rounded-lg p-1.5 text-slate-muted hover:bg-surface-muted cursor-pointer"
-                        >
-                          <X className="h-5 w-5" aria-hidden="true" />
-                        </button>
-                      </div>
-
-                      <div className="my-4 grid grid-cols-2 gap-3 rounded-xl bg-surface-subtle p-3.5 font-mono text-[13px]">
-                        <div>
-                          <span className="block text-[11px] text-slate-subtle">
-                            {t("manifestTab.printModal.totalPackages")}
-                          </span>
-                          <strong className="text-midnight-ink">
-                            {closedSnapshot.packageCount}
-                          </strong>
-                        </div>
-                        <div>
-                          <span className="block text-[11px] text-slate-subtle">
-                            {t("manifestTab.printModal.totalWeight")}
-                          </span>
-                          <strong className="text-midnight-ink">
-                            {formatWeightLbs(
-                              closedSnapshot.totalWeightLbs,
-                              locale
-                            )}
-                          </strong>
-                        </div>
-                      </div>
-
-                      <ul className="max-h-48 divide-y divide-outline overflow-y-auto text-[13px]">
-                        {closedSnapshot.items.map((item) => (
-                          <li
-                            key={item.id}
-                            className="flex items-center justify-between py-2"
+                {showPrintModal &&
+                  closedSnapshot &&
+                  typeof document !== "undefined" &&
+                  createPortal(
+                    <div
+                      data-printable-manifest-root=""
+                      role="dialog"
+                      aria-modal="true"
+                      aria-label={t("manifestTab.printModal.ariaLabel", {
+                        code: closedSnapshot.code,
+                      })}
+                      className="fixed inset-0 z-50 flex items-center justify-center bg-midnight-ink/60 p-4 backdrop-blur-xs"
+                    >
+                      <div
+                        data-printable-manifest=""
+                        className="w-full max-w-2xl rounded-2xl border border-outline bg-surface p-6 shadow-2xl"
+                      >
+                        <div className="flex items-start justify-between gap-4 border-b border-outline pb-4">
+                          <div className="space-y-2">
+                            <EntrekiaLogo
+                              variant="light"
+                              size="sm"
+                              showWordmark
+                            />
+                            <div>
+                              <span className="font-mono text-[11px] font-semibold uppercase text-brand-blue">
+                                {t("manifestTab.printModal.eyebrow")}
+                              </span>
+                              <h4 className="mt-0.5 font-display text-[22px] font-extrabold text-midnight-ink">
+                                {t("manifestTab.printModal.title", {
+                                  code: closedSnapshot.code,
+                                })}
+                              </h4>
+                              <p className="font-mono text-[12px] text-slate-subtle">
+                                {t("manifestTab.printModal.closedAt", {
+                                  time: formatCourierTimestamp(
+                                    closedSnapshot.closedAt,
+                                    locale,
+                                    "datetime"
+                                  ),
+                                })}
+                              </p>
+                            </div>
+                          </div>
+                          <button
+                            type="button"
+                            data-print-hide=""
+                            onClick={() => setShowPrintModal(false)}
+                            aria-label={t("manifestTab.printModal.closeAria")}
+                            className="rounded-lg p-1.5 text-slate-muted hover:bg-surface-muted cursor-pointer"
                           >
-                            <span className="font-mono font-semibold text-midnight-ink">
-                              {item.trackingCode} · {item.lockerCode}
-                            </span>
-                            <span className="font-mono text-slate-muted tabular-nums">
-                              {formatWeightLbs(item.weightLbs, locale)}
-                            </span>
-                          </li>
-                        ))}
-                      </ul>
+                            <X className="h-5 w-5" aria-hidden="true" />
+                          </button>
+                        </div>
 
-                      <div className="mt-5 flex items-center justify-end gap-2.5 border-t border-outline pt-4">
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          onClick={() => setShowPrintModal(false)}
+                        <div className="my-4 grid grid-cols-2 gap-3 rounded-xl border border-outline bg-surface-subtle p-4 font-mono text-[13px]">
+                          <div>
+                            <span className="block text-[11px] text-slate-subtle">
+                              {t("manifestTab.printModal.totalPackages")}
+                            </span>
+                            <strong className="text-[18px] text-midnight-ink tabular-nums">
+                              {closedSnapshot.packageCount}
+                            </strong>
+                          </div>
+                          <div>
+                            <span className="block text-[11px] text-slate-subtle">
+                              {t("manifestTab.printModal.totalWeight")}
+                            </span>
+                            <strong className="text-[18px] text-midnight-ink tabular-nums">
+                              {formatWeightLbs(
+                                closedSnapshot.totalWeightLbs,
+                                locale
+                              )}
+                            </strong>
+                          </div>
+                        </div>
+
+                        <div className="max-h-56 overflow-y-auto print:max-h-none print:overflow-visible">
+                          <table className="w-full border-collapse text-left text-[12.5px]">
+                            <thead>
+                              <tr className="border-b border-outline font-sans text-[11.5px] font-semibold uppercase tracking-[0.04em] text-slate-subtle">
+                                <th className="py-2 pr-3">
+                                  {t("manifestTab.colCode")}
+                                </th>
+                                <th className="py-2 pr-3">
+                                  {t("manifestTab.colCustomer")}
+                                </th>
+                                <th className="py-2 pr-3">
+                                  {t("receptionTable.colModality")}
+                                </th>
+                                <th className="py-2 text-right">
+                                  {t("manifestTab.colWeight")}
+                                </th>
+                              </tr>
+                            </thead>
+                            <tbody className="divide-y divide-outline">
+                              {closedSnapshot.items.map((item) => (
+                                <tr key={item.id}>
+                                  <td className="py-2 pr-3 font-mono font-semibold text-midnight-ink">
+                                    {item.trackingCode}
+                                  </td>
+                                  <td className="py-2 pr-3 text-midnight-ink">
+                                    {item.customerName}{" "}
+                                    <span className="font-mono text-[11.5px] text-slate-subtle">
+                                      · {item.lockerCode}
+                                    </span>
+                                  </td>
+                                  <td className="py-2 pr-3 text-slate-muted">
+                                    {tCommon(`modality.${item.modality}`)}
+                                  </td>
+                                  <td className="py-2 text-right font-mono text-midnight-ink tabular-nums">
+                                    {formatWeightLbs(item.weightLbs, locale)}
+                                  </td>
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
+
+                        <div
+                          data-print-hide=""
+                          className="mt-5 flex items-center justify-end gap-2.5 border-t border-outline pt-4"
                         >
-                          {t("manifestTab.printModal.closeBtn")}
-                        </Button>
-                        <Button
-                          variant="primary"
-                          size="sm"
-                          onClick={() => window.print()}
-                        >
-                          <Printer className="h-4 w-4" aria-hidden="true" />
-                          {t("manifestTab.printModal.printBtn")}
-                        </Button>
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => setShowPrintModal(false)}
+                          >
+                            {t("manifestTab.printModal.closeBtn")}
+                          </Button>
+                          <Button
+                            variant="primary"
+                            size="sm"
+                            onClick={() => window.print()}
+                          >
+                            <Printer className="h-4 w-4" aria-hidden="true" />
+                            {t("manifestTab.printModal.printBtn")}
+                          </Button>
+                        </div>
                       </div>
-                    </div>
-                  </div>
-                )}
+                    </div>,
+                    document.body
+                  )}
               </div>
             )}
 

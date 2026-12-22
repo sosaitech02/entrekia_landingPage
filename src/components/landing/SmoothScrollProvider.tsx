@@ -15,6 +15,7 @@ import { usePathname } from "@/i18n/navigation";
 import {
   LOCALE_SCROLL_RESTORE_KEY,
   LOCALE_SCROLL_RESTORE_TTL_MS,
+  LOCALE_TRANSITION_END_EVENT,
   SCROLLYTELLING_READY_EVENT,
   readScrollytellingRuntimeState,
   type LocaleScrollRestorePayload,
@@ -293,6 +294,7 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
           window.scrollTo({ top: targetY, left: 0, behavior: "instant" });
           stApi?.update();
           window.dispatchEvent(new Event("entrekia:scroll"));
+          window.dispatchEvent(new CustomEvent(LOCALE_TRANSITION_END_EVENT));
         });
       };
 
