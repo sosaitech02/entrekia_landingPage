@@ -9,9 +9,9 @@ function ScrollytellingSkeleton() {
     <section
       id="como-funciona"
       aria-label={t("skeletonScrollytellingAria")}
-      className="w-full scroll-mt-20 bg-[#EEF3F9]"
+      className="scrollytelling-track relative w-full scroll-mt-20 bg-[#EEF3F9]"
     >
-      <div className="mx-auto flex min-h-[calc(100svh-64px)] w-full items-center justify-center px-4 py-3">
+      <div className="sticky top-16 mx-auto flex h-[calc(100svh-64px)] w-full items-center justify-center px-4 py-3">
         <div className="aspect-video w-full max-w-[min(100%,1440px,calc((100svh-88px)*16/9))] max-h-[calc(100svh-88px)] animate-pulse rounded-xl bg-surface-muted/60" />
       </div>
     </section>

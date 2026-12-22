@@ -100,7 +100,10 @@ export default async function DashboardPage() {
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-[1280px] flex-1 px-5 py-10 sm:px-8">
+      <main
+        data-locale-content=""
+        className="mx-auto w-full max-w-[1280px] flex-1 px-5 py-10 sm:px-8"
+      >
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
             <span className="font-sans text-[12px] font-bold uppercase tracking-[0.08em] text-brand-blue">

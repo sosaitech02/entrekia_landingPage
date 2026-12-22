@@ -95,7 +95,7 @@ export default async function DemoPage() {
         </div>
       </header>
 
-      <main className="flex-1">
+      <main data-locale-content="" className="flex-1">
         <div className="mx-auto max-w-[1240px] px-5 pt-7 sm:px-8 lg:px-10">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>

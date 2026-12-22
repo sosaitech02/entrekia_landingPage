@@ -40,7 +40,7 @@ export default async function HomePage() {
         <NextIntlClientProvider locale={locale} messages={navMessages}>
           <Navbar showScrollProgress />
         </NextIntlClientProvider>
-        <main className="flex-1">
+        <main data-locale-content="" className="flex-1">
           <HeroSection />
           <NextIntlClientProvider locale={locale} messages={belowFoldMessages}>
             <LazyScrollytellingCanvas />

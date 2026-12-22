@@ -15,8 +15,6 @@ import { usePathname } from "@/i18n/navigation";
 import {
   LOCALE_SCROLL_RESTORE_KEY,
   LOCALE_SCROLL_RESTORE_TTL_MS,
-  LOCALE_TRANSITION_END_EVENT,
-  SCROLLYTELLING_READY_EVENT,
   readScrollytellingRuntimeState,
   type LocaleScrollRestorePayload,
 } from "@/lib/scrollytelling-bridge";
@@ -34,6 +32,7 @@ const SmoothNavigationContext =
   createContext<SmoothNavigationContextValue | null>(null);
 
 const ANCHOR_TOP_OFFSET = 88;
+const STICKY_NAVBAR_HEIGHT = 64;
 
 function cleanHashId(hash: string): string {
   return hash.replace(/^\/?#/, "").trim();
@@ -166,18 +165,14 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
       let targetY: number;
 
       if (cleanId === "como-funciona") {
-        // Aterrizar siempre al inicio exacto del <section> / Escena 1
+        // Track sticky determinista: aterriza en el inicio exacto del <section> / Escena 1
         const st = scrollTriggerRef.current?.getById("entrekia-scrollytelling");
         if (st && typeof st.start === "number") {
           targetY = Math.max(0, st.start);
         } else {
-          const pinSpacer = el.querySelector<HTMLElement>(".pin-spacer");
-          const anchorEl = pinSpacer ?? el;
           targetY = Math.max(
             0,
-            anchorEl.getBoundingClientRect().top +
-              window.scrollY -
-              ANCHOR_TOP_OFFSET
+            el.getBoundingClientRect().top + window.scrollY - STICKY_NAVBAR_HEIGHT
           );
         }
       } else {
@@ -243,19 +238,16 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
     }
   }, []);
 
-  // Restauración limpia tras cambio de idioma (`ES <-> EN`) en 4 escenarios (Hero, sección, scrollytelling fijado, #hash)
+  // Sincronización liviana tras cambio de idioma (`ES <-> EN`):
+  // gracias a `.scrollytelling-track`, la altura del documento nunca colapsa 3800px.
   useEffect(() => {
     const saved = consumeLocaleScrollRestore(pathname);
 
     if (saved) {
       restoredForLocaleRef.current = locale;
       let cancelled = false;
-      let executed = false;
 
-      const applyRestore = async () => {
-        if (executed || cancelled) return;
-        executed = true;
-
+      const syncOnce = async () => {
         if (document.fonts?.ready) {
           try {
             await document.fonts.ready;
@@ -269,8 +261,8 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
           if (cancelled) return;
 
           const stApi = scrollTriggerRef.current;
-          stApi?.refresh();
           lenisRef.current?.resize();
+          stApi?.refresh();
 
           let targetY = saved.y;
           if (saved.inScrollytelling) {
@@ -279,7 +271,11 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
             const start =
               typeof st?.start === "number" ? st.start : bridge?.start;
             const end = typeof st?.end === "number" ? st.end : bridge?.end;
-            if (typeof start === "number" && typeof end === "number" && end > start) {
+            if (
+              typeof start === "number" &&
+              typeof end === "number" &&
+              end > start
+            ) {
               targetY = Math.max(
                 0,
                 start + saved.scrollyProgress * (end - start)
@@ -287,47 +283,25 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
             }
           }
 
-          lenisRef.current?.scrollTo(targetY, {
-            immediate: true,
-            force: true,
-          });
-          window.scrollTo({ top: targetY, left: 0, behavior: "instant" });
+          if (Math.abs(window.scrollY - targetY) > 2) {
+            lenisRef.current?.scrollTo(targetY, {
+              immediate: true,
+              force: true,
+            });
+            window.scrollTo({ top: targetY, left: 0, behavior: "instant" });
+          }
+
           stApi?.update();
           window.dispatchEvent(new Event("entrekia:scroll"));
-          window.dispatchEvent(new CustomEvent(LOCALE_TRANSITION_END_EVENT));
         });
       };
 
-      const isAlreadyReady =
-        Boolean(scrollTriggerRef.current?.getById("entrekia-scrollytelling")) ||
-        Boolean(readScrollytellingRuntimeState());
-
-      if (isAlreadyReady) {
-        void applyRestore();
-        return () => {
-          cancelled = true;
-        };
-      }
-
-      const onReady = () => {
-        void applyRestore();
-      };
-      window.addEventListener(SCROLLYTELLING_READY_EVENT, onReady, {
-        once: true,
-      });
-      // Timeout de seguridad de 600ms para móvil o prefers-reduced-motion
-      const fallbackTimer = window.setTimeout(() => {
-        void applyRestore();
-      }, 600);
-
+      void syncOnce();
       return () => {
         cancelled = true;
-        window.removeEventListener(SCROLLYTELLING_READY_EVENT, onReady);
-        window.clearTimeout(fallbackTimer);
       };
     }
 
-    // Si no fue un cambio de idioma pero entramos a `/` con hash (ej. `/demo` -> `/#calculadora`)
     if (restoredForLocaleRef.current === locale) {
       return;
     }

@@ -441,7 +441,10 @@ export default async function TrackCodePage({
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-[1120px] flex-1 px-5 py-10 sm:px-8">
+      <main
+        data-locale-content=""
+        className="mx-auto w-full max-w-[1120px] flex-1 px-5 py-10 sm:px-8"
+      >
         <Suspense
           fallback={
             <div className="h-[460px] w-full animate-pulse rounded-2xl border border-outline bg-surface" />

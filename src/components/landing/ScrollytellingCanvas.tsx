@@ -21,6 +21,7 @@ import {
   Smile,
   Wifi,
 } from "lucide-react";
+import { cn } from "@/lib/cn";
 import { buttonVariants } from "@/components/ui/Button";
 import { SmoothAnchorLink } from "@/components/ui/SmoothAnchorLink";
 import { StatusBadge } from "@/components/ui/StatusBadge";
@@ -436,12 +437,10 @@ export function ScrollytellingCanvas() {
             defaults: { ease: "power2.out" },
             scrollTrigger: {
               id: "entrekia-scrollytelling",
-              trigger: pinEl,
+              trigger: sectionEl,
               start: "top 64px",
-              end: "+=3800",
-              pin: true,
+              end: "bottom bottom",
               scrub: 0.6,
-              anticipatePin: 1,
               invalidateOnRefresh: true,
               onRefresh: (self) => {
                 // Force immediate sync if jumping by anchor directly to start/end
@@ -632,14 +631,17 @@ export function ScrollytellingCanvas() {
       ref={sectionRef}
       id="como-funciona"
       aria-label={t("sectionAriaLabel")}
-      className="relative w-full scroll-mt-20 bg-[#EEF3F9]"
+      className={cn(
+        "relative w-full scroll-mt-20 bg-[#EEF3F9]",
+        effectiveMode !== "fallback" && "scrollytelling-track"
+      )}
     >
-      {/* DESKTOP 3D SCROLLYTELLING ENGINE (>= 768px & motion enabled) */}
+      {/* DESKTOP 3D SCROLLYTELLING ENGINE (>= 768px & motion enabled, GPU sticky track) */}
       {effectiveMode === "desktop" && (
         <>
         <div
           ref={pinContainerRef}
-          className="relative flex h-[calc(100svh-64px)] min-h-[calc(100svh-64px)] w-full items-center justify-center overflow-hidden bg-[#EEF3F9] py-3"
+          className="sticky top-16 flex h-[calc(100svh-64px)] w-full items-center justify-center overflow-x-clip bg-[#EEF3F9] py-3"
         >
           {/* Locked 16:9 spatial stage constrained in both width and height (safe on 1366x768, 1280x720, 1920+) */}
           <div
@@ -1132,7 +1134,7 @@ export function ScrollytellingCanvas() {
         {/* Transición inferior limpia hacia la sección blanca siguiente */}
         <div
           aria-hidden="true"
-          className="h-14 w-full bg-gradient-to-b from-transparent to-surface"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-14 bg-gradient-to-b from-transparent to-surface"
         />
         </>
       )}
@@ -1301,7 +1303,7 @@ export function ScrollytellingCanvas() {
       {effectiveMode === "pending" && (
         <div
           aria-hidden="true"
-          className="mx-auto flex min-h-[calc(100svh-64px)] w-full items-center justify-center bg-[#EEF3F9]"
+          className="sticky top-16 mx-auto flex h-[calc(100svh-64px)] w-full items-center justify-center bg-[#EEF3F9]"
         >
           <div className="aspect-video w-full max-w-[min(100%,1440px,calc((100svh-88px)*16/9))] max-h-[calc(100svh-88px)] bg-[#EEF3F9]" />
         </div>

@@ -3,7 +3,6 @@ import { Inter, JetBrains_Mono, Manrope } from "next/font/google";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getMessages } from "next-intl/server";
-import { LocaleTransitionVeil } from "@/components/ui/LocaleTransitionVeil";
 import { RouteScrollReset } from "@/components/ui/RouteScrollReset";
 import { RouteTransitionBar } from "@/components/ui/RouteTransitionBar";
 import { pickMessages, type AppMessages } from "@/i18n/messages";
@@ -104,7 +103,6 @@ export default async function RootLayout({
         <RouteTransitionBar />
         <NextIntlClientProvider locale={locale} messages={clientMessages}>
           <RouteScrollReset />
-          <LocaleTransitionVeil />
           {children}
         </NextIntlClientProvider>
       </body>

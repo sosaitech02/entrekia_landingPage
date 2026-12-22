@@ -1,38 +1,37 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
 import { cn } from "@/lib/cn";
 import {
   LOCALE_SCROLL_RESTORE_KEY,
-  LOCALE_TRANSITION_START_EVENT,
   readScrollytellingRuntimeState,
   type LocaleScrollRestorePayload,
-  type LocaleTransitionStartDetail,
 } from "@/lib/scrollytelling-bridge";
 
-const VEIL_LEAD_IN_MS = 100;
+const SWITCH_SAFETY_TIMEOUT_MS = 1200;
 
-function isViewportOverDarkZone(
-  scrolly: ReturnType<typeof readScrollytellingRuntimeState>
-): boolean {
-  if (scrolly?.inScrollytelling && scrolly.scrollyProgress >= 0.28) {
-    return true;
-  }
+let globalSwitchSafetyTimer: number | null = null;
 
-  const darkSelectors = ["#empresas-piloto", "footer"];
-  const midY = window.innerHeight * 0.45;
-  for (const selector of darkSelectors) {
-    const el = document.querySelector<HTMLElement>(selector);
-    if (!el) continue;
-    const rect = el.getBoundingClientRect();
-    if (rect.top <= midY && rect.bottom >= midY) {
-      return true;
-    }
+function scheduleGlobalSwitchSafetyReset() {
+  if (typeof window === "undefined") return;
+  if (globalSwitchSafetyTimer !== null) {
+    window.clearTimeout(globalSwitchSafetyTimer);
   }
-  return false;
+  globalSwitchSafetyTimer = window.setTimeout(() => {
+    delete document.documentElement.dataset.localeSwitching;
+    globalSwitchSafetyTimer = null;
+  }, SWITCH_SAFETY_TIMEOUT_MS);
+}
+
+function clearGlobalSwitchSafetyReset() {
+  if (typeof window === "undefined") return;
+  if (globalSwitchSafetyTimer !== null) {
+    window.clearTimeout(globalSwitchSafetyTimer);
+    globalSwitchSafetyTimer = null;
+  }
 }
 
 export interface LocaleSwitcherProps {
@@ -50,29 +49,43 @@ export function LocaleSwitcher({
   const t = useTranslations("Common");
   const pathname = usePathname();
   const router = useRouter();
-  const navTimerRef = useRef<number | null>(null);
+  const [isPending, startTransition] = useTransition();
+  const [pendingLocale, setPendingLocale] = useState<AppLocale | null>(null);
+  const wasPendingRef = useRef(false);
 
+  const optimisticLocale: AppLocale =
+    isPending && pendingLocale ? pendingLocale : locale;
+
+  // Si la transición concluye sin desmontar esta instancia, limpia `data-locale-switching` en el siguiente frame
   useEffect(() => {
+    if (isPending) {
+      wasPendingRef.current = true;
+      return;
+    }
+    if (!wasPendingRef.current) return;
+    wasPendingRef.current = false;
+    clearGlobalSwitchSafetyReset();
+
+    let raf2 = 0;
+    const raf1 = window.requestAnimationFrame(() => {
+      raf2 = window.requestAnimationFrame(() => {
+        delete document.documentElement.dataset.localeSwitching;
+      });
+    });
     return () => {
-      if (navTimerRef.current !== null) {
-        window.clearTimeout(navTimerRef.current);
-      }
+      window.cancelAnimationFrame(raf1);
+      window.cancelAnimationFrame(raf2);
     };
-  }, []);
+  }, [isPending, locale]);
 
   function handleSelect(nextLocale: AppLocale) {
-    if (nextLocale === locale) return;
-
-    if (navTimerRef.current !== null) {
-      window.clearTimeout(navTimerRef.current);
-      navTimerRef.current = null;
-    }
+    if (nextLocale === optimisticLocale) return;
 
     const search = typeof window !== "undefined" ? window.location.search : "";
     const hash = typeof window !== "undefined" ? window.location.hash : "";
-    const scrolly = readScrollytellingRuntimeState();
 
     try {
+      const scrolly = readScrollytellingRuntimeState();
       const payload: LocaleScrollRestorePayload = {
         y: window.scrollY,
         hash,
@@ -89,41 +102,27 @@ export function LocaleSwitcher({
       // Ignore storage failures in restricted contexts
     }
 
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
+    // 1. Indicador optimista inmediato (0 ms)
+    setPendingLocale(nextLocale);
 
-    const performNavigation = () => {
-      onSwitch?.();
+    // 2. Cross-fade sutil solo en `[data-locale-content]` (sin velo ni blur)
+    document.documentElement.dataset.localeSwitching = "true";
+    scheduleGlobalSwitchSafetyReset();
+
+    // 3. Navegación inmediata dentro de `startTransition` conservando scroll, ?tab y #hash
+    onSwitch?.();
+    startTransition(() => {
       router.replace(`${pathname}${search}${hash}`, {
         locale: nextLocale,
         scroll: false,
       });
-    };
-
-    if (reducedMotion) {
-      performNavigation();
-      return;
-    }
-
-    const isDark = isViewportOverDarkZone(scrolly);
-    window.dispatchEvent(
-      new CustomEvent<LocaleTransitionStartDetail>(
-        LOCALE_TRANSITION_START_EVENT,
-        { detail: { dark: isDark } }
-      )
-    );
-
-    navTimerRef.current = window.setTimeout(() => {
-      navTimerRef.current = null;
-      performNavigation();
-    }, VEIL_LEAD_IN_MS);
+    });
   }
 
   const buttonBase = cn(
-    "inline-flex items-center justify-center rounded-md font-mono font-semibold uppercase tracking-[0.04em] transition-colors duration-[180ms] ease-out cursor-pointer",
+    "relative z-10 inline-flex items-center justify-center rounded-full font-mono font-semibold uppercase tracking-[0.04em] transition-colors duration-[180ms] ease-out cursor-pointer select-none",
     "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-1",
-    size === "sm" ? "h-7 px-2 text-[11.5px]" : "h-8 px-2.5 text-[12px]"
+    size === "sm" ? "h-7 min-w-[34px] px-2 text-[11.5px]" : "h-8 min-w-[40px] px-2.5 text-[12px]"
   );
 
   return (
@@ -131,33 +130,43 @@ export function LocaleSwitcher({
       role="group"
       aria-label={t("localeSwitcher.ariaLabel")}
       className={cn(
-        "inline-flex shrink-0 items-center rounded-lg border border-outline bg-surface-subtle p-0.5",
+        "relative inline-grid shrink-0 grid-cols-2 rounded-full border border-outline bg-surface-subtle p-0.5",
         className
       )}
     >
+      {/* Pill deslizante inmediato (180 ms) */}
+      <span
+        aria-hidden="true"
+        className={cn(
+          "pointer-events-none absolute inset-y-0.5 left-0.5 w-[calc(50%-2px)] rounded-full bg-[#0065CA] shadow-xs transition-transform duration-[180ms] ease-out motion-reduce:transition-none",
+          optimisticLocale === "en" ? "translate-x-full" : "translate-x-0"
+        )}
+      />
+
       <button
         type="button"
         onClick={() => handleSelect("es")}
-        aria-current={locale === "es" ? "true" : undefined}
+        aria-current={optimisticLocale === "es" ? "true" : undefined}
         aria-label={t("localeSwitcher.switchToEs")}
         className={cn(
           buttonBase,
-          locale === "es"
-            ? "bg-[#0065CA] text-white shadow-xs"
+          optimisticLocale === "es"
+            ? "text-white"
             : "text-slate-muted hover:text-midnight-ink"
         )}
       >
         {t("localeSwitcher.esLabel")}
       </button>
+
       <button
         type="button"
         onClick={() => handleSelect("en")}
-        aria-current={locale === "en" ? "true" : undefined}
+        aria-current={optimisticLocale === "en" ? "true" : undefined}
         aria-label={t("localeSwitcher.switchToEn")}
         className={cn(
           buttonBase,
-          locale === "en"
-            ? "bg-[#0065CA] text-white shadow-xs"
+          optimisticLocale === "en"
+            ? "text-white"
             : "text-slate-muted hover:text-midnight-ink"
         )}
       >

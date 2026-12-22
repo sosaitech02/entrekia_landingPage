@@ -162,6 +162,31 @@ input[type="range"].entrekia-slider::-moz-range-thumb {
   }
 }
 
+/* Cross-fade sutil en cambio ES <-> EN (solo contenido, nunca Navbar ni transform) */
+[data-locale-content] {
+  transition: opacity 180ms ease-out;
+}
+
+html[data-locale-switching="true"] [data-locale-content] {
+  opacity: 0.72;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-locale-content] {
+    transition: none;
+  }
+  html[data-locale-switching="true"] [data-locale-content] {
+    opacity: 1;
+  }
+}
+
+/* Track determinista para scrollytelling sticky sin colapso de altura al cambiar de idioma */
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .scrollytelling-track {
+    min-height: calc(100svh - 64px + 3800px);
+  }
+}
+
 /* Clean 1-page portrait print view for closed Manifest snapshot (MNF-1904) */
 @media print {
   @page {
