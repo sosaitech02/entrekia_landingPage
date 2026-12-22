@@ -1,5 +1,19 @@
 export type PlatformCategoryId = "operacion" | "clientes" | "control";
 
+export type PlatformModuleMessageKey =
+  | "paqueteriaPrealertas"
+  | "manifiestosAutomaticos"
+  | "controlIncidencias"
+  | "escaneoQrRoles"
+  | "alertasWhatsapp"
+  | "portalRastreo"
+  | "retiroDelivery"
+  | "comprasSaldos"
+  | "reportesTiempoReal"
+  | "migracionExcel"
+  | "asistenteIaOcr"
+  | "programaPiloto";
+
 export type PlatformIconName =
   | "package"
   | "clipboard"
@@ -16,52 +30,43 @@ export type PlatformIconName =
 
 export interface PlatformModuleItem {
   id: string;
-  title: string;
-  description: string;
+  messageKey: PlatformModuleMessageKey;
   href: string;
   icon: PlatformIconName;
-  badge?: string;
   highlightFeature?: string;
+  isRoadmap?: boolean;
 }
 
 export interface PlatformCategory {
   id: PlatformCategoryId;
-  label: string;
-  subtitle: string;
-  items: PlatformModuleItem[];
+  items: readonly PlatformModuleItem[];
 }
 
 export const PLATFORM_CATEGORIES: readonly PlatformCategory[] = [
   {
     id: "operacion",
-    label: "Operación y Bodega",
-    subtitle: "Control desde recepción en EE. UU. hasta despacho",
     items: [
       {
         id: "paqueteria-prealertas",
-        title: "Paquetería y Pre-alertas",
-        description: "Registro ágil con peso, casillero e historial completo.",
+        messageKey: "paqueteriaPrealertas",
         href: "/demo?tab=recepcion",
         icon: "package",
       },
       {
         id: "manifiestos-automaticos",
-        title: "Manifiestos Automáticos",
-        description: "Consolida lotes aéreos o marítimos y exporta en 1 clic.",
+        messageKey: "manifiestosAutomaticos",
         href: "/demo?tab=manifiesto",
         icon: "clipboard",
       },
       {
         id: "control-incidencias",
-        title: "Control de Incidencias",
-        description: "Aísla reclamos y cierres trazables sin frenar tu lote.",
+        messageKey: "controlIncidencias",
         href: "/demo?tab=incidencias",
         icon: "shield-alert",
       },
       {
         id: "escaneo-qr-roles",
-        title: "Escaneo QR y Roles",
-        description: "Recepción en PC o móvil con permisos por sucursal.",
+        messageKey: "escaneoQrRoles",
         href: "/#funcionalidades",
         icon: "qr-code",
         highlightFeature: "escaneo",
@@ -70,35 +75,29 @@ export const PLATFORM_CATEGORIES: readonly PlatformCategory[] = [
   },
   {
     id: "clientes",
-    label: "Clientes y WhatsApp",
-    subtitle: "Comunicación proactiva y autoservicio 24/7",
     items: [
       {
         id: "alertas-whatsapp",
-        title: "Alertas por WhatsApp",
-        description: "Avisos automáticos en cada cambio clave de estado.",
+        messageKey: "alertasWhatsapp",
         href: "/demo?tab=whatsapp",
         icon: "message-circle",
       },
       {
         id: "portal-rastreo",
-        title: "Portal de Rastreo Propio",
-        description: "Consulta pública 24/7 sin saturar tu chat operativo.",
+        messageKey: "portalRastreo",
         href: "/track/ETK-4082",
         icon: "map-pin",
       },
       {
         id: "retiro-delivery",
-        title: "Retiro y Delivery",
-        description: "Coordina entregas en oficina y rutas a domicilio.",
+        messageKey: "retiroDelivery",
         href: "/#funcionalidades",
         icon: "truck",
         highlightFeature: "retiro",
       },
       {
         id: "compras-saldos",
-        title: "Compras por Encargo y Saldos",
-        description: "Cotizaciones, anticipos y control de cobros por libra.",
+        messageKey: "comprasSaldos",
         href: "/#funcionalidades",
         icon: "wallet",
         highlightFeature: "compras",
@@ -107,37 +106,31 @@ export const PLATFORM_CATEGORIES: readonly PlatformCategory[] = [
   },
   {
     id: "control",
-    label: "Control y Evolución",
-    subtitle: "Visibilidad ejecutiva y transición acompañada",
     items: [
       {
         id: "reportes-tiempo-real",
-        title: "Reportes en Tiempo Real",
-        description: "Paquetes por estado, entregas e ingresos sin Excel.",
+        messageKey: "reportesTiempoReal",
         href: "/#funcionalidades",
         icon: "bar-chart",
         highlightFeature: "reportes",
       },
       {
         id: "migracion-excel",
-        title: "Migración desde Excel",
-        description: "Importación guiada de clientes, casilleros y tarifas.",
+        messageKey: "migracionExcel",
         href: "/#empresas-piloto",
         icon: "upload",
       },
       {
         id: "asistente-ia-ocr",
-        title: "Asistente IA y OCR",
-        description: "Lectura inteligente de etiquetas y soporte 24/7.",
+        messageKey: "asistenteIaOcr",
         href: "/#funcionalidades",
         icon: "sparkles",
-        badge: "Hoja de ruta",
         highlightFeature: "ia-ocr",
+        isRoadmap: true,
       },
       {
         id: "programa-piloto",
-        title: "Programa Empresas Piloto",
-        description: "Acompañamiento directo en la puesta en marcha de tu agencia.",
+        messageKey: "programaPiloto",
         href: "/#empresas-piloto",
         icon: "shield-check",
       },

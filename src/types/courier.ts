@@ -1,3 +1,11 @@
+import type { AppLocale } from "@/i18n/routing";
+
+/**
+ * Idioma preferido del cliente o agencia para comunicaciones y portal
+ * (preparado para persistencia futura en base de datos, sin lógica de backend en MVP landing).
+ */
+export type PreferredLocale = AppLocale;
+
 export type PackageStatus =
   | "pre_alerted"
   | "received_miami"

@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import Link from "next/link";
+import { NextIntlClientProvider, hasLocale } from "next-intl";
+import { getLocale, getMessages, getTranslations } from "next-intl/server";
 import {
   AlertTriangle,
   ArrowLeft,
@@ -15,26 +16,26 @@ import {
 import { EntrekiaLogo } from "@/components/brand/EntrekiaLogo";
 import { TrackingSearchForm } from "@/components/app/TrackingSearchForm";
 import { buttonVariants } from "@/components/ui/Button";
+import { LocaleSwitcher } from "@/components/ui/LocaleSwitcher";
 import { SmoothAnchorLink } from "@/components/ui/SmoothAnchorLink";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { TrackingCode } from "@/components/ui/TrackingCode";
 import {
   MOCK_PACKAGES,
   getIncidentByPackageCode,
+  getMockPackages,
   getNotificationsByPackageCode,
   getPackageByCode,
 } from "@/data/mock-courier";
-import { WHATSAPP_DEMO_URL } from "@/lib/constants";
-
-export const metadata: Metadata = {
-  title: "Portal Público de Rastreo",
-  description:
-    "Consulta en tiempo real el estado, peso y línea de tiempo de tu envío en el corredor EE. UU. ↔ LATAM con ENTREKIA.",
-  robots: {
-    index: false,
-    follow: false,
-  },
-};
+import { pickMessages, type AppMessages } from "@/i18n/messages";
+import { Link } from "@/i18n/navigation";
+import { routing, type AppLocale } from "@/i18n/routing";
+import {
+  formatCourierTimestamp,
+  formatUsd,
+  formatWeightLbs,
+} from "@/lib/formatters";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 const TRACKING_CODE_PATTERN = /^[A-Z0-9-]{3,24}$/i;
 
@@ -52,36 +53,64 @@ function sanitizeTrackingCode(rawCode: string): string | null {
   return normalized;
 }
 
+export async function generateMetadata({
+  params,
+}: PageProps<"/[locale]/track/[code]">): Promise<Metadata> {
+  const { locale, code } = await params;
+
+  if (!hasLocale(routing.locales, locale)) {
+    return {
+      robots: {
+        index: false,
+        follow: false,
+      },
+    };
+  }
+
+  const t = await getTranslations({ locale, namespace: "Metadata" });
+  const validCode = sanitizeTrackingCode(code);
+  const baseTitle = t("routes.track.title");
+
+  return {
+    title: validCode ? `${validCode} · ${baseTitle}` : baseTitle,
+    description: t("routes.track.description"),
+    robots: {
+      index: false,
+      follow: false,
+    },
+  };
+}
+
 export function generateStaticParams() {
   return MOCK_PACKAGES.map((pkg) => ({
     code: pkg.trackingCode,
   }));
 }
 
-function formatDateTime(iso: string): string {
-  try {
-    return new Intl.DateTimeFormat("es-NI", {
-      day: "2-digit",
-      month: "short",
-      year: "numeric",
-      hour: "2-digit",
-      minute: "2-digit",
-    }).format(new Date(iso));
-  } catch {
-    return iso;
-  }
-}
-
 async function TrackingDetails({
   params,
+  locale,
+  trackingMessages,
 }: {
   params: Promise<{ code: string }>;
+  locale: AppLocale;
+  trackingMessages: Pick<AppMessages, "Common" | "Tracking">;
 }) {
-  const { code } = await params;
+  const [{ code }, t, tCommon] = await Promise.all([
+    params,
+    getTranslations("Tracking"),
+    getTranslations("Common"),
+  ]);
+
   const validCode = sanitizeTrackingCode(code);
-  const pkg = validCode ? getPackageByCode(validCode) : undefined;
-  const incident = validCode ? getIncidentByPackageCode(validCode) : undefined;
-  const notifications = validCode ? getNotificationsByPackageCode(validCode) : [];
+  const samplePackages = getMockPackages(locale);
+  const pkg = validCode ? getPackageByCode(validCode, locale) : undefined;
+  const incident = validCode
+    ? getIncidentByPackageCode(validCode, locale)
+    : undefined;
+  const notifications = validCode
+    ? getNotificationsByPackageCode(validCode, locale)
+    : [];
 
   if (!validCode || !pkg) {
     return (
@@ -92,21 +121,19 @@ async function TrackingDetails({
         <h1 className="mt-4 font-display text-[24px] font-extrabold text-midnight-ink">
           {validCode ? (
             <>
-              No encontramos el código{" "}
+              {t("notFound.titleCodePrefix")}{" "}
               <span className="font-mono text-brand-blue">{validCode}</span>
             </>
           ) : (
-            "Código de rastreo no válido"
+            t("notFound.titleInvalid")
           )}
         </h1>
         <p className="mt-2 font-sans text-[14.5px] leading-relaxed text-slate-muted">
-          {validCode
-            ? "En este entorno demostrativo puedes consultar los siguientes códigos de prueba del corredor Miami → Managua:"
-            : "Ingresa un código alfanumérico de entre 3 y 24 caracteres (por ejemplo, ETK-4082) o prueba uno de los códigos de muestra:"}
+          {validCode ? t("notFound.descNotFound") : t("notFound.descInvalid")}
         </p>
 
         <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
-          {MOCK_PACKAGES.map((sample) => (
+          {samplePackages.map((sample) => (
             <Link
               key={sample.id}
               href={`/track/${sample.trackingCode}`}
@@ -118,7 +145,9 @@ async function TrackingDetails({
         </div>
 
         <div className="mt-6 flex justify-center">
-          <TrackingSearchForm initialCode={validCode ?? ""} />
+          <NextIntlClientProvider locale={locale} messages={trackingMessages}>
+            <TrackingSearchForm initialCode={validCode ?? ""} />
+          </NextIntlClientProvider>
         </div>
       </div>
     );
@@ -132,13 +161,15 @@ async function TrackingDetails({
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
           <span className="font-sans text-[12px] font-bold uppercase tracking-[0.08em] text-brand-blue">
-            PORTAL DE RASTREO 24/7
+            {t("hero.eyebrow")}
           </span>
           <h1 className="mt-1 font-display text-[26px] font-extrabold tracking-[-0.02em] text-midnight-ink sm:text-[32px]">
-            Seguimiento de Envío
+            {t("hero.title")}
           </h1>
         </div>
-        <TrackingSearchForm initialCode={pkg.trackingCode} />
+        <NextIntlClientProvider locale={locale} messages={trackingMessages}>
+          <TrackingSearchForm initialCode={pkg.trackingCode} />
+        </NextIntlClientProvider>
       </div>
 
       {/* Tarjeta Resumen del Paquete */}
@@ -147,14 +178,17 @@ async function TrackingDetails({
           <div>
             <div className="flex flex-wrap items-center gap-3">
               <TrackingCode code={pkg.trackingCode} copyable size="lg" />
-              <StatusBadge status={pkg.status} />
+              <StatusBadge
+                status={pkg.status}
+                label={tCommon(`status.${pkg.status}`)}
+              />
             </div>
             <p className="mt-2 font-sans text-[14.5px] text-slate-muted">
-              Cliente:{" "}
+              {t("summary.customerLabel")}{" "}
               <strong className="font-semibold text-midnight-ink">
                 {pkg.customerName}
               </strong>{" "}
-              · Casillero{" "}
+              · {t("summary.lockerLabel")}{" "}
               <span className="font-mono font-semibold text-midnight-ink">
                 {pkg.lockerCode}
               </span>
@@ -166,13 +200,15 @@ async function TrackingDetails({
 
           <div className="rounded-xl border border-outline bg-surface-subtle px-4 py-3 text-right">
             <span className="block font-sans text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-subtle">
-              Total Estimado
+              {t("summary.totalLabel")}
             </span>
             <span className="font-mono text-[24px] font-semibold text-midnight-ink tabular-nums">
-              ${pkg.amountUsd.toFixed(2)}
+              {formatUsd(pkg.amountUsd, locale)}
             </span>
             <span className="block font-mono text-[11.5px] text-slate-subtle">
-              USD · {pkg.modality === "air" ? "Tarifa Aérea" : "Tarifa Marítima"}
+              {pkg.modality === "air"
+                ? t("summary.rateAir")
+                : t("summary.rateSea")}
             </span>
           </div>
         </div>
@@ -182,10 +218,10 @@ async function TrackingDetails({
           <div className="rounded-xl bg-surface-subtle p-3.5">
             <span className="flex items-center gap-1.5 font-sans text-[11.5px] font-semibold text-slate-subtle">
               <Scale className="h-3.5 w-3.5 text-brand-blue" aria-hidden="true" />
-              Peso Facturable
+              {t("summary.billableWeight")}
             </span>
             <p className="mt-1 font-mono text-[15px] font-semibold text-midnight-ink tabular-nums">
-              {pkg.weightLbs.toFixed(1)} lb
+              {formatWeightLbs(pkg.weightLbs, locale)}
             </p>
           </div>
 
@@ -196,18 +232,20 @@ async function TrackingDetails({
               ) : (
                 <Ship className="h-3.5 w-3.5 text-brand-blue" aria-hidden="true" />
               )}
-              Modalidad / Lote
+              {t("summary.modalityBatch")}
             </span>
             <p className="mt-1 font-mono text-[14px] font-semibold text-midnight-ink">
-              {pkg.modality === "air" ? "Aéreo" : "Marítimo"}{" "}
-              {pkg.manifestCode ? `· ${pkg.manifestCode}` : "· En espera"}
+              {tCommon(`modality.${pkg.modality}`)}{" "}
+              {pkg.manifestCode
+                ? `· ${pkg.manifestCode}`
+                : `· ${t("summary.awaitingBatch")}`}
             </p>
           </div>
 
           <div className="rounded-xl bg-surface-subtle p-3.5">
             <span className="flex items-center gap-1.5 font-sans text-[11.5px] font-semibold text-slate-subtle">
               <MapPin className="h-3.5 w-3.5 text-brand-blue" aria-hidden="true" />
-              Origen
+              {t("summary.origin")}
             </span>
             <p className="mt-1 font-sans text-[13.5px] font-semibold text-midnight-ink">
               {pkg.originHub}
@@ -220,7 +258,7 @@ async function TrackingDetails({
                 className="h-3.5 w-3.5 text-mint-ink"
                 aria-hidden="true"
               />
-              Destino / Sucursal
+              {t("summary.destination")}
             </span>
             <p className="mt-1 font-sans text-[13.5px] font-semibold text-midnight-ink">
               {pkg.destinationBranch}
@@ -239,13 +277,16 @@ async function TrackingDetails({
             />
             <div>
               <h2 className="font-display text-[16px] font-bold text-midnight-ink">
-                Incidencia registrada: {incident.code} — {incident.title}
+                {t("incident.heading", {
+                  code: incident.code,
+                  title: incident.title,
+                })}
               </h2>
               <p className="mt-1 font-sans text-[14px] text-slate-body">
                 {incident.description}
               </p>
               <p className="mt-2 font-mono text-[12px] text-slate-muted">
-                Responsable: {incident.assignedTo}
+                {t("incident.assignedTo", { actor: incident.assignedTo })}
               </p>
             </div>
           </div>
@@ -256,7 +297,7 @@ async function TrackingDetails({
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.35fr_0.65fr]">
         <section className="rounded-2xl border border-outline bg-surface p-6 shadow-card">
           <h2 className="font-display text-[18px] font-bold text-midnight-ink">
-            Línea de Tiempo Operativa ({pkg.events.length} eventos)
+            {t("timeline.heading", { count: pkg.events.length })}
           </h2>
           <ol className="mt-5 space-y-5 border-l-2 border-outline pl-5">
             {orderedEvents.map((evt, index) => {
@@ -276,7 +317,7 @@ async function TrackingDetails({
                       {evt.title}
                     </h3>
                     <span className="font-mono text-[12px] text-slate-subtle tabular-nums">
-                      {formatDateTime(evt.timestamp)}
+                      {formatCourierTimestamp(evt.timestamp, locale)}
                     </span>
                   </div>
                   <p className="mt-1 font-sans text-[13.5px] leading-relaxed text-slate-muted">
@@ -300,7 +341,7 @@ async function TrackingDetails({
                 aria-hidden="true"
               />
               <h2 className="font-display text-[15px] font-bold text-midnight-ink">
-                Avisos WhatsApp Enviados
+                {t("whatsapp.heading")}
               </h2>
             </div>
             <div className="mt-3 space-y-3">
@@ -312,13 +353,14 @@ async function TrackingDetails({
                   >
                     <p>{notif.messagePreview}</p>
                     <p className="mt-1.5 font-mono text-[11px] text-emerald-ink">
-                      {formatDateTime(notif.sentAt)} · {notif.recipientPhone}
+                      {formatCourierTimestamp(notif.sentAt, locale)} ·{" "}
+                      {notif.recipientPhone}
                     </p>
                   </div>
                 ))
               ) : (
                 <p className="font-sans text-[13px] text-slate-muted">
-                  Sin notificaciones registradas aún para este envío.
+                  {t("whatsapp.empty")}
                 </p>
               )}
             </div>
@@ -326,10 +368,10 @@ async function TrackingDetails({
 
           <section className="rounded-2xl border border-outline bg-surface p-5">
             <h2 className="font-display text-[14px] font-bold text-midnight-ink">
-              Probar otros códigos de muestra
+              {t("samples.heading")}
             </h2>
             <div className="mt-3 flex flex-wrap gap-2">
-              {MOCK_PACKAGES.map((sample) => (
+              {samplePackages.map((sample) => (
                 <Link
                   key={sample.id}
                   href={`/track/${sample.trackingCode}`}
@@ -350,18 +392,31 @@ async function TrackingDetails({
   );
 }
 
-export default function TrackCodePage({
+export default async function TrackCodePage({
   params,
 }: {
   params: Promise<{ code: string }>;
 }) {
+  const [locale, rawMessages, t, tCommon] = await Promise.all([
+    getLocale(),
+    getMessages(),
+    getTranslations("Tracking"),
+    getTranslations("Common"),
+  ]);
+  const appLocale = locale as AppLocale;
+  const trackingMessages = pickMessages(rawMessages as AppMessages, [
+    "Common",
+    "Tracking",
+  ]);
+  const whatsappDemoUrl = buildWhatsAppUrl(tCommon("whatsapp.demoMessage"));
+
   return (
     <div className="flex min-h-screen flex-col bg-surface-subtle text-midnight-ink">
       <header className="sticky top-0 z-50 w-full border-b border-outline bg-white/95 backdrop-blur-md">
         <div className="relative mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           <SmoothAnchorLink
             href="/"
-            ariaLabel="ENTREKIA — Ir al inicio"
+            ariaLabel={tCommon("homeAriaLabel")}
             className="shrink-0 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2"
           >
             <EntrekiaLogo variant="light" size="md" showWordmark />
@@ -377,33 +432,47 @@ export default function TrackCodePage({
               })}
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-              Inicio
+              {t("header.backHome")}
             </Link>
             <Link
               href="/demo"
               className={buttonVariants({ variant: "secondary", size: "sm" })}
             >
-              Probar Demo
+              {t("header.tryDemo")}
             </Link>
+            <div className="flex items-center gap-2">
+              <LocaleSwitcher size="sm" />
+            </div>
             <a
-              href={WHATSAPP_DEMO_URL}
+              href={whatsappDemoUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className={buttonVariants({ variant: "primary", size: "sm" })}
+              className={buttonVariants({
+                variant: "primary",
+                size: "sm",
+                className: "whitespace-nowrap",
+              })}
             >
-              ¿Quieres este portal?
+              {t("header.cta")}
             </a>
           </div>
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-[1120px] flex-1 px-5 py-10 sm:px-8">
+      <main
+        data-locale-content=""
+        className="mx-auto w-full max-w-[1120px] flex-1 px-5 py-10 sm:px-8"
+      >
         <Suspense
           fallback={
             <div className="h-[460px] w-full animate-pulse rounded-2xl border border-outline bg-surface" />
           }
         >
-          <TrackingDetails params={params} />
+          <TrackingDetails
+            params={params}
+            locale={appLocale}
+            trackingMessages={trackingMessages}
+          />
         </Suspense>
       </main>
     </div>

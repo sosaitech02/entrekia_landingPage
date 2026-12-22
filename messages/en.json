@@ -1,0 +1,732 @@
+{
+  "Metadata": {
+    "defaultTitle": "ENTREKIA — Operations Platform for Parcel & Courier Agencies",
+    "titleTemplate": "%s | ENTREKIA",
+    "description": "All-in-one operational software for parcel, suite, and cross-border courier agencies operating US ↔ LATAM. Fast warehouse intake, 1-click manifests, 24/7 tracking, and automated WhatsApp updates.",
+    "keywords": {
+      "k1": "courier software",
+      "k2": "parcel management platform",
+      "k3": "Miami LATAM mail forwarding",
+      "k4": "cargo manifests",
+      "k5": "package tracking portal",
+      "k6": "US Nicaragua courier operations",
+      "k7": "ENTREKIA"
+    },
+    "ogLocale": "en_US",
+    "ogTitle": "ENTREKIA — Operations Platform for Parcel & Courier Agencies",
+    "ogDescription": "Centralize US warehouse intake, air & ocean manifests, branded tracking portal, and automated WhatsApp alerts for your US ↔ LATAM courier agency.",
+    "ogImageAlt": "ENTREKIA — The All-in-One Platform for Parcel & Courier Agencies",
+    "twitterTitle": "ENTREKIA — Operations Platform for Parcel & Courier Agencies",
+    "twitterDescription": "Leave spreadsheets and manual WhatsApp replies behind. Run your US ↔ LATAM courier operation from one unified platform.",
+    "routes": {
+      "demo": {
+        "title": "Live Interactive Demo",
+        "description": "Test QR warehouse intake, 1-click manifest closure, automated WhatsApp notifications, and exception tracking live in ENTREKIA."
+      },
+      "track": {
+        "title": "Public Tracking Portal",
+        "description": "Check real-time shipment status, billable weight, and full operational timeline across the US ↔ LATAM corridor with ENTREKIA."
+      },
+      "dashboard": {
+        "title": "Operations Console · Pilot Access",
+        "description": "Executive overview and operator access for courier agencies joining the ENTREKIA Founding Agencies Program."
+      }
+    }
+  },
+  "OpenGraph": {
+    "alt": "ENTREKIA — The All-in-One Platform for Parcel & Courier Agencies",
+    "descriptor": "COURIER & DELIVERY OPERATIONS",
+    "corridorPill": "US ↔ LATAM Couriers",
+    "headline": "The All-in-One Platform for Parcel & Courier Agencies",
+    "subheadline": "24/7 WhatsApp Alerts · 1-Click Manifests · Exception Control",
+    "bottomNote": "Live interactive demo available · entrekia.com/en/demo",
+    "bottomBadge": "Founding Agencies Program"
+  },
+  "StructuredData": {
+    "description": "All-in-one web operations platform for parcel, suite, and cross-border courier companies operating between the US and Latin America.",
+    "features": {
+      "f1": "Package intake, pre-alerts, and end-to-end event timeline",
+      "f2": "Automated air and ocean consolidated manifests with PDF and Excel export",
+      "f3": "Automated WhatsApp notifications on every key status milestone",
+      "f4": "24/7 public self-service customer tracking portal",
+      "f5": "Exception management with full traceability and auditable resolution",
+      "f6": "QR and barcode scanning from desktop or mobile",
+      "f7": "Multi-branch operations with US warehouses, roles, and audit logs",
+      "f8": "Branch pickup, local delivery, assisted purchasing, and account balances",
+      "f9": "Real-time operational reports and metrics"
+    }
+  },
+  "Hero": {
+    "badgeCorridor": "Built for US ↔ LATAM couriers",
+    "badgeFounders": "Founding Agencies Program",
+    "titlePrefix": "The All-in-One Platform for",
+    "titleHighlight": "Parcel & Courier Agencies",
+    "subtitle": "Leave spreadsheets and manual WhatsApp replies behind. With ENTREKIA, your team logs packages in seconds, closes manifests in one click, isolates exceptions, and keeps every customer updated 24/7 through final delivery.",
+    "benefitsAriaLabel": "Key benefits of ENTREKIA",
+    "benefits": {
+      "b1": "Automated WhatsApp notifications at every key shipment milestone",
+      "b2": "Branded self-service tracking portal so customers stop flooding your chat",
+      "b3": "Automated manifests, warehouse control, branch pickup, and local delivery",
+      "b4": "Guided migration from your existing Excel sheets without pausing shipments"
+    },
+    "ctaPrimary": "Explore Live Demo →",
+    "ctaSecondary": "Request Assessment",
+    "imageAlt": "Organized parcel intake and branch operations powered by ENTREKIA",
+    "cardStatus": {
+      "badge": "Ready for pickup · Managua Branch"
+    },
+    "cardWhatsapp": {
+      "title": "Automated WhatsApp",
+      "now": "Now",
+      "greeting": "Hi Carlos, your package",
+      "bodyReady": "is ready for pickup or delivery. Total:",
+      "time": "10:42 AM",
+      "readAriaLabel": "Read"
+    }
+  },
+  "Features": {
+    "eyebrow": "FEATURE CATALOG",
+    "title": "Everything You Need from Warehouse to Delivery",
+    "subtitle": "From initial warehouse intake to final customer handoff. An intuitive platform your team learns fast, with no hidden modules or bloated workflows.",
+    "roadmapBadge": "Roadmap",
+    "items": {
+      "paqueteria": {
+        "title": "Package Management & Pre-alerts",
+        "description": "Log every shipment with tracking number, suite ID, weight, photo, and complete timeline from US intake to delivery."
+      },
+      "portales": {
+        "title": "Customer & Admin Portals",
+        "description": "A branded self-service portal where customers track shipments 24/7 without messaging you, synced with your operations console."
+      },
+      "whatsapp": {
+        "title": "WhatsApp Notifications",
+        "description": "Automated alerts at every key milestone: received at warehouse, in transit, ready for branch pickup, out for delivery, and delivered."
+      },
+      "manifiestos": {
+        "title": "Automated Manifests",
+        "description": "Group packages into air or ocean batches, catch duplicates, total weights automatically, and export PDF or Excel manifests in one click."
+      },
+      "incidencias": {
+        "title": "Exception Management",
+        "description": "Dedicated workspace for unclaimed packages, delays, incomplete addresses, or misdeliveries with photo evidence and auditable closure."
+      },
+      "escaneo": {
+        "title": "QR & Barcode Scanning",
+        "description": "Fast intake from desktop or mobile by scanning labels and automatically matching each package to the customer's suite."
+      },
+      "multisucursal": {
+        "title": "Multi-Branch, Warehouses & Roles",
+        "description": "Scale from a single office to multiple US warehouses and local branches with role-based permissions and per-user audit logs."
+      },
+      "retiro": {
+        "title": "Branch Pickup & Local Delivery",
+        "description": "Manage counter pickups or coordinate local delivery routes with driver assignment, attempt tracking, and photo proof of delivery."
+      },
+      "compras": {
+        "title": "Assisted Purchasing",
+        "description": "Keep quotes, customer deposits, and completed orders organized and linked directly to the package upon warehouse arrival."
+      },
+      "tarifas": {
+        "title": "Rates, Payments & Balances",
+        "description": "Calculate charges per pound or service tier, record bank transfers, Zelle, or cash, and view each customer's balance anytime."
+      },
+      "reportes": {
+        "title": "Real-Time Reports & Metrics",
+        "description": "Track packages received, in transit, ready for pickup, open exceptions, and revenue vs. expenses without building manual spreadsheets."
+      },
+      "ia-ocr": {
+        "title": "AI Assistant & OCR Scanning",
+        "description": "Coming next: 24/7 conversational replies for rates and hours, plus camera-based smart label extraction."
+      }
+    }
+  },
+  "DarkConnected": {
+    "badge": "Guided Onboarding · Zero Friction",
+    "titlePrefix": "From Your Warehouse to Your",
+    "titleAccent": "Customer's WhatsApp",
+    "subtitle": "No need to switch your US warehouse or pause weekly shipments. ENTREKIA connects your existing workflow into one clean architecture built to scale.",
+    "diagramAriaLabel": "Connecting your current operation with ENTREKIA",
+    "diagramCurrentOps": "Your Current Ops",
+    "diagramEntrekia": "ENTREKIA",
+    "pillars": {
+      "migracion": {
+        "title": "Guided Excel Migration",
+        "description": "We import your current customer directory, suite numbers, and rate tables cleanly without losing history or halting operations."
+      },
+      "eventos": {
+        "title": "Real-Time Event Trail",
+        "description": "Every scan or status change logs who did it, where, and when—triggering automatic customer updates without relying on chat."
+      },
+      "manifiestos": {
+        "title": "Locked Historical Manifests",
+        "description": "Consolidate air or ocean batches with accurate weight totals and PDF/Excel exports protected from accidental edits."
+      },
+      "bodegaUsa": {
+        "title": "Works with Your US Warehouse",
+        "description": "Runs with your own warehouse or current Miami consolidator—grant role-controlled access with no hidden per-seat fees."
+      },
+      "puestaMarcha": {
+        "title": "Fast Team Rollout",
+        "description": "Clean daily workflows on desktop or mobile so warehouse and front-desk staff master the system within days."
+      },
+      "acompanamiento": {
+        "title": "Hands-On Regional Support",
+        "description": "Direct human support that understands US–LATAM parcel logistics—no endless ticket queues or lock-in contracts."
+      }
+    },
+    "closingLine": "Scale from one office to multiple branches without ever switching platforms.",
+    "compatibilityAriaLabel": "ENTREKIA technical compatibility",
+    "chips": {
+      "whatsappApi": "WhatsApp Business API (Meta)",
+      "pdfExcel": "PDF & Excel Export",
+      "qrScanner": "QR Readers / Mobile Camera",
+      "rolesAudit": "Roles & Audit Logs",
+      "cloudBackup": "Cloud Backups"
+    }
+  },
+  "Faq": {
+    "title": "Frequently Asked Questions",
+    "subtitle": "Direct answers on onboarding, Excel migration, and daily courier workflows.",
+    "items": {
+      "equipoPequeno": {
+        "question": "Does it fit a small single-office team?",
+        "answer": "Yes. ENTREKIA is built so lean teams automate manifests, deliveries, and WhatsApp alerts from day one—saving hours of manual work every day. As you open new branches, the platform scales with you."
+      },
+      "migracionExcel": {
+        "question": "What happens to the data I currently keep in Excel or Google Sheets?",
+        "answer": "Our team guides the migration of your customer directory, suite IDs, and current rate tables without slowing down your weekly shipments."
+      },
+      "curvaAprendizaje": {
+        "question": "Is it hard for warehouse and front-desk staff to learn?",
+        "answer": "Not at all. The interface is built around real daily workflows on desktop or mobile, with quick scanning and clear actions your team masters in days."
+      },
+      "empresasFundadoras": {
+        "question": "How does the Founding Agencies Program (Pilot) work?",
+        "answer": "We work closely with pilot agencies to configure their branded tracking portal, notification rules, and manifests tailored to their exact shipping corridor."
+      },
+      "cotizacion": {
+        "question": "How is the platform priced for my agency?",
+        "answer": "Pricing scales with your monthly package volume and number of branches. During a 15-minute demo, we review your workflow and share a clear quote."
+      }
+    }
+  },
+  "Footer": {
+    "ctaTitle": "Control every package through final delivery starting tomorrow.",
+    "ctaSubtitle": "Book a 15-minute live walkthrough using data tailored to your agency.",
+    "ctaWhatsapp": "Request Demo via WhatsApp →",
+    "ctaDemo": "Try Interactive Demo",
+    "logoAriaLabel": "ENTREKIA Home",
+    "navAriaLabel": "Footer navigation",
+    "links": {
+      "howItWorks": "How It Works",
+      "features": "Features",
+      "calculator": "Calculator",
+      "demo": "Demo",
+      "tracking": "Track",
+      "access": "Console"
+    },
+    "copyright": "© {year} ENTREKIA"
+  },
+  "Dashboard": {
+    "headerBadge": "Pilot Phase · Multi-Agency",
+    "headerBackLanding": "Landing",
+    "headerGoDemo": "Open Interactive Demo",
+    "eyebrow": "OPERATOR ACCESS & OVERVIEW",
+    "title": "ENTREKIA Operations Console",
+    "subtitle": "Workspace ready to connect PostgreSQL and per-agency authentication during the pilot phase. Preview powered by Miami → Managua corridor sample data.",
+    "kpis": {
+      "packagesInCorridor": "Packages in Corridor",
+      "packagesSub": "Active MIA → MGA sample",
+      "activeManifest": "Active Manifest",
+      "manifestSummary": "{count} pkgs · {weight}",
+      "readyForPickup": "Ready for Pickup",
+      "readySub": "Notified via WhatsApp",
+      "openIncidents": "Open Exceptions",
+      "openIncidentsSub": "Case INC-09 isolated"
+    },
+    "table": {
+      "title": "Recent Packages · Miami → Managua",
+      "openDemoLink": "Test in Interactive Demo →",
+      "colCode": "Code",
+      "colCustomer": "Customer",
+      "colWeight": "Weight",
+      "colStatus": "Status",
+      "colPortal": "Portal",
+      "trackLink": "Track →"
+    },
+    "access": {
+      "title": "Pilot Agency Access",
+      "subtitle": "Multi-tenant authentication (upcoming activation)",
+      "bodyBefore": "Dedicated operator credentials and isolated per-agency PostgreSQL storage are provisioned when onboarding into the",
+      "bodyStrong": "Founding Agencies Program",
+      "bodyAfter": ".",
+      "ctaWhatsapp": "Request Pilot Access via WhatsApp",
+      "ctaDemo": "Explore Demo Without Sign-Up"
+    },
+    "readiness": {
+      "title": "MVP Readiness",
+      "items": {
+        "multiAgency": {
+          "title": "Multi-Agency Architecture (PostgreSQL)",
+          "status": "Typed domain schema ready in src/types/courier.ts"
+        },
+        "roleAuth": {
+          "title": "Role-Based Auth (Warehouse · Branch · Admin)",
+          "status": "Enabled during Founding Agency onboarding"
+        },
+        "publicTracking": {
+          "title": "Public Tracking Portal (/track/[code])",
+          "status": "Live and ready for custom agency domains"
+        },
+        "whatsappApi": {
+          "title": "WhatsApp Business API Notifications",
+          "status": "Template-driven status triggers validated"
+        }
+      }
+    }
+  },
+  "NotFound": {
+    "badge": "ERROR 404 · ROUTE NOT FOUND",
+    "title": "This address isn't on our route",
+    "description": "Check the link or head back home to explore the ENTREKIA courier operations platform.",
+    "backHome": "Back to Home",
+    "tryDemo": "Try Interactive Demo"
+  },
+  "Common": {
+    "brandName": "ENTREKIA",
+    "brandDescriptor": "Courier & Delivery Operations Platform",
+    "homeAriaLabel": "ENTREKIA — Go to home",
+    "skipToContent": "Skip to main content",
+    "localeLabel": "English",
+    "localeSwitcher": {
+      "ariaLabel": "Switch language",
+      "esLabel": "ES",
+      "enLabel": "EN",
+      "switchToEs": "Cambiar a Español",
+      "switchToEn": "Switch to English"
+    },
+    "copyCode": {
+      "copy": "Copy code",
+      "copied": "Copied",
+      "ariaCopy": "Copy code {code}",
+      "ariaCopied": "Code {code} copied"
+    },
+    "status": {
+      "pre_alerted": "Pre-alerted",
+      "received_miami": "Received in Miami",
+      "in_manifest": "In Manifest",
+      "in_transit": "In Transit",
+      "ready_pickup": "Ready for Pickup",
+      "out_for_delivery": "Out for Delivery",
+      "delivered": "Delivered",
+      "incident": "Open Exception"
+    },
+    "modality": {
+      "air": "Air",
+      "sea": "Ocean"
+    },
+    "whatsapp": {
+      "demoMessage": "Hi Cruzmar, I'd like to see a demo of ENTREKIA for my parcel & courier agency",
+      "diagnosisMessage": "Hi Cruzmar, I'd like to request an operations assessment for my courier agency with ENTREKIA"
+    },
+    "units": {
+      "lb": "lb",
+      "usd": "USD",
+      "now": "Now"
+    }
+  },
+  "Error": {
+    "badge": "UNEXPECTED EXCEPTION",
+    "title": "Something went wrong loading this view",
+    "description": "You can retry the action or return to the homepage without losing your place.",
+    "retry": "Try Again",
+    "goHome": "Go Home",
+    "openDemo": "Open Demo"
+  },
+  "Nav": {
+    "primaryAriaLabel": "Primary navigation",
+    "mobileAriaLabel": "Mobile navigation",
+    "openMenuAriaLabel": "Open navigation menu",
+    "closeMenuAriaLabel": "Close navigation menu",
+    "mobileExploreDemoCta": "Explore Interactive Demo",
+    "links": {
+      "platform": "Platform",
+      "howItWorks": "How It Works",
+      "calculator": "Calculator",
+      "pilotProgram": "Pilot Program",
+      "track": "Track",
+      "demo": "Demo",
+      "requestDemo": "Request Demo",
+      "exploreDemo": "Explore Demo",
+      "viewAllFeatures": "View all 12 features"
+    },
+    "megaMenu": {
+      "regionAriaLabel": "ENTREKIA platform modules",
+      "categoriesHeading": "Categories",
+      "categoriesAriaLabel": "Platform categories",
+      "featuredHeading": "Featured",
+      "featuredImageAlt": "ENTREKIA parcel branch operating the Miami to Managua corridor",
+      "featuredTitle": "Live Interactive Demo",
+      "featuredDescription": "Try QR intake, 1-click manifests, and WhatsApp alerts across the Miami ↔ Managua corridor.",
+      "roadmapBadge": "Roadmap"
+    },
+    "categories": {
+      "operacion": {
+        "label": "Operations & Warehouse",
+        "subtitle": "Control from US intake through final dispatch"
+      },
+      "clientes": {
+        "label": "Customers & WhatsApp",
+        "subtitle": "Proactive alerts and 24/7 self-service tracking"
+      },
+      "control": {
+        "label": "Control & Growth",
+        "subtitle": "Executive visibility and guided onboarding"
+      }
+    },
+    "modules": {
+      "paqueteriaPrealertas": {
+        "title": "Packages & Pre-alerts",
+        "description": "Fast intake with weight, suite ID, and full history."
+      },
+      "manifiestosAutomaticos": {
+        "title": "Automated Manifests",
+        "description": "Consolidate air or ocean batches and export in 1 click."
+      },
+      "controlIncidencias": {
+        "title": "Exception Control",
+        "description": "Isolate delivery exceptions with auditable resolution trails."
+      },
+      "escaneoQrRoles": {
+        "title": "QR Scanning & Roles",
+        "description": "Desktop or mobile intake with branch permissions."
+      },
+      "alertasWhatsapp": {
+        "title": "WhatsApp Alerts",
+        "description": "Automated notifications on every key status update."
+      },
+      "portalRastreo": {
+        "title": "Branded Tracking Portal",
+        "description": "24/7 public lookup without flooding your support chat."
+      },
+      "retiroDelivery": {
+        "title": "Branch Pickup & Delivery",
+        "description": "Coordinate counter pickups and local delivery routes."
+      },
+      "comprasSaldos": {
+        "title": "Assisted Purchasing & Balances",
+        "description": "Quotes, deposits, and per-pound billing control."
+      },
+      "reportesTiempoReal": {
+        "title": "Real-Time Reports",
+        "description": "Packages by status, deliveries, and revenue without Excel."
+      },
+      "migracionExcel": {
+        "title": "Excel Migration",
+        "description": "Guided import of customers, suites, and rate tables."
+      },
+      "asistenteIaOcr": {
+        "title": "AI Assistant & OCR",
+        "description": "Smart label scanning and 24/7 automated support."
+      },
+      "programaPiloto": {
+        "title": "Pilot Program",
+        "description": "Direct hands-on onboarding for your courier agency."
+      }
+    }
+  },
+  "Scrollytelling": {
+    "sectionAriaLabel": "Interactive walkthrough of courier operations in ENTREKIA",
+    "skeletonScrollytellingAria": "Loading interactive walkthrough",
+    "skeletonCalculatorAria": "Loading time savings calculator",
+    "skeletonDemoAria": "Loading interactive demo",
+    "scene1": {
+      "badge": "01 · WAREHOUSE INTAKE",
+      "title": "From physical box to digital control in seconds.",
+      "subtitle": "Scan the label on arrival, log weight and suite instantly, and eliminate manual spreadsheet entry.",
+      "lockerLabel": "Suite {code}",
+      "excelFile": "miami_warehouse_v7_FINAL.xlsx · Row 418"
+    },
+    "scene2": {
+      "badge": "02 · AUTOMATED MANIFESTS",
+      "title": "Manifests and batches closed in 1 click.",
+      "subtitle": "Group air or ocean waybills, verify total weights, and export your consolidated manifest to PDF or Excel without manual spreadsheets.",
+      "cardLabel": "Consolidated Manifest",
+      "packagesCount": "{count} packages",
+      "closedPill": "CLOSED · PDF / EXCEL READY"
+    },
+    "scene3": {
+      "badge": "03 · TRACKING & EXCEPTIONS",
+      "title": "End-to-end control between the US and Nicaragua.",
+      "subtitle": "Every status scan updates the corridor in real time and isolates single exceptions without holding up the entire batch.",
+      "originCity": "MIAMI",
+      "destCity": "MANAGUA",
+      "lockerLabel": "Suite {code}",
+      "incidentResolved": "Isolated & resolved · Zero batch delay"
+    },
+    "scene4": {
+      "badge": "04 · 24/7 WHATSAPP AUTOMATION",
+      "title": "Keep customers updated without flooding your chat.",
+      "subtitle": "Every WhatsApp inquiry gets an instant reply with verified weight, amount due, and a direct tracking portal link.",
+      "cta": "Explore Live Demo",
+      "phone": {
+        "businessName": "ENTREKIA Business",
+        "onlineStatus": "Online · Auto-reply",
+        "todayPill": "Today",
+        "bubble1Customer": "Hi, has my Amazon package arrived?",
+        "bubble1Time": "9:42 PM",
+        "bubble2Bot": "Hi Carlos! Your package #{code} ({weight}) is ready at Managua Branch. Total: {amount}.",
+        "bubble2Meta": "ENTREKIA Bot · 2s",
+        "bubble3Status": "Ready for pickup",
+        "bubble3Meta": "Managua Branch · {weight} · {amount} USD",
+        "bubble3Cta": "Open Tracking Portal →",
+        "inputPlaceholder": "Type a message..."
+      }
+    },
+    "fallback": {
+      "eyebrow": "END-TO-END OPERATIONS",
+      "title": "From Miami intake scan to WhatsApp pickup alert in Managua",
+      "videoAriaLabel": "Preview of ENTREKIA operational workflow from intake to delivery",
+      "card1Subtitle": "Barcode intake, verified weight, and zero manual spreadsheets.",
+      "card2Subtitle": "Air and ocean batch consolidation ready for PDF or Excel export.",
+      "card2Summary": "{code} · {count} pkgs · {weight}",
+      "card2Pill": "CLOSED · PDF / EXCEL",
+      "card3Subtitle": "Live MIAMI → MANAGUA route isolating exceptions without holding up the batch.",
+      "card4Cta": "Explore Live Demo →"
+    }
+  },
+  "Calculator": {
+    "title": "Calculate How Many Hours Your Team Reclaims",
+    "subtitle": "Shuffling packages across Excel, manual manifests, and hundreds of WhatsApp chats costs hours every week. Move the slider to match your monthly volume.",
+    "sliderLabel": "How many packages does your agency process per month?",
+    "sliderAriaLabel": "Packages processed per month",
+    "packagesReadout": "{formatted} packages",
+    "profileLabel": "Your operational structure:",
+    "profileAriaLabel": "Your operational structure",
+    "profileSingle": "Lean Team (1 office)",
+    "profileMulti": "Multi-Branch (2+ offices)",
+    "manual": {
+      "title": "Current Manual Operation",
+      "subtitle": "Excel + manual manifests + WhatsApp replies",
+      "hoursUnit": "{hours} hrs",
+      "perMonth": "/mo",
+      "weeklyNote": "≈ {hours} combined team hrs/week"
+    },
+    "entrekia": {
+      "title": "With ENTREKIA",
+      "subtitle": "Fast intake, 1-click manifests, and auto-alerts",
+      "hoursUnit": "{hours} hrs",
+      "perMonth": "/mo",
+      "weeklyNote": "≈ {hours} hrs/week of operational oversight"
+    },
+    "savingsBanner": "↘ Reclaim ~{savedHours} hours/month for your team ({savedPercent}% less manual work)",
+    "cta": "Book a Demo with These Numbers on WhatsApp →",
+    "estimateNote": "Estimated calculation based on average intake, manifest, and inquiry times. We'll refine it with your real numbers during the demo.",
+    "whatsappTemplate": "Hi Cruzmar, our agency processes roughly {packages} packages/month ({profileLabel}) and I estimated we can reclaim ~{savedHours} hours/month with ENTREKIA. I'd like to schedule a demo."
+  },
+  "Demo": {
+    "page": {
+      "headerBadge": "Interactive Demo · MIA → MGA",
+      "backLanding": "Back to Landing",
+      "trackingPortal": "Tracking Portal",
+      "scheduleDemo": "Book Live Demo",
+      "eyebrow": "INTERACTIVE SANDBOX ENVIRONMENT",
+      "title": "Test the Complete ENTREKIA Operational Workflow",
+      "subtitle": "Simulate QR scans, lock manifests, trigger WhatsApp alerts, and resolve exceptions with Miami → Managua corridor sample data.",
+      "footerNote": "Sample demonstration data · Ready to configure for your agency."
+    },
+    "section": {
+      "eyebrow": "EXPLORE THE PRODUCT",
+      "title": "See How a Real Courier Operation Runs in ENTREKIA",
+      "tablistAriaLabel": "ENTREKIA demo views",
+      "sidebarAriaLabel": "Console modules",
+      "corridorLabel": "MIA → MGA Corridor",
+      "publicPortalLink": "Public Portal ETK-4082",
+      "openFullDemoCta": "Open Full Demo →",
+      "openDashboardCta": "View Ops Console →"
+    },
+    "tabs": {
+      "reception": {
+        "tabLabel": "1. Intake & Tracking",
+        "sidebarLabel": "Packages",
+        "title": "Warehouse Intake · Miami Hub → Managua",
+        "subtitle": "Instant scanning with billable weight, suite lookup, and automatic timeline event creation."
+      },
+      "manifest": {
+        "tabLabel": "2. 1-Click Manifest",
+        "sidebarLabel": "Manifests",
+        "title": "Air Manifest #MNF-1904 · Auto-Consolidation",
+        "subtitle": "Select received packages, total pounds live, and lock an immutable batch snapshot."
+      },
+      "whatsapp": {
+        "tabLabel": "3. WhatsApp + Portal",
+        "sidebarLabel": "WhatsApp",
+        "title": "Automated WhatsApp + Customer Portal",
+        "subtitle": "Mark a package ready for branch pickup and watch the instant customer notification fire."
+      },
+      "incidents": {
+        "tabLabel": "4. Exception Control",
+        "sidebarLabel": "Exceptions",
+        "title": "Exception Control · Auditable Resolution",
+        "subtitle": "Log individual exceptions or resolve open cases recording exact timestamp and owner."
+      }
+    },
+    "receptionForm": {
+      "customerLabel": "Customer",
+      "customerPlaceholder": "e.g. Mariana López",
+      "lockerLabel": "Suite",
+      "lockerPlaceholder": "NI-340",
+      "weightLabel": "Weight (lb)",
+      "modalityLabel": "Service Tier",
+      "modalityAirOption": "Air · $4.50/lb",
+      "modalitySeaOption": "Ocean · $2.50/lb",
+      "submitBtn": "Log Package",
+      "simulateQrBtn": "Simulate QR Scan",
+      "defaultCustomer": "New Customer",
+      "manualDescription": "Manual intake at Miami warehouse counter",
+      "originHub": "Miami Warehouse (Doral, FL)",
+      "destinationBranch": "Managua Branch · Carretera a Masaya",
+      "eventTitle": "Scanned and logged at Miami Warehouse",
+      "eventDescription": "Fast QR scanner intake. Verified weight: {weight}.",
+      "eventActor": "MIA Demo Operator",
+      "recentBanner": "{code} logged ({weight} · {locker}) — PackageEvent created at {time}",
+      "qrSamples": {
+        "s1": "Personal electronics · Amazon US",
+        "s2": "Lightweight auto spare parts",
+        "s3": "Home goods · Ocean consolidation"
+      }
+    },
+    "receptionTable": {
+      "colCode": "Code",
+      "colCustomer": "Customer / Suite",
+      "colModality": "Service",
+      "colWeightAmount": "Weight / Total",
+      "colStatus": "Status",
+      "colTracking": "Tracking",
+      "viewPortalLink": "View portal →"
+    },
+    "manifestTab": {
+      "manifestLabel": "Manifest",
+      "selectedLabel": "Selected in demo",
+      "selectedSummary": "{count} packages · {weight}",
+      "batchTotalLabel": "Total consolidated batch",
+      "batchSummary": "{count} pkgs · {weight}",
+      "closeBtn": "Close Manifest {code}",
+      "closedBadge": "CLOSED · SNAPSHOT LOCKED",
+      "printBtn": "Printable View",
+      "colBatch": "Batch",
+      "colCode": "Code",
+      "colCustomer": "Customer / Suite",
+      "colWeight": "Weight",
+      "colStatus": "Status",
+      "includeCheckboxAria": "Include {code} in {manifest}",
+      "printModal": {
+        "ariaLabel": "Printable summary for manifest {code}",
+        "eyebrow": "Immutable Snapshot · ENTREKIA",
+        "title": "Manifest {code}",
+        "closedAt": "Closed at {time} · MIA → MGA",
+        "closeAria": "Close printable summary",
+        "totalPackages": "TOTAL PACKAGES",
+        "totalWeight": "BATCH TOTAL WEIGHT",
+        "closeBtn": "Close",
+        "printBtn": "Print / Save PDF"
+      }
+    },
+    "whatsappTab": {
+      "selectPrompt": "Select a package to notify the customer",
+      "resendBtn": "Resend Alert",
+      "markReadyBtn": "Mark Ready for Pickup",
+      "portalTitle": "Customer Portal · {code}",
+      "latestEventLabel": "Latest event:",
+      "openPublicTrack": "Open public view /track/{code} →",
+      "mockupTitle": "ENTREKIA Notifications",
+      "mockupSubtitle": "WhatsApp Business · Auto-triggered",
+      "deliveredLabel": "Delivered",
+      "eventReadyTitle": "Ready for pickup at Managua Branch",
+      "eventReadyDescription": "Available at pickup counter. Automated WhatsApp notification sent.",
+      "eventReadyLocation": "Managua Branch · Carretera a Masaya",
+      "eventReadyActor": "ENTREKIA Console",
+      "liveMessageTemplate": "Hi {firstName}, your package #{code} ({weight} · {amount}) is ready for pickup at Managua Branch. Track here: entrekia.com/en/track/{code}"
+    },
+    "incidentsTab": {
+      "packageLabel": "Package",
+      "reasonLabel": "Reason",
+      "reasonWrongAddress": "Incorrect address",
+      "reasonUnclaimed": "Unclaimed package",
+      "reasonDelay": "Transit delay",
+      "noteLabel": "Operational note",
+      "notePlaceholder": "e.g. Missing delivery landmark...",
+      "openBtn": "Open Exception",
+      "statusResolved": "Resolved",
+      "statusOpen": "Open",
+      "markResolvedBtn": "Mark Resolved",
+      "defaultDescription": "Operational exception ({reason}) isolated for follow-up without holding up the batch.",
+      "defaultOpenNote": "Case {incCode} opened for {code} ({reason}).",
+      "resolveNote": "Address confirmed with customer. Package released to delivery route.",
+      "opsActor": "Ana Belén · MGA Operations",
+      "supervisorActor": "Cruzmar Sosa · Ops Supervisor"
+    },
+    "sandbox": {
+      "eyebrow": "LIVE TRACKING SANDBOX",
+      "subtitle": "See instantly how customers look up their package without messaging you on WhatsApp.",
+      "formAriaLabel": "Test live package tracking",
+      "inputPlaceholder": "e.g. ETK-4082",
+      "inputAriaLabel": "Package tracking code",
+      "submitBtn": "Track",
+      "quickCodesAriaLabel": "Sample codes",
+      "resultAriaLabel": "Tracking preview",
+      "openFullPortal": "Open Full Portal",
+      "notFoundPrefix": "Code not found in sample data. Try",
+      "notFoundOr": "or"
+    }
+  },
+  "Tracking": {
+    "header": {
+      "backHome": "Home",
+      "tryDemo": "Try Demo",
+      "cta": "Want this portal?"
+    },
+    "search": {
+      "formAriaLabel": "Search tracking code",
+      "inputPlaceholder": "e.g. ETK-4082",
+      "inputAriaLabel": "ENTREKIA tracking code",
+      "submitBtn": "Track"
+    },
+    "notFound": {
+      "titleCodePrefix": "We couldn't find code",
+      "titleInvalid": "Invalid tracking code",
+      "descNotFound": "In this demo environment you can test the following sample codes from the Miami → Managua corridor:",
+      "descInvalid": "Enter an alphanumeric code between 3 and 24 characters (for example, ETK-4082) or try one of the sample codes:"
+    },
+    "hero": {
+      "eyebrow": "24/7 TRACKING PORTAL",
+      "title": "Shipment Tracking"
+    },
+    "summary": {
+      "customerLabel": "Customer:",
+      "lockerLabel": "Suite",
+      "totalLabel": "Estimated Total",
+      "rateAir": "USD · Air Rate",
+      "rateSea": "USD · Ocean Rate",
+      "billableWeight": "Billable Weight",
+      "modalityBatch": "Service / Batch",
+      "awaitingBatch": "Awaiting batch",
+      "origin": "Origin",
+      "destination": "Destination / Branch"
+    },
+    "incident": {
+      "heading": "Recorded exception: {code} — {title}",
+      "assignedTo": "Owner: {actor}"
+    },
+    "timeline": {
+      "heading": "Operational Timeline ({count} events)"
+    },
+    "whatsapp": {
+      "heading": "WhatsApp Alerts Sent",
+      "empty": "No notifications recorded yet for this shipment."
+    },
+    "samples": {
+      "heading": "Try other sample codes"
+    }
+  }
+}

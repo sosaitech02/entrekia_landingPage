@@ -1,0 +1,732 @@
+{
+  "Metadata": {
+    "defaultTitle": "ENTREKIA — Plataforma de Gestión para Empresas de Paquetería y Courier",
+    "titleTemplate": "%s | ENTREKIA",
+    "description": "Software operativo todo en uno para empresas de paquetería, casilleros y courier entre EE. UU. y Latinoamérica. Recepción con escaneo, manifiestos en 1 clic, rastreo 24/7 y notificaciones automáticas por WhatsApp.",
+    "keywords": {
+      "k1": "software courier",
+      "k2": "sistema de paquetería",
+      "k3": "casilleros Miami LATAM",
+      "k4": "manifiestos de carga",
+      "k5": "tracking paquetería",
+      "k6": "gestión courier Nicaragua",
+      "k7": "ENTREKIA"
+    },
+    "ogLocale": "es_NI",
+    "ogTitle": "ENTREKIA — Plataforma de Gestión para Empresas de Paquetería y Courier",
+    "ogDescription": "Centraliza recepción en bodega, manifiestos aéreos y marítimos, portal de rastreo y alertas automáticas por WhatsApp para tu operación courier EE. UU. ↔ LATAM.",
+    "ogImageAlt": "ENTREKIA — La Plataforma Todo en Uno para Empresas de Paquetería y Entregas",
+    "twitterTitle": "ENTREKIA — Plataforma de Gestión para Empresas de Paquetería y Courier",
+    "twitterDescription": "Deja atrás Excel y las respuestas manuales en WhatsApp. Opera tu courier EE. UU. ↔ LATAM desde una sola plataforma.",
+    "routes": {
+      "demo": {
+        "title": "Demo Interactiva en Vivo",
+        "description": "Explora en tiempo real recepción con escaneo QR, cierre de manifiestos en 1 clic, avisos automáticos por WhatsApp y control de incidencias en ENTREKIA."
+      },
+      "track": {
+        "title": "Portal Público de Rastreo",
+        "description": "Consulta en tiempo real el estado, peso y línea de tiempo de tu envío en el corredor EE. UU. ↔ LATAM con ENTREKIA."
+      },
+      "dashboard": {
+        "title": "Panel Operativo · Acceso Piloto",
+        "description": "Vista ejecutiva y acceso de operadores para agencias courier en el Programa de Empresas Fundadoras de ENTREKIA."
+      }
+    }
+  },
+  "OpenGraph": {
+    "alt": "ENTREKIA — La Plataforma Todo en Uno para Empresas de Paquetería y Entregas",
+    "descriptor": "COURIER & DELIVERY OPERATIONS",
+    "corridorPill": "Couriers EE. UU. ↔ LATAM",
+    "headline": "La Plataforma Todo en Uno para Empresas de Paquetería y Entregas",
+    "subheadline": "WhatsApp 24/7 · Manifiestos en 1 clic · Control de Incidencias",
+    "bottomNote": "Demo interactiva disponible · entrekia.com/demo",
+    "bottomBadge": "Programa Empresas Fundadoras"
+  },
+  "StructuredData": {
+    "description": "Plataforma web operativa todo en uno para empresas de paquetería, casilleros y courier entre EE. UU. y Latinoamérica.",
+    "features": {
+      "f1": "Gestión de paquetes, pre-alertas y línea de tiempo completa",
+      "f2": "Manifiestos automáticos aéreos y marítimos con exportación PDF y Excel",
+      "f3": "Notificaciones automáticas por WhatsApp en cada cambio de estado",
+      "f4": "Portal público de rastreo 24/7 para clientes",
+      "f5": "Control de incidencias con trazabilidad y cierre auditable",
+      "f6": "Escaneo QR y códigos de barras desde PC o celular",
+      "f7": "Operación multisucursal con bodegas, roles y auditoría",
+      "f8": "Retiro en oficina, entregas a domicilio, compras por encargo y saldos",
+      "f9": "Reportes y métricas operativas en tiempo real"
+    }
+  },
+  "Hero": {
+    "badgeCorridor": "Diseñado para couriers EE. UU. ↔ LATAM",
+    "badgeFounders": "Programa de Empresas Fundadoras",
+    "titlePrefix": "La Plataforma Todo en Uno para",
+    "titleHighlight": "Empresas de Paquetería y Entregas",
+    "subtitle": "Deja atrás las hojas de Excel y las respuestas manuales en WhatsApp. Con ENTREKIA registras paquetes en segundos, generas manifiestos en un clic, controlas incidencias y mantienes a cada cliente informado 24/7 hasta la entrega final.",
+    "benefitsAriaLabel": "Beneficios clave de ENTREKIA",
+    "benefits": {
+      "b1": "Notificaciones automáticas por WhatsApp en cada cambio de estado",
+      "b2": "Portal de rastreo propio para que tus clientes consulten sin saturar tu chat",
+      "b3": "Manifiestos automáticos, control de bodegas, retiros y entregas a domicilio",
+      "b4": "Migración guiada desde tus hojas actuales de Excel sin frenar tu operación"
+    },
+    "ctaPrimary": "Ver Demo Interactiva →",
+    "ctaSecondary": "Solicitar Diagnóstico",
+    "imageAlt": "Operación moderna y ordenada en sucursal de paquetería ENTREKIA",
+    "cardStatus": {
+      "badge": "Listo para entrega · Sucursal Managua"
+    },
+    "cardWhatsapp": {
+      "title": "WhatsApp Automático",
+      "now": "Ahora",
+      "greeting": "Hola Carlos, tu paquete",
+      "bodyReady": "ya está listo para retiro o entrega. Total:",
+      "time": "10:42 a. m.",
+      "readAriaLabel": "Leído"
+    }
+  },
+  "Features": {
+    "eyebrow": "CATÁLOGO DE FUNCIONALIDADES",
+    "title": "Todo lo que Necesitas de la Bodega a la Entrega",
+    "subtitle": "Desde la recepción del paquete hasta la confirmación con el cliente. Una plataforma fácil de aprender para tu equipo, sin módulos escondidos ni procesos complicados.",
+    "roadmapBadge": "Hoja de ruta",
+    "items": {
+      "paqueteria": {
+        "title": "Gestión de Paquetes y Pre-alertas",
+        "description": "Registra cada envío con tracking, casillero, peso, foto y línea de tiempo completa desde origen hasta la entrega."
+      },
+      "portales": {
+        "title": "Portales de Cliente y Admin",
+        "description": "Portal de autoservicio con tu marca para que tus clientes rastreen sus envíos sin escribirte, sincronizado con tu panel operativo."
+      },
+      "whatsapp": {
+        "title": "Notificaciones por WhatsApp",
+        "description": "Avisos automáticos ante cada cambio de estado clave (recibido en bodega, en tránsito, disponible para retiro, en ruta y entregado)."
+      },
+      "manifiestos": {
+        "title": "Manifiestos Automáticos",
+        "description": "Agrupa paquetes por lote o embarque aéreo/marítimo, valida duplicados, suma pesos y exporta el manifiesto en PDF o Excel en un clic."
+      },
+      "incidencias": {
+        "title": "Control de Incidencias",
+        "description": "Espacio dedicado para paquetes sin identificar, retrasos, direcciones incorrectas o entregas equivocadas, con evidencia fotográfica y cierre trazable."
+      },
+      "escaneo": {
+        "title": "Escaneo y Códigos QR/Barras",
+        "description": "Recepción ágil desde computadora o celular escaneando etiquetas y vinculando automáticamente el casillero del cliente."
+      },
+      "multisucursal": {
+        "title": "Multisucursal, Bodegas y Roles",
+        "description": "Opera desde una sola oficina hasta varias bodegas en EE. UU. y sucursales con permisos por rol y auditoría por usuario."
+      },
+      "retiro": {
+        "title": "Retiro en Oficina y Delivery",
+        "description": "Gestiona retiros en sucursal o coordina entregas a domicilio con asignación de repartidor, intentos y prueba fotográfica."
+      },
+      "compras": {
+        "title": "Compras por Encargo",
+        "description": "Control ordenado de cotizaciones, anticipos, compras realizadas y enlace directo con el paquete al llegar a bodega."
+      },
+      "tarifas": {
+        "title": "Tarifas, Pagos y Saldos",
+        "description": "Calcula cobros por libra o modalidad, registra transferencias, Zelle o efectivo y consulta el estado de cuenta de cada cliente."
+      },
+      "reportes": {
+        "title": "Reportes y Métricas en Tiempo Real",
+        "description": "Visualiza paquetes recibidos, en tránsito, listos para entrega, incidencias abiertas e ingresos vs. gastos sin armar hojas manuales."
+      },
+      "ia-ocr": {
+        "title": "Asistente IA y Escaneo OCR",
+        "description": "Próxima evolución: respuestas conversacionales 24/7 para tarifas y horarios, más lectura inteligente de etiquetas con cámara."
+      }
+    }
+  },
+  "DarkConnected": {
+    "badge": "Implementación Acompañada · Sin Fricción",
+    "titlePrefix": "De tu Bodega al",
+    "titleAccent": "WhatsApp de tu Cliente",
+    "subtitle": "No necesitas cambiar tu bodega en Estados Unidos ni frenar tus despachos de la semana. ENTREKIA conecta tus procesos actuales en una sola arquitectura preparada para crecer.",
+    "diagramAriaLabel": "Conexión de tu operación actual con ENTREKIA",
+    "diagramCurrentOps": "Tu Operación Actual",
+    "diagramEntrekia": "ENTREKIA",
+    "pillars": {
+      "migracion": {
+        "title": "Migración Guiada desde Excel",
+        "description": "Importamos tu directorio de clientes, casilleros y tarifas actuales sin pérdida de historial ni interrupciones."
+      },
+      "eventos": {
+        "title": "Eventos en Tiempo Real",
+        "description": "Cada escaneo o cambio de estado registra quién lo hizo, dónde y cuándo, disparando avisos automáticos sin depender de chats."
+      },
+      "manifiestos": {
+        "title": "Manifiestos con Cierre Histórico",
+        "description": "Consolida paquetes en embarques aéreos o marítimos con totales exactos y exportación PDF/Excel protegida contra cambios accidentales."
+      },
+      "bodegaUsa": {
+        "title": "Compatible con tu Bodega en EE. UU.",
+        "description": "Funciona con tu bodega propia o tu consolidador actual en Miami; da acceso controlado por rol sin costos ocultos."
+      },
+      "puestaMarcha": {
+        "title": "Puesta en Marcha Rápida",
+        "description": "Interfaz intuitiva para que tu personal de bodega y atención al cliente la domine desde los primeros días en PC o celular."
+      },
+      "acompanamiento": {
+        "title": "Acompañamiento Local Real",
+        "description": "Soporte humano directo en español que entiende la operación EE. UU.–Nicaragua, sin tickets eternos ni contratos forzosos."
+      }
+    },
+    "closingLine": "Escala desde 1 oficina hasta múltiples sucursales sin cambiar de sistema.",
+    "compatibilityAriaLabel": "Compatibilidad técnica real de ENTREKIA",
+    "chips": {
+      "whatsappApi": "WhatsApp Business API (Meta)",
+      "pdfExcel": "Exportación PDF y Excel",
+      "qrScanner": "Lectores QR / Cámara móvil",
+      "rolesAudit": "Roles y Auditoría",
+      "cloudBackup": "Respaldo en la Nube"
+    }
+  },
+  "Faq": {
+    "title": "Preguntas Frecuentes",
+    "subtitle": "Respuestas directas sobre puesta en marcha, migración desde Excel y operación diaria.",
+    "items": {
+      "equipoPequeno": {
+        "question": "¿Sirve si somos un equipo pequeño de una sola oficina?",
+        "answer": "Sí. ENTREKIA está diseñado para que equipos reducidos automaticen manifiestos, entregas y avisos de WhatsApp desde el primer día, liberando horas diarias de trabajo manual. Cuando abras nuevas sucursales, el sistema escala contigo sin cambiar de plataforma."
+      },
+      "migracionExcel": {
+        "question": "¿Qué pasa con los datos que hoy tengo en Excel o Google Sheets?",
+        "answer": "Nuestro equipo realiza la migración guiada de tu directorio de clientes, casilleros y tarifas actuales sin frenar tus despachos de la semana."
+      },
+      "curvaAprendizaje": {
+        "question": "¿Es difícil de aprender para el personal de bodega y atención al cliente?",
+        "answer": "No. La interfaz está pensada para flujos diarios reales en PC o celular, con escaneo rápido y botones claros en español para que el equipo la domine en pocos días."
+      },
+      "empresasFundadoras": {
+        "question": "¿Cómo funciona el Programa de Empresas Fundadoras (Piloto)?",
+        "answer": "Acompañamos de cerca a las agencias piloto en la configuración de su portal, reglas de notificación y manifiestos para adaptar la operación a su corredor específico."
+      },
+      "cotizacion": {
+        "question": "¿Cómo se cotiza la plataforma para mi agencia?",
+        "answer": "La cotización se ajusta según tu volumen mensual de paquetes y cantidad de sucursales. En la demostración de 15 minutos revisamos tu operación y te entregamos una propuesta clara."
+      }
+    }
+  },
+  "Footer": {
+    "ctaTitle": "Controla cada paquete hasta la entrega desde mañana.",
+    "ctaSubtitle": "Agenda una demostración personalizada de 15 minutos con datos similares a tu agencia.",
+    "ctaWhatsapp": "Solicitar Demostración por WhatsApp →",
+    "ctaDemo": "Probar Demo Interactiva",
+    "logoAriaLabel": "ENTREKIA Inicio",
+    "navAriaLabel": "Navegación de pie de página",
+    "links": {
+      "howItWorks": "Cómo funciona",
+      "features": "Funcionalidades",
+      "calculator": "Calculadora",
+      "demo": "Demo",
+      "tracking": "Rastreo",
+      "access": "Acceso"
+    },
+    "copyright": "© {year} ENTREKIA"
+  },
+  "Dashboard": {
+    "headerBadge": "Fase Piloto · Multi-Empresa",
+    "headerBackLanding": "Landing",
+    "headerGoDemo": "Ir a Demo Interactiva",
+    "eyebrow": "ACCESO OPERATIVO Y RESUMEN",
+    "title": "Panel Operativo ENTREKIA",
+    "subtitle": "Espacio preparado para conectar PostgreSQL y autenticación por agencia en la fase piloto. Vista previa con datos del corredor Miami → Managua.",
+    "kpis": {
+      "packagesInCorridor": "Paquetes en Corredor",
+      "packagesSub": "Muestra activa MIA → MGA",
+      "activeManifest": "Manifiesto Activo",
+      "manifestSummary": "{count} paq · {weight}",
+      "readyForPickup": "Listos para Retiro",
+      "readySub": "Notificados por WhatsApp",
+      "openIncidents": "Incidencias Abiertas",
+      "openIncidentsSub": "Caso INC-09 aislado"
+    },
+    "table": {
+      "title": "Paquetes Recientes · Miami → Managua",
+      "openDemoLink": "Manipular en Demo Interactiva →",
+      "colCode": "Código",
+      "colCustomer": "Cliente",
+      "colWeight": "Peso",
+      "colStatus": "Estado",
+      "colPortal": "Portal",
+      "trackLink": "Rastrear →"
+    },
+    "access": {
+      "title": "Acceso de Agencias Piloto",
+      "subtitle": "Autenticación multiempresa (próxima activación)",
+      "bodyBefore": "El inicio de sesión con credenciales dedicadas y base de datos PostgreSQL aislada por agencia se habilita al incorporar tu empresa al",
+      "bodyStrong": "Programa de Empresas Fundadoras",
+      "bodyAfter": ".",
+      "ctaWhatsapp": "Solicitar Acceso Piloto por WhatsApp",
+      "ctaDemo": "Explorar Demo sin Registro"
+    },
+    "readiness": {
+      "title": "Preparación MVP",
+      "items": {
+        "multiAgency": {
+          "title": "Arquitectura Multi-Agencia (PostgreSQL)",
+          "status": "Esquema de dominio tipado en src/types/courier.ts"
+        },
+        "roleAuth": {
+          "title": "Autenticación por Roles (Bodega · Sucursal · Admin)",
+          "status": "Habilitada en incorporación de Empresas Piloto"
+        },
+        "publicTracking": {
+          "title": "Portal Público de Rastreo (/track/[code])",
+          "status": "Operativo y listo para dominio personalizado"
+        },
+        "whatsappApi": {
+          "title": "Notificaciones WhatsApp Business API",
+          "status": "Flujo validado con plantillas por cambio de estado"
+        }
+      }
+    }
+  },
+  "NotFound": {
+    "badge": "ERROR 404 · RUTA NO ENCONTRADA",
+    "title": "Esta dirección no existe en nuestra ruta",
+    "description": "Verifica el enlace o regresa al inicio para explorar la plataforma de gestión courier de ENTREKIA.",
+    "backHome": "Volver al Inicio",
+    "tryDemo": "Probar Demo Interactiva"
+  },
+  "Common": {
+    "brandName": "ENTREKIA",
+    "brandDescriptor": "Plataforma de Operaciones Courier y Entregas",
+    "homeAriaLabel": "ENTREKIA — Ir al inicio",
+    "skipToContent": "Ir al contenido principal",
+    "localeLabel": "Español",
+    "localeSwitcher": {
+      "ariaLabel": "Cambiar idioma",
+      "esLabel": "ES",
+      "enLabel": "EN",
+      "switchToEs": "Cambiar a Español",
+      "switchToEn": "Switch to English"
+    },
+    "copyCode": {
+      "copy": "Copiar código",
+      "copied": "Copiado",
+      "ariaCopy": "Copiar código {code}",
+      "ariaCopied": "Código {code} copiado"
+    },
+    "status": {
+      "pre_alerted": "Pre-alertado",
+      "received_miami": "Recibido en Miami",
+      "in_manifest": "En manifiesto",
+      "in_transit": "En tránsito",
+      "ready_pickup": "Listo en Sucursal",
+      "out_for_delivery": "En ruta de entrega",
+      "delivered": "Entregado",
+      "incident": "Incidencia abierta"
+    },
+    "modality": {
+      "air": "Aéreo",
+      "sea": "Marítimo"
+    },
+    "whatsapp": {
+      "demoMessage": "Hola Cruzmar, me interesa ver una demo de ENTREKIA para mi agencia de paquetería",
+      "diagnosisMessage": "Hola Cruzmar, me interesa solicitar un diagnóstico de mi operación courier con ENTREKIA"
+    },
+    "units": {
+      "lb": "lb",
+      "usd": "USD",
+      "now": "Ahora"
+    }
+  },
+  "Error": {
+    "badge": "INCIDENCIA INESPERADA",
+    "title": "Ocurrió un problema al cargar esta vista",
+    "description": "Puedes reintentar la operación o volver a la página principal sin perder tu navegación.",
+    "retry": "Reintentar",
+    "goHome": "Ir al Inicio",
+    "openDemo": "Abrir Demo"
+  },
+  "Nav": {
+    "primaryAriaLabel": "Navegación principal",
+    "mobileAriaLabel": "Navegación móvil",
+    "openMenuAriaLabel": "Abrir menú de navegación",
+    "closeMenuAriaLabel": "Cerrar menú de navegación",
+    "mobileExploreDemoCta": "Explorar Demo Interactiva",
+    "links": {
+      "platform": "Plataforma",
+      "howItWorks": "Cómo funciona",
+      "calculator": "Calculadora",
+      "pilotProgram": "Empresas Piloto",
+      "track": "Rastrear",
+      "demo": "Demo",
+      "requestDemo": "Solicitar Demo",
+      "exploreDemo": "Explorar Demo",
+      "viewAllFeatures": "Ver las 12 funcionalidades"
+    },
+    "megaMenu": {
+      "regionAriaLabel": "Módulos de la plataforma ENTREKIA",
+      "categoriesHeading": "Categorías",
+      "categoriesAriaLabel": "Categorías de plataforma",
+      "featuredHeading": "Destacado",
+      "featuredImageAlt": "Sucursal de paquetería ENTREKIA operando el corredor Miami a Managua",
+      "featuredTitle": "Demo Interactiva en Vivo",
+      "featuredDescription": "Prueba escaneo QR, cierre de manifiestos y alertas de WhatsApp en el corredor Miami ↔ Managua.",
+      "roadmapBadge": "Hoja de ruta"
+    },
+    "categories": {
+      "operacion": {
+        "label": "Operación y Bodega",
+        "subtitle": "Control desde recepción en EE. UU. hasta despacho"
+      },
+      "clientes": {
+        "label": "Clientes y WhatsApp",
+        "subtitle": "Comunicación proactiva y autoservicio 24/7"
+      },
+      "control": {
+        "label": "Control y Evolución",
+        "subtitle": "Visibilidad ejecutiva y transición acompañada"
+      }
+    },
+    "modules": {
+      "paqueteriaPrealertas": {
+        "title": "Paquetería y Pre-alertas",
+        "description": "Registro ágil con peso, casillero e historial completo."
+      },
+      "manifiestosAutomaticos": {
+        "title": "Manifiestos Automáticos",
+        "description": "Consolida lotes aéreos o marítimos y exporta en 1 clic."
+      },
+      "controlIncidencias": {
+        "title": "Control de Incidencias",
+        "description": "Aísla reclamos y cierres trazables sin frenar tu lote."
+      },
+      "escaneoQrRoles": {
+        "title": "Escaneo QR y Roles",
+        "description": "Recepción en PC o móvil con permisos por sucursal."
+      },
+      "alertasWhatsapp": {
+        "title": "Alertas por WhatsApp",
+        "description": "Avisos automáticos en cada cambio clave de estado."
+      },
+      "portalRastreo": {
+        "title": "Portal de Rastreo Propio",
+        "description": "Consulta pública 24/7 sin saturar tu chat operativo."
+      },
+      "retiroDelivery": {
+        "title": "Retiro y Delivery",
+        "description": "Coordina entregas en oficina y rutas a domicilio."
+      },
+      "comprasSaldos": {
+        "title": "Compras por Encargo y Saldos",
+        "description": "Cotizaciones, anticipos y control de cobros por libra."
+      },
+      "reportesTiempoReal": {
+        "title": "Reportes en Tiempo Real",
+        "description": "Paquetes por estado, entregas e ingresos sin Excel."
+      },
+      "migracionExcel": {
+        "title": "Migración desde Excel",
+        "description": "Importación guiada de clientes, casilleros y tarifas."
+      },
+      "asistenteIaOcr": {
+        "title": "Asistente IA y OCR",
+        "description": "Lectura inteligente de etiquetas y soporte 24/7."
+      },
+      "programaPiloto": {
+        "title": "Programa Empresas Piloto",
+        "description": "Acompañamiento directo en la puesta en marcha de tu agencia."
+      }
+    }
+  },
+  "Scrollytelling": {
+    "sectionAriaLabel": "Recorrido interactivo de la operación courier en ENTREKIA",
+    "skeletonScrollytellingAria": "Cargando recorrido interactivo",
+    "skeletonCalculatorAria": "Cargando calculadora de tiempo",
+    "skeletonDemoAria": "Cargando demostración interactiva",
+    "scene1": {
+      "badge": "01 · RECEPCIÓN EN BODEGA",
+      "title": "De la caja física al control digital en segundos.",
+      "subtitle": "Escanea la etiqueta al entrar a bodega, registra peso y casillero al instante y elimina la digitación manual en hojas de Excel.",
+      "lockerLabel": "Casillero {code}",
+      "excelFile": "bodega_miami_v7_FINAL.xlsx · Fila 418"
+    },
+    "scene2": {
+      "badge": "02 · MANIFIESTOS AUTOMÁTICOS",
+      "title": "Manifiestos y lotes cerrados en 1 clic.",
+      "subtitle": "Consolida decenas de guías aéreas o marítimas, valida pesos totales y exporta tu manifiesto consolidado en PDF o Excel sin cuadrar tablas a mano.",
+      "cardLabel": "Manifiesto Consolidado",
+      "packagesCount": "{count} paquetes",
+      "closedPill": "CERRADO · PDF / EXCEL LISTO"
+    },
+    "scene3": {
+      "badge": "03 · TRAZABILIDAD E INCIDENCIAS",
+      "title": "Control total entre EE. UU. y Nicaragua.",
+      "subtitle": "Cada cambio de estado actualiza la ruta en tiempo real y aísla incidencias puntuales sin detener el despacho completo.",
+      "originCity": "MIAMI",
+      "destCity": "MANAGUA",
+      "lockerLabel": "Casillero {code}",
+      "incidentResolved": "Aislada y resuelta · Sin retrasar el lote"
+    },
+    "scene4": {
+      "badge": "04 · AUTOMATIZACIÓN WHATSAPP 24/7",
+      "title": "Tus clientes informados sin saturar tu chat.",
+      "subtitle": "Cada consulta por WhatsApp responde al instante con peso real, monto a pagar y enlace directo al portal de rastreo.",
+      "cta": "Probar Demo Interactiva",
+      "phone": {
+        "businessName": "ENTREKIA Business",
+        "onlineStatus": "En línea · Respuesta automática",
+        "todayPill": "Hoy",
+        "bubble1Customer": "Hola, ¿ya llegó mi paquete de Amazon?",
+        "bubble1Time": "9:42 PM",
+        "bubble2Bot": "¡Hola Carlos! Tu paquete #{code} ({weight}) ya está listo en Sucursal Managua. Total: {amount}.",
+        "bubble2Meta": "Bot ENTREKIA · 2 seg",
+        "bubble3Status": "Listo para entrega",
+        "bubble3Meta": "Sucursal Managua · {weight} · {amount} USD",
+        "bubble3Cta": "Ver rastreo en tu Portal →",
+        "inputPlaceholder": "Escribe un mensaje..."
+      }
+    },
+    "fallback": {
+      "eyebrow": "OPERACIÓN DE PRINCIPIO A FIN",
+      "title": "Del escaneo en Miami al aviso por WhatsApp en Managua",
+      "videoAriaLabel": "Vista previa del flujo operativo de ENTREKIA desde recepción hasta entrega",
+      "card1Subtitle": "Registro con escáner, peso automático y cero hojas de Excel manuales.",
+      "card2Subtitle": "Consolidación aérea y marítima lista para exportar en PDF o Excel.",
+      "card2Summary": "{code} · {count} paq · {weight}",
+      "card2Pill": "CERRADO · PDF / EXCEL",
+      "card3Subtitle": "Ruta MIAMI → MANAGUA en vivo aislando incidencias sin retrasar el lote.",
+      "card4Cta": "Probar Demo Interactiva →"
+    }
+  },
+  "Calculator": {
+    "title": "Calcula Cuántas Horas Recupera tu Equipo",
+    "subtitle": "Mover paquetes entre Excel, manifiestos manuales y cientos de chats en WhatsApp cuesta horas cada semana. Mueve el deslizador según tu volumen real.",
+    "sliderLabel": "¿Cuántos paquetes procesa tu agencia al mes?",
+    "sliderAriaLabel": "Paquetes procesados al mes",
+    "packagesReadout": "{formatted} paquetes",
+    "profileLabel": "Estructura de tu operación:",
+    "profileAriaLabel": "Estructura de tu operación",
+    "profileSingle": "Equipo Reducido (1 oficina)",
+    "profileMulti": "Multisucursal (+2 oficinas)",
+    "manual": {
+      "title": "Operación Manual Actual",
+      "subtitle": "Excel + manifiestos manuales + respuestas en WhatsApp",
+      "hoursUnit": "{hours} hrs",
+      "perMonth": "/mes",
+      "weeklyNote": "≈ {hours} horas/semana combinadas del equipo"
+    },
+    "entrekia": {
+      "title": "Con ENTREKIA",
+      "subtitle": "Registro ágil, manifiestos en 1 clic y avisos automáticos",
+      "hoursUnit": "{hours} hrs",
+      "perMonth": "/mes",
+      "weeklyNote": "≈ {hours} horas/semana de supervisión operativa"
+    },
+    "savingsBanner": "↘ Recuperas ~{savedHours} horas al mes para tu equipo ({savedPercent}% menos carga manual)",
+    "cta": "Agendar Demo con Estos Datos por WhatsApp →",
+    "estimateNote": "Cálculo estimativo basado en tiempos promedio de registro, manifiestos y consultas. En la demo lo ajustamos a tus datos reales.",
+    "whatsappTemplate": "Hola Cruzmar, en nuestra agencia procesamos aprox. {packages} paquetes/mes ({profileLabel}) y calculé que podemos recuperar ~{savedHours} horas/mes con ENTREKIA. Me gustaría agendar una demo."
+  },
+  "Demo": {
+    "page": {
+      "headerBadge": "Demo Interactiva · MIA → MGA",
+      "backLanding": "Volver a la Landing",
+      "trackingPortal": "Portal Rastreo",
+      "scheduleDemo": "Agendar Demo Real",
+      "eyebrow": "ENTORNO INTERACTIVO DE PRUEBA",
+      "title": "Prueba el Flujo Operativo Completo de ENTREKIA",
+      "subtitle": "Simula escaneos QR, cierra manifiestos, dispara avisos de WhatsApp y resuelve incidencias con datos del corredor Miami → Managua.",
+      "footerNote": "Datos demostrativos ficticios · Entorno listo para personalizar con tu agencia."
+    },
+    "section": {
+      "eyebrow": "EXPLORA EL PRODUCTO",
+      "title": "Mira Cómo Funciona una Operación Real en ENTREKIA",
+      "tablistAriaLabel": "Vistas de demostración ENTREKIA",
+      "sidebarAriaLabel": "Módulos del panel",
+      "corridorLabel": "Corredor MIA → MGA",
+      "publicPortalLink": "Portal Público ETK-4082",
+      "openFullDemoCta": "Abrir Demo Completa →",
+      "openDashboardCta": "Ver Vista Operativa →"
+    },
+    "tabs": {
+      "reception": {
+        "tabLabel": "1. Recepción y Tracking",
+        "sidebarLabel": "Paquetes",
+        "title": "Recepción de Paquetes · Bodega Miami → Managua",
+        "subtitle": "Escaneo instantáneo con peso, casillero y creación automática del evento de trazabilidad."
+      },
+      "manifest": {
+        "tabLabel": "2. Manifiesto en 1 Clic",
+        "sidebarLabel": "Manifiestos",
+        "title": "Manifiesto Aéreo #MNF-1904 · Consolidación Automática",
+        "subtitle": "Selecciona paquetes recibidos, suma libras en vivo y congela el snapshot del lote."
+      },
+      "whatsapp": {
+        "tabLabel": "3. WhatsApp + Portal Cliente",
+        "sidebarLabel": "WhatsApp",
+        "title": "WhatsApp Automático + Portal de Rastreo",
+        "subtitle": "Marca un paquete disponible para retiro y observa el aviso instantáneo al cliente."
+      },
+      "incidents": {
+        "tabLabel": "4. Control de Incidencias",
+        "sidebarLabel": "Incidencias",
+        "title": "Control de Incidencias · Resolución Trazable",
+        "subtitle": "Registra incidencias puntuales o resuelve casos abiertos guardando hora y responsable."
+      }
+    },
+    "receptionForm": {
+      "customerLabel": "Cliente",
+      "customerPlaceholder": "Ej. Mariana López",
+      "lockerLabel": "Casillero",
+      "lockerPlaceholder": "NI-340",
+      "weightLabel": "Peso (lb)",
+      "modalityLabel": "Modalidad",
+      "modalityAirOption": "Aéreo · $4.50/lb",
+      "modalitySeaOption": "Marítimo · $2.50/lb",
+      "submitBtn": "Registrar",
+      "simulateQrBtn": "Simular escaneo QR",
+      "defaultCustomer": "Cliente Nuevo",
+      "manualDescription": "Recepción manual desde mostrador Bodega Miami",
+      "originHub": "Bodega Miami (Doral, FL)",
+      "destinationBranch": "Sucursal Managua · Carretera a Masaya",
+      "eventTitle": "Escaneado y registrado en Bodega Miami",
+      "eventDescription": "Ingreso rápido vía escáner QR. Peso verificado: {weight}.",
+      "eventActor": "Operador Demo MIA",
+      "recentBanner": "{code} registrado ({weight} · {locker}) — PackageEvent creado a las {time}",
+      "qrSamples": {
+        "s1": "Electrónica personal · Amazon US",
+        "s2": "Repuestos automotrices livianos",
+        "s3": "Artículos de hogar · Lote Marítimo"
+      }
+    },
+    "receptionTable": {
+      "colCode": "Código",
+      "colCustomer": "Cliente / Casillero",
+      "colModality": "Modalidad",
+      "colWeightAmount": "Peso / Monto",
+      "colStatus": "Estado",
+      "colTracking": "Rastreo",
+      "viewPortalLink": "Ver portal →"
+    },
+    "manifestTab": {
+      "manifestLabel": "Manifiesto",
+      "selectedLabel": "Seleccionados en demo",
+      "selectedSummary": "{count} paquetes · {weight}",
+      "batchTotalLabel": "Lote consolidado total",
+      "batchSummary": "{count} paq · {weight}",
+      "closeBtn": "Cerrar Manifiesto {code}",
+      "closedBadge": "CERRADO · SNAPSHOT CONGELADO",
+      "printBtn": "Vista Imprimible",
+      "colBatch": "Lote",
+      "colCode": "Código",
+      "colCustomer": "Cliente / Casillero",
+      "colWeight": "Peso",
+      "colStatus": "Estado",
+      "includeCheckboxAria": "Incluir {code} en {manifest}",
+      "printModal": {
+        "ariaLabel": "Resumen imprimible del manifiesto {code}",
+        "eyebrow": "Snapshot Inmutable · ENTREKIA",
+        "title": "Manifiesto {code}",
+        "closedAt": "Cerrado a las {time} · MIA → MGA",
+        "closeAria": "Cerrar resumen imprimible",
+        "totalPackages": "TOTAL PAQUETES",
+        "totalWeight": "PESO TOTAL LOTE",
+        "closeBtn": "Cerrar",
+        "printBtn": "Imprimir / Guardar PDF"
+      }
+    },
+    "whatsappTab": {
+      "selectPrompt": "Selecciona un paquete para notificar al cliente",
+      "resendBtn": "Reenviar Aviso",
+      "markReadyBtn": "Marcar Disponible para Retiro",
+      "portalTitle": "Portal Cliente · {code}",
+      "latestEventLabel": "Último evento:",
+      "openPublicTrack": "Abrir vista pública /track/{code} →",
+      "mockupTitle": "Notificaciones ENTREKIA",
+      "mockupSubtitle": "WhatsApp Business · Disparo automático",
+      "deliveredLabel": "Entregado",
+      "eventReadyTitle": "Listo para retiro en Sucursal Managua",
+      "eventReadyDescription": "Disponible en mostrador. Notificación automática enviada por WhatsApp.",
+      "eventReadyLocation": "Sucursal Managua · Carretera a Masaya",
+      "eventReadyActor": "Panel ENTREKIA",
+      "liveMessageTemplate": "Hola {firstName}, tu paquete #{code} ({weight} · {amount}) ya está disponible para retiro en Sucursal Managua. Rastrea aquí: entrekia.com/track/{code}"
+    },
+    "incidentsTab": {
+      "packageLabel": "Paquete",
+      "reasonLabel": "Motivo",
+      "reasonWrongAddress": "Dirección incorrecta",
+      "reasonUnclaimed": "Sin dueño",
+      "reasonDelay": "Retraso",
+      "noteLabel": "Nota operativa",
+      "notePlaceholder": "Ej. Falta referencia de entrega...",
+      "openBtn": "Abrir Incidencia",
+      "statusResolved": "Resuelta",
+      "statusOpen": "Abierta",
+      "markResolvedBtn": "Marcar Resuelta",
+      "defaultDescription": "Incidencia operativa ({reason}) aislada para seguimiento sin frenar el lote.",
+      "defaultOpenNote": "Caso {incCode} abierto sobre {code} ({reason}).",
+      "resolveNote": "Dirección validada con el cliente. Paquete liberado a ruta de entrega.",
+      "opsActor": "Ana Belén · Operaciones MGA",
+      "supervisorActor": "Cruzmar Sosa · Supervisor Operativo"
+    },
+    "sandbox": {
+      "eyebrow": "SANDBOX DE RASTREO EN VIVO",
+      "subtitle": "Prueba al instante cómo tus clientes consultan su paquete sin escribirte por WhatsApp.",
+      "formAriaLabel": "Probar rastreo de paquete en vivo",
+      "inputPlaceholder": "Ej. ETK-4082",
+      "inputAriaLabel": "Código de paquete para rastrear",
+      "submitBtn": "Consultar",
+      "quickCodesAriaLabel": "Códigos de ejemplo",
+      "resultAriaLabel": "Vista previa de rastreo",
+      "openFullPortal": "Abrir Portal Completo",
+      "notFoundPrefix": "Código no encontrado en los datos de muestra. Prueba",
+      "notFoundOr": "o"
+    }
+  },
+  "Tracking": {
+    "header": {
+      "backHome": "Inicio",
+      "tryDemo": "Probar Demo",
+      "cta": "¿Quieres este portal?"
+    },
+    "search": {
+      "formAriaLabel": "Buscar código de rastreo",
+      "inputPlaceholder": "Ej. ETK-4082",
+      "inputAriaLabel": "Código de rastreo ENTREKIA",
+      "submitBtn": "Rastrear"
+    },
+    "notFound": {
+      "titleCodePrefix": "No encontramos el código",
+      "titleInvalid": "Código de rastreo no válido",
+      "descNotFound": "En este entorno demostrativo puedes consultar los siguientes códigos de prueba del corredor Miami → Managua:",
+      "descInvalid": "Ingresa un código alfanumérico de entre 3 y 24 caracteres (por ejemplo, ETK-4082) o prueba uno de los códigos de muestra:"
+    },
+    "hero": {
+      "eyebrow": "PORTAL DE RASTREO 24/7",
+      "title": "Seguimiento de Envío"
+    },
+    "summary": {
+      "customerLabel": "Cliente:",
+      "lockerLabel": "Casillero",
+      "totalLabel": "Total Estimado",
+      "rateAir": "USD · Tarifa Aérea",
+      "rateSea": "USD · Tarifa Marítima",
+      "billableWeight": "Peso Facturable",
+      "modalityBatch": "Modalidad / Lote",
+      "awaitingBatch": "En espera",
+      "origin": "Origen",
+      "destination": "Destino / Sucursal"
+    },
+    "incident": {
+      "heading": "Incidencia registrada: {code} — {title}",
+      "assignedTo": "Responsable: {actor}"
+    },
+    "timeline": {
+      "heading": "Línea de Tiempo Operativa ({count} eventos)"
+    },
+    "whatsapp": {
+      "heading": "Avisos WhatsApp Enviados",
+      "empty": "Sin notificaciones registradas aún para este envío."
+    },
+    "samples": {
+      "heading": "Probar otros códigos de muestra"
+    }
+  }
+}

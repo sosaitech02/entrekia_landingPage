@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { usePathname } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { SmoothAnchorLink } from "@/components/ui/SmoothAnchorLink";
+import { usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { PlatformMegaMenu } from "./PlatformMegaMenu";
 
@@ -16,6 +17,7 @@ const TRACKED_SECTIONS = [
 type TrackedSectionId = (typeof TRACKED_SECTIONS)[number];
 
 export function NavbarCenterLinks() {
+  const t = useTranslations("Nav");
   const pathname = usePathname();
   const [activeSection, setActiveSection] = useState<TrackedSectionId | null>(
     null
@@ -111,8 +113,8 @@ export function NavbarCenterLinks() {
 
   return (
     <nav
-      aria-label="Navegación principal"
-      className="hidden items-center gap-6 xl:gap-7 lg:flex"
+      aria-label={t("primaryAriaLabel")}
+      className="hidden items-center gap-5 xl:gap-7 lg:flex"
     >
       <PlatformMegaMenu isActive={currentSection === "funcionalidades"} />
 
@@ -125,7 +127,7 @@ export function NavbarCenterLinks() {
             : "text-slate-muted hover:text-midnight-ink"
         )}
       >
-        Cómo funciona
+        {t("links.howItWorks")}
         {currentSection === "como-funciona" && (
           <span
             aria-hidden="true"
@@ -143,7 +145,7 @@ export function NavbarCenterLinks() {
             : "text-slate-muted hover:text-midnight-ink"
         )}
       >
-        Calculadora
+        {t("links.calculator")}
         {currentSection === "calculadora" && (
           <span
             aria-hidden="true"
@@ -161,7 +163,7 @@ export function NavbarCenterLinks() {
             : "text-brand-orange hover:opacity-85"
         )}
       >
-        Empresas Piloto
+        {t("links.pilotProgram")}
         {currentSection === "empresas-piloto" && (
           <span
             aria-hidden="true"

@@ -9,7 +9,15 @@ import {
   useRef,
   type ReactNode,
 } from "react";
+import { useLocale } from "next-intl";
 import type Lenis from "lenis";
+import { usePathname } from "@/i18n/navigation";
+import {
+  LOCALE_SCROLL_RESTORE_KEY,
+  LOCALE_SCROLL_RESTORE_TTL_MS,
+  readScrollytellingRuntimeState,
+  type LocaleScrollRestorePayload,
+} from "@/lib/scrollytelling-bridge";
 
 export interface ScrollToHashOptions {
   highlightFeature?: string;
@@ -24,6 +32,7 @@ const SmoothNavigationContext =
   createContext<SmoothNavigationContextValue | null>(null);
 
 const ANCHOR_TOP_OFFSET = 88;
+const STICKY_NAVBAR_HEIGHT = 64;
 
 function cleanHashId(hash: string): string {
   return hash.replace(/^\/?#/, "").trim();
@@ -36,19 +45,43 @@ function dispatchFeatureHighlight(slug?: string) {
   );
 }
 
+function consumeLocaleScrollRestore(
+  expectedPathname: string
+): LocaleScrollRestorePayload | null {
+  try {
+    const raw = window.sessionStorage.getItem(LOCALE_SCROLL_RESTORE_KEY);
+    if (!raw) return null;
+    window.sessionStorage.removeItem(LOCALE_SCROLL_RESTORE_KEY);
+    const parsed = JSON.parse(raw) as LocaleScrollRestorePayload;
+    if (
+      typeof parsed?.ts !== "number" ||
+      Date.now() - parsed.ts >= LOCALE_SCROLL_RESTORE_TTL_MS ||
+      parsed.pathname !== expectedPathname
+    ) {
+      return null;
+    }
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
 export interface SmoothScrollProviderProps {
   children?: ReactNode;
 }
 
 /**
- * Montado exclusivamente en `/` (src/app/page.tsx).
+ * Montado exclusivamente en `/` (src/app/[locale]/page.tsx).
  * Inicializa Lenis + ticker GSAP solo en desktop con puntero fino y sin prefers-reduced-motion.
  */
 export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
+  const locale = useLocale();
+  const pathname = usePathname();
   const lenisRef = useRef<Lenis | null>(null);
   const scrollTriggerRef = useRef<
     typeof import("gsap/ScrollTrigger").ScrollTrigger | null
   >(null);
+  const restoredForLocaleRef = useRef<string | null>(null);
 
   useEffect(() => {
     const finePointerQuery = window.matchMedia("(pointer: fine)");
@@ -132,18 +165,14 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
       let targetY: number;
 
       if (cleanId === "como-funciona") {
-        // Aterrizar siempre al inicio exacto del <section> / Escena 1
+        // Track sticky determinista: aterriza en el inicio exacto del <section> / Escena 1
         const st = scrollTriggerRef.current?.getById("entrekia-scrollytelling");
         if (st && typeof st.start === "number") {
           targetY = Math.max(0, st.start);
         } else {
-          const pinSpacer = el.querySelector<HTMLElement>(".pin-spacer");
-          const anchorEl = pinSpacer ?? el;
           targetY = Math.max(
             0,
-            anchorEl.getBoundingClientRect().top +
-              window.scrollY -
-              ANCHOR_TOP_OFFSET
+            el.getBoundingClientRect().top + window.scrollY - STICKY_NAVBAR_HEIGHT
           );
         }
       } else {
@@ -154,8 +183,12 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
         );
       }
 
-      // Actualizar URL limpiamente para que clics repetidos en el mismo hash siempre naveguen
-      window.history.replaceState(null, "", `#${cleanId}`);
+      // Preservar pathname actual (incluyendo `/en`) al actualizar el hash
+      window.history.replaceState(
+        null,
+        "",
+        `${window.location.pathname}#${cleanId}`
+      );
 
       const lenis = lenisRef.current;
       if (lenis && !reducedMotion) {
@@ -186,7 +219,7 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
     ).matches;
 
     if (window.location.hash) {
-      window.history.replaceState(null, "", "/");
+      window.history.replaceState(null, "", window.location.pathname);
     }
 
     const lenis = lenisRef.current;
@@ -205,9 +238,74 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
     }
   }, []);
 
-  // Si el usuario entra a `/` con un hash desde otra ruta (ej. `/demo` -> `/#calculadora`),
-  // ajusta al inicio exacto del <section> una vez hidratada la página.
+  // Sincronización liviana tras cambio de idioma (`ES <-> EN`):
+  // gracias a `.scrollytelling-track`, la altura del documento nunca colapsa 3800px.
   useEffect(() => {
+    const saved = consumeLocaleScrollRestore(pathname);
+
+    if (saved) {
+      restoredForLocaleRef.current = locale;
+      let cancelled = false;
+
+      const syncOnce = async () => {
+        if (document.fonts?.ready) {
+          try {
+            await document.fonts.ready;
+          } catch {
+            // Continue even if fonts.ready rejects
+          }
+        }
+        if (cancelled) return;
+
+        window.requestAnimationFrame(() => {
+          if (cancelled) return;
+
+          const stApi = scrollTriggerRef.current;
+          lenisRef.current?.resize();
+          stApi?.refresh();
+
+          let targetY = saved.y;
+          if (saved.inScrollytelling) {
+            const st = stApi?.getById("entrekia-scrollytelling");
+            const bridge = readScrollytellingRuntimeState();
+            const start =
+              typeof st?.start === "number" ? st.start : bridge?.start;
+            const end = typeof st?.end === "number" ? st.end : bridge?.end;
+            if (
+              typeof start === "number" &&
+              typeof end === "number" &&
+              end > start
+            ) {
+              targetY = Math.max(
+                0,
+                start + saved.scrollyProgress * (end - start)
+              );
+            }
+          }
+
+          if (Math.abs(window.scrollY - targetY) > 2) {
+            lenisRef.current?.scrollTo(targetY, {
+              immediate: true,
+              force: true,
+            });
+            window.scrollTo({ top: targetY, left: 0, behavior: "instant" });
+          }
+
+          stApi?.update();
+          window.dispatchEvent(new Event("entrekia:scroll"));
+        });
+      };
+
+      void syncOnce();
+      return () => {
+        cancelled = true;
+      };
+    }
+
+    if (restoredForLocaleRef.current === locale) {
+      return;
+    }
+
     const initialHash = cleanHashId(window.location.hash);
     if (!initialHash) return;
 
@@ -217,7 +315,7 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
     }, 220);
 
     return () => window.clearTimeout(timer);
-  }, [scrollToHash]);
+  }, [locale, pathname, scrollToHash]);
 
   const value = useMemo<SmoothNavigationContextValue>(
     () => ({ scrollToHash, scrollToTop }),
