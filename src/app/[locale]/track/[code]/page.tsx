@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { NextIntlClientProvider } from "next-intl";
+import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getLocale, getMessages, getTranslations } from "next-intl/server";
 import {
   AlertTriangle,
@@ -29,23 +29,13 @@ import {
 } from "@/data/mock-courier";
 import { pickMessages, type AppMessages } from "@/i18n/messages";
 import { Link } from "@/i18n/navigation";
-import type { AppLocale } from "@/i18n/routing";
+import { routing, type AppLocale } from "@/i18n/routing";
 import {
   formatCourierTimestamp,
   formatUsd,
   formatWeightLbs,
 } from "@/lib/formatters";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
-
-export const metadata: Metadata = {
-  title: "Portal Público de Rastreo",
-  description:
-    "Consulta en tiempo real el estado, peso y línea de tiempo de tu envío en el corredor EE. UU. ↔ LATAM con ENTREKIA.",
-  robots: {
-    index: false,
-    follow: false,
-  },
-};
 
 const TRACKING_CODE_PATTERN = /^[A-Z0-9-]{3,24}$/i;
 
@@ -61,6 +51,34 @@ function sanitizeTrackingCode(rawCode: string): string | null {
     return null;
   }
   return normalized;
+}
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/[locale]/track/[code]">): Promise<Metadata> {
+  const { locale, code } = await params;
+
+  if (!hasLocale(routing.locales, locale)) {
+    return {
+      robots: {
+        index: false,
+        follow: false,
+      },
+    };
+  }
+
+  const t = await getTranslations({ locale, namespace: "Metadata" });
+  const validCode = sanitizeTrackingCode(code);
+  const baseTitle = t("routes.track.title");
+
+  return {
+    title: validCode ? `${validCode} · ${baseTitle}` : baseTitle,
+    description: t("routes.track.description"),
+    robots: {
+      index: false,
+      follow: false,
+    },
+  };
 }
 
 export function generateStaticParams() {

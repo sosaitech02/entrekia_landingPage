@@ -1,7 +1,33 @@
-import { FAQ_ITEMS } from "@/data/faq";
+import { getTranslations } from "next-intl/server";
+import { FAQ_IDS } from "@/data/faq";
+import type { AppLocale } from "@/i18n/routing";
 import { CONTACT_INFO, SITE_URL } from "@/lib/constants";
 
-export function StructuredData() {
+const FEATURE_KEYS = [
+  "f1",
+  "f2",
+  "f3",
+  "f4",
+  "f5",
+  "f6",
+  "f7",
+  "f8",
+  "f9",
+] as const;
+
+export interface StructuredDataProps {
+  locale: AppLocale;
+}
+
+export async function StructuredData({ locale }: StructuredDataProps) {
+  const [tSchema, tFaq] = await Promise.all([
+    getTranslations({ locale, namespace: "StructuredData" }),
+    getTranslations({ locale, namespace: "Faq" }),
+  ]);
+
+  const localizedUrl = locale === "es" ? SITE_URL : `${SITE_URL}/en`;
+  const localizedIdBase = locale === "es" ? `${SITE_URL}/` : `${SITE_URL}/en/`;
+
   const graph = {
     "@context": "https://schema.org",
     "@graph": [
@@ -19,46 +45,36 @@ export function StructuredData() {
           {
             "@type": "ContactPoint",
             contactType: "sales",
-            telephone: CONTACT_INFO.phoneDisplay,
+            telephone: "+505-8427-2759",
             email: CONTACT_INFO.email,
-            availableLanguage: ["es"],
+            availableLanguage: ["es", "en"],
           },
         ],
       },
       {
         "@type": "SoftwareApplication",
-        "@id": `${SITE_URL}/#software`,
+        "@id": `${localizedIdBase}#software`,
         name: "ENTREKIA",
         applicationCategory: "BusinessApplication",
         operatingSystem: "Web",
-        inLanguage: "es",
-        url: SITE_URL,
+        inLanguage: locale,
+        url: localizedUrl,
         publisher: {
           "@id": `${SITE_URL}/#organization`,
         },
-        description:
-          "Plataforma web operativa todo en uno para empresas de paquetería, casilleros y courier entre EE. UU. y Latinoamérica.",
-        featureList: [
-          "Gestión de paquetes, pre-alertas y línea de tiempo completa",
-          "Manifiestos automáticos aéreos y marítimos con exportación PDF y Excel",
-          "Notificaciones automáticas por WhatsApp en cada cambio de estado",
-          "Portal público de rastreo 24/7 para clientes",
-          "Control de incidencias con trazabilidad y cierre auditable",
-          "Escaneo QR y códigos de barras desde PC o celular",
-          "Operación multisucursal con bodegas, roles y auditoría",
-          "Retiro en oficina, entregas a domicilio, compras por encargo y saldos",
-          "Reportes y métricas operativas en tiempo real",
-        ],
+        description: tSchema("description"),
+        featureList: FEATURE_KEYS.map((key) => tSchema(`features.${key}`)),
       },
       {
         "@type": "FAQPage",
-        "@id": `${SITE_URL}/#faq`,
-        mainEntity: FAQ_ITEMS.map((item) => ({
+        "@id": `${localizedIdBase}#faq`,
+        inLanguage: locale,
+        mainEntity: FAQ_IDS.map((id) => ({
           "@type": "Question",
-          name: item.question,
+          name: tFaq(`items.${id}.question`),
           acceptedAnswer: {
             "@type": "Answer",
-            text: item.answer,
+            text: tFaq(`items.${id}.answer`),
           },
         })),
       },

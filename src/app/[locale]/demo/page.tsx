@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { NextIntlClientProvider } from "next-intl";
+import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getLocale, getMessages, getTranslations } from "next-intl/server";
 import { ArrowLeft, ExternalLink } from "lucide-react";
 import { DemoTabsFromQuery } from "@/components/app/DemoTabsFromQuery";
@@ -11,17 +11,54 @@ import { LocaleSwitcher } from "@/components/ui/LocaleSwitcher";
 import { SmoothAnchorLink } from "@/components/ui/SmoothAnchorLink";
 import { pickMessages, type AppMessages } from "@/i18n/messages";
 import { Link } from "@/i18n/navigation";
+import { routing } from "@/i18n/routing";
 import { CONTACT_INFO } from "@/lib/constants";
+import { buildSharedOpenGraph, buildSharedTwitter } from "@/lib/seo";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
-export const metadata: Metadata = {
-  title: "Demo Interactiva en Vivo",
-  description:
-    "Explora en tiempo real recepción con escaneo QR, cierre de manifiestos en 1 clic, avisos automáticos por WhatsApp y control de incidencias en ENTREKIA.",
-  alternates: {
-    canonical: "/demo",
-  },
-};
+export async function generateMetadata({
+  params,
+}: PageProps<"/[locale]/demo">): Promise<Metadata> {
+  const { locale } = await params;
+
+  if (!hasLocale(routing.locales, locale)) {
+    return {};
+  }
+
+  const t = await getTranslations({ locale, namespace: "Metadata" });
+  const canonicalPath = locale === "es" ? "/demo" : "/en/demo";
+  const title = t("routes.demo.title");
+  const description = t("routes.demo.description");
+  const fullTitle = `${title} | ENTREKIA`;
+  const imageAlt = t("ogImageAlt");
+
+  return {
+    title,
+    description,
+    alternates: {
+      canonical: canonicalPath,
+      languages: {
+        es: "/demo",
+        en: "/en/demo",
+        "x-default": "/demo",
+      },
+    },
+    openGraph: buildSharedOpenGraph({
+      locale,
+      ogLocale: t("ogLocale"),
+      url: canonicalPath,
+      title: fullTitle,
+      description,
+      imageAlt,
+    }),
+    twitter: buildSharedTwitter({
+      locale,
+      title: fullTitle,
+      description,
+      imageAlt,
+    }),
+  };
+}
 
 export default async function DemoPage() {
   const [locale, rawMessages, tDemo, tCommon] = await Promise.all([

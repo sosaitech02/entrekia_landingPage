@@ -5,6 +5,6 @@ export default createMiddleware(routing);
 
 export const config = {
   matcher: [
-    "/((?!api|_next|_vercel|scrollytelling|images|opengraph-image|twitter-image|icon\\.svg|robots\\.txt|sitemap\\.xml|.*\\..*).*)",
+    "/((?!api|_next|_vercel|og/|scrollytelling|images|icon\\.svg|robots\\.txt|sitemap\\.xml|.*\\..*).*)",
   ],
 };

@@ -1,14 +1,31 @@
 import { ImageResponse } from "next/og";
+import { hasLocale } from "next-intl";
+import esMessages from "../../../../messages/es.json";
+import enMessages from "../../../../messages/en.json";
+import { routing, type AppLocale } from "@/i18n/routing";
+import { OG_IMAGE_SIZE } from "@/lib/seo";
 
-export const alt =
-  "ENTREKIA — La Plataforma Todo en Uno para Empresas de Paquetería y Entregas";
-export const size = {
-  width: 1200,
-  height: 630,
+const OG_MESSAGES: Record<AppLocale, typeof esMessages.OpenGraph> = {
+  es: esMessages.OpenGraph,
+  en: enMessages.OpenGraph,
 };
-export const contentType = "image/png";
 
-export default function OpenGraphImage() {
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
+}
+
+export async function GET(
+  _request: Request,
+  context: RouteContext<"/og/[locale]">
+) {
+  const { locale } = await context.params;
+
+  if (!hasLocale(routing.locales, locale)) {
+    return new Response("Not Found", { status: 404 });
+  }
+
+  const copy = OG_MESSAGES[locale];
+
   return new ImageResponse(
     (
       <div
@@ -82,7 +99,7 @@ export default function OpenGraphImage() {
                   marginTop: "6px",
                 }}
               >
-                COURIER &amp; DELIVERY OPERATIONS
+                {copy.descriptor}
               </span>
             </div>
           </div>
@@ -100,7 +117,7 @@ export default function OpenGraphImage() {
               fontWeight: 700,
             }}
           >
-            Couriers EE. UU. ↔ LATAM
+            {copy.corridorPill}
           </div>
         </div>
 
@@ -132,7 +149,7 @@ export default function OpenGraphImage() {
               color: "#FFFFFF",
             }}
           >
-            La Plataforma Todo en Uno para Empresas de Paquetería y Entregas
+            {copy.headline}
           </div>
           <div
             style={{
@@ -143,7 +160,7 @@ export default function OpenGraphImage() {
               color: "#CBD5E1",
             }}
           >
-            WhatsApp 24/7 · Manifiestos en 1 clic · Control de Incidencias
+            {copy.subheadline}
           </div>
         </div>
 
@@ -168,7 +185,7 @@ export default function OpenGraphImage() {
                 background: "#11A1E8",
               }}
             />
-            <span>Demo interactiva disponible · entrekia.com/demo</span>
+            <span>{copy.bottomNote}</span>
           </div>
           <div
             style={{
@@ -181,13 +198,17 @@ export default function OpenGraphImage() {
               fontSize: "17px",
             }}
           >
-            Programa Empresas Fundadoras
+            {copy.bottomBadge}
           </div>
         </div>
       </div>
     ),
     {
-      ...size,
+      ...OG_IMAGE_SIZE,
+      headers: {
+        "Cache-Control":
+          "public, max-age=86400, s-maxage=31536000, stale-while-revalidate=86400",
+      },
     }
   );
 }

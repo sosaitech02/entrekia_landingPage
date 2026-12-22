@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { hasLocale } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
 import {
   AlertTriangle,
@@ -18,19 +19,35 @@ import { StatusBadge } from "@/components/ui/StatusBadge";
 import { TrackingCode } from "@/components/ui/TrackingCode";
 import { getMockCourierData } from "@/data/mock-courier";
 import { Link } from "@/i18n/navigation";
-import type { AppLocale } from "@/i18n/routing";
+import { routing, type AppLocale } from "@/i18n/routing";
 import { formatWeightLbs } from "@/lib/formatters";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
-export const metadata: Metadata = {
-  title: "Panel Operativo · Acceso Piloto",
-  description:
-    "Vista ejecutiva y acceso de operadores para agencias courier en el Programa de Empresas Fundadoras de ENTREKIA.",
-  robots: {
-    index: false,
-    follow: false,
-  },
-};
+export async function generateMetadata({
+  params,
+}: PageProps<"/[locale]/dashboard">): Promise<Metadata> {
+  const { locale } = await params;
+
+  if (!hasLocale(routing.locales, locale)) {
+    return {
+      robots: {
+        index: false,
+        follow: false,
+      },
+    };
+  }
+
+  const t = await getTranslations({ locale, namespace: "Metadata" });
+
+  return {
+    title: t("routes.dashboard.title"),
+    description: t("routes.dashboard.description"),
+    robots: {
+      index: false,
+      follow: false,
+    },
+  };
+}
 
 const READINESS_KEYS = [
   "multiAgency",
