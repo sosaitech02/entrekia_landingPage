@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getMessages } from "next-intl/server";
 import { RouteTransitionBar } from "@/components/ui/RouteTransitionBar";
+import { pickMessages, type AppMessages } from "@/i18n/messages";
 import { routing } from "@/i18n/routing";
 import { SITE_URL } from "@/lib/constants";
 import "../globals.css";
@@ -89,7 +90,9 @@ export default async function RootLayout({
     notFound();
   }
 
-  const messages = await getMessages();
+  const messages = (await getMessages()) as AppMessages;
+  // Fase 2: aún no se inyectan diccionarios de UI al cliente (se habilitará por ruta en Fase 3)
+  const clientMessages = pickMessages(messages, []);
 
   return (
     <html
@@ -98,7 +101,7 @@ export default async function RootLayout({
     >
       <body className="min-h-full flex flex-col bg-surface text-midnight-ink font-sans">
         <RouteTransitionBar />
-        <NextIntlClientProvider messages={messages}>
+        <NextIntlClientProvider messages={clientMessages}>
           {children}
         </NextIntlClientProvider>
       </body>
