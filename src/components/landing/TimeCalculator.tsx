@@ -1,8 +1,12 @@
 "use client";
 
 import { useState } from "react";
+import { useLocale, useTranslations } from "next-intl";
 import { cn } from "@/lib/cn";
 import { buttonVariants } from "@/components/ui/Button";
+import type { AppLocale } from "@/i18n/routing";
+import { formatNumber } from "@/lib/formatters";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 type OperationalProfile = "single" | "multi";
 
@@ -10,6 +14,8 @@ const MIN_PACKAGES = 100;
 const MAX_PACKAGES = 3000;
 
 export function TimeCalculator() {
+  const locale = useLocale() as AppLocale;
+  const t = useTranslations("Calculator");
   const [packages, setPackages] = useState<number>(600);
   const [profile, setProfile] = useState<OperationalProfile>("single");
 
@@ -24,15 +30,22 @@ export function TimeCalculator() {
 
   const pct = ((packages - MIN_PACKAGES) / (MAX_PACKAGES - MIN_PACKAGES)) * 100;
   const formattedPackages =
-    packages >= MAX_PACKAGES ? "3,000+" : packages.toLocaleString("en-US");
-  const formattedReadout = `${formattedPackages} paquetes`;
+    packages >= MAX_PACKAGES
+      ? `${formatNumber(MAX_PACKAGES, locale)}+`
+      : formatNumber(packages, locale);
+  const formattedReadout = t("packagesReadout", {
+    formatted: formattedPackages,
+  });
   const profileLabel =
-    profile === "single"
-      ? "Equipo Reducido (1 oficina)"
-      : "Multisucursal (+2 oficinas)";
-  const whatsappHref = `https://wa.me/50584272759?text=${encodeURIComponent(
-    `Hola Cruzmar, en nuestra agencia procesamos aprox. ${formattedPackages} paquetes/mes (${profileLabel}) y calculé que podemos recuperar ~${savedHours} horas/mes con ENTREKIA. Me gustaría agendar una demo.`
-  )}`;
+    profile === "single" ? t("profileSingle") : t("profileMulti");
+
+  const whatsappHref = buildWhatsAppUrl(
+    t("whatsappTemplate", {
+      packages: formattedPackages,
+      profileLabel,
+      savedHours: formatNumber(savedHours, locale),
+    })
+  );
 
   return (
     <section
@@ -43,12 +56,10 @@ export function TimeCalculator() {
         {/* Encabezado Centrado */}
         <header className="mb-10 flex flex-col items-center gap-4 text-center">
           <h2 className="font-display text-[28px] font-extrabold leading-[1.15] tracking-[-0.02em] text-midnight-ink text-balance lg:text-[36px]">
-            Calcula Cuántas Horas Recupera tu Equipo
+            {t("title")}
           </h2>
           <p className="max-w-[600px] font-sans text-[15px] leading-[1.55] text-slate-muted text-pretty">
-            Mover paquetes entre Excel, manifiestos manuales y cientos de chats en
-            WhatsApp cuesta horas cada semana. Mueve el deslizador según tu volumen
-            real.
+            {t("subtitle")}
           </p>
         </header>
 
@@ -60,7 +71,7 @@ export function TimeCalculator() {
               htmlFor="package-slider"
               className="font-display text-[16px] font-bold leading-[1.3] tracking-[-0.01em] text-midnight-ink"
             >
-              ¿Cuántos paquetes procesa tu agencia al mes?
+              {t("sliderLabel")}
             </label>
 
             <div className="pt-1">
@@ -72,7 +83,7 @@ export function TimeCalculator() {
                 step={50}
                 value={packages}
                 onChange={(e) => setPackages(Number(e.target.value))}
-                aria-label="Paquetes procesados al mes"
+                aria-label={t("sliderAriaLabel")}
                 aria-valuemin={MIN_PACKAGES}
                 aria-valuemax={MAX_PACKAGES}
                 aria-valuenow={packages}
@@ -86,7 +97,7 @@ export function TimeCalculator() {
 
             <div className="flex items-center justify-between gap-4">
               <span className="font-mono text-[12px] font-medium text-slate-subtle tabular-nums">
-                100
+                {formatNumber(MIN_PACKAGES, locale)}
               </span>
               <div className="rounded-lg border border-outline bg-surface px-3.5 py-1.5 shadow-sm">
                 <span className="font-mono text-[13px] font-semibold text-midnight-ink tabular-nums">
@@ -94,7 +105,7 @@ export function TimeCalculator() {
                 </span>
               </div>
               <span className="font-mono text-[12px] font-medium text-slate-subtle tabular-nums">
-                3,000+
+                {formatNumber(MAX_PACKAGES, locale)}+
               </span>
             </div>
           </div>
@@ -102,11 +113,11 @@ export function TimeCalculator() {
           {/* 2. Selector de Perfil Operativo */}
           <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
             <span className="font-sans text-[14px] font-medium text-slate-muted">
-              Estructura de tu operación:
+              {t("profileLabel")}
             </span>
             <div
               role="group"
-              aria-label="Estructura de tu operación"
+              aria-label={t("profileAriaLabel")}
               className="flex flex-wrap items-center gap-2.5"
             >
               <button
@@ -120,7 +131,7 @@ export function TimeCalculator() {
                     : "border border-outline bg-surface text-slate-muted hover:border-outline-strong"
                 )}
               >
-                Equipo Reducido (1 oficina)
+                {t("profileSingle")}
               </button>
               <button
                 type="button"
@@ -133,7 +144,7 @@ export function TimeCalculator() {
                     : "border border-outline bg-surface text-slate-muted hover:border-outline-strong"
                 )}
               >
-                Multisucursal (+2 oficinas)
+                {t("profileMulti")}
               </button>
             </div>
           </div>
@@ -144,23 +155,27 @@ export function TimeCalculator() {
             <article className="flex h-full flex-col justify-between gap-3 rounded-xl border border-outline bg-surface p-5">
               <div>
                 <h3 className="mb-1 font-display text-[16px] font-bold text-midnight-ink">
-                  Operación Manual Actual
+                  {t("manual.title")}
                 </h3>
                 <p className="font-sans text-[13.5px] leading-[1.5] text-slate-subtle">
-                  Excel + manifiestos manuales + respuestas en WhatsApp
+                  {t("manual.subtitle")}
                 </p>
               </div>
               <div className="pt-1">
                 <div className="flex items-baseline gap-1.5">
                   <span className="font-mono text-[32px] font-semibold leading-[1.1] tracking-[-0.02em] text-coral-danger tabular-nums">
-                    {manualHours} hrs
+                    {t("manual.hoursUnit", {
+                      hours: formatNumber(manualHours, locale),
+                    })}
                   </span>
                   <span className="font-sans text-[14px] font-medium text-slate-subtle">
-                    /mes
+                    {t("manual.perMonth")}
                   </span>
                 </div>
                 <p className="mt-1.5 font-sans text-[12px] text-slate-subtle tabular-nums">
-                  ≈ {manualWeekly} horas/semana combinadas del equipo
+                  {t("manual.weeklyNote", {
+                    hours: formatNumber(manualWeekly, locale),
+                  })}
                 </p>
               </div>
             </article>
@@ -169,23 +184,27 @@ export function TimeCalculator() {
             <article className="flex h-full flex-col justify-between gap-3 rounded-xl border-[1.5px] border-brand-blue bg-surface p-5">
               <div>
                 <h3 className="mb-1 font-display text-[16px] font-bold text-midnight-ink">
-                  Con ENTREKIA
+                  {t("entrekia.title")}
                 </h3>
                 <p className="font-sans text-[13.5px] leading-[1.5] text-slate-subtle">
-                  Registro ágil, manifiestos en 1 clic y avisos automáticos
+                  {t("entrekia.subtitle")}
                 </p>
               </div>
               <div className="pt-1">
                 <div className="flex items-baseline gap-1.5">
                   <span className="font-mono text-[32px] font-semibold leading-[1.1] tracking-[-0.02em] text-brand-blue tabular-nums">
-                    {entrekiaHours} hrs
+                    {t("entrekia.hoursUnit", {
+                      hours: formatNumber(entrekiaHours, locale),
+                    })}
                   </span>
                   <span className="font-sans text-[14px] font-medium text-slate-subtle">
-                    /mes
+                    {t("entrekia.perMonth")}
                   </span>
                 </div>
                 <p className="mt-1.5 font-sans text-[12px] text-slate-subtle tabular-nums">
-                  ≈ {entrekiaWeekly} horas/semana de supervisión operativa
+                  {t("entrekia.weeklyNote", {
+                    hours: formatNumber(entrekiaWeekly, locale),
+                  })}
                 </p>
               </div>
             </article>
@@ -198,8 +217,10 @@ export function TimeCalculator() {
             className="w-full rounded-lg border border-mint-border bg-mint-surface px-4 py-3.5 text-center"
           >
             <p className="font-sans text-[15px] font-semibold text-emerald-ink tabular-nums">
-              ↘ Recuperas ~{savedHours} horas al mes para tu equipo ({savedPercent}%
-              menos carga manual)
+              {t("savingsBanner", {
+                savedHours: formatNumber(savedHours, locale),
+                savedPercent,
+              })}
             </p>
           </div>
 
@@ -216,12 +237,11 @@ export function TimeCalculator() {
                   "px-7 shadow-[0_10px_24px_-6px_rgba(243,106,19,0.38)]",
               })}
             >
-              Agendar Demo con Estos Datos por WhatsApp →
+              {t("cta")}
             </a>
 
             <p className="max-w-[560px] text-center font-sans text-[12px] leading-[1.45] text-slate-subtle">
-              Cálculo estimativo basado en tiempos promedio de registro, manifiestos
-              y consultas. En la demo lo ajustamos a tus datos reales.
+              {t("estimateNote")}
             </p>
           </div>
         </div>

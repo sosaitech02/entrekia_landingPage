@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import { useTranslations } from "next-intl";
 import {
   ArrowRight,
   BarChart3,
@@ -21,6 +21,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { SmoothAnchorLink } from "@/components/ui/SmoothAnchorLink";
+import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import {
   PLATFORM_CATEGORIES,
@@ -50,6 +51,7 @@ export interface PlatformMegaMenuProps {
 }
 
 export function PlatformMegaMenu({ isActive = false }: PlatformMegaMenuProps) {
+  const t = useTranslations("Nav");
   const [open, setOpen] = useState(false);
   const [activeCategoryId, setActiveCategoryId] =
     useState<PlatformCategoryId>("operacion");
@@ -99,7 +101,11 @@ export function PlatformMegaMenu({ isActive = false }: PlatformMegaMenuProps) {
 
     const handlePointerDown = (event: PointerEvent) => {
       const target = event.target as Node | null;
-      if (containerRef.current && target && !containerRef.current.contains(target)) {
+      if (
+        containerRef.current &&
+        target &&
+        !containerRef.current.contains(target)
+      ) {
         closeImmediately();
       }
     };
@@ -139,7 +145,7 @@ export function PlatformMegaMenu({ isActive = false }: PlatformMegaMenuProps) {
             : "text-slate-muted hover:text-midnight-ink"
         )}
       >
-        <span>Plataforma</span>
+        <span>{t("links.platform")}</span>
         <ChevronDown
           aria-hidden="true"
           className={cn(
@@ -161,7 +167,7 @@ export function PlatformMegaMenu({ isActive = false }: PlatformMegaMenuProps) {
         <div
           id="platform-mega-menu"
           role="region"
-          aria-label="Módulos de la plataforma ENTREKIA"
+          aria-label={t("megaMenu.regionAriaLabel")}
           onMouseEnter={openMenu}
           onMouseLeave={scheduleClose}
           className="fixed left-1/2 top-16 z-50 w-[min(96vw,1060px)] -translate-x-1/2 pt-2.5"
@@ -171,33 +177,37 @@ export function PlatformMegaMenu({ isActive = false }: PlatformMegaMenuProps) {
             <div className="flex flex-col justify-between border-r border-outline bg-surface-subtle/75 p-4">
               <div>
                 <p className="mb-2.5 px-2.5 font-sans text-[11px] font-bold uppercase tracking-[0.08em] text-slate-subtle">
-                  Categorías
+                  {t("megaMenu.categoriesHeading")}
                 </p>
-                <div className="flex flex-col gap-1" role="tablist" aria-label="Categorías de plataforma">
+                <div
+                  className="flex flex-col gap-1"
+                  role="tablist"
+                  aria-label={t("megaMenu.categoriesAriaLabel")}
+                >
                   {PLATFORM_CATEGORIES.map((category) => {
-                    const isActive = category.id === activeCategory.id;
+                    const isCatActive = category.id === activeCategory.id;
                     return (
                       <button
                         key={category.id}
                         type="button"
                         role="tab"
-                        aria-selected={isActive}
+                        aria-selected={isCatActive}
                         onMouseEnter={() => setActiveCategoryId(category.id)}
                         onFocus={() => setActiveCategoryId(category.id)}
                         onClick={() => setActiveCategoryId(category.id)}
                         className={cn(
                           "w-full rounded-lg border-l-2 px-3 py-2.5 text-left transition-colors duration-150 cursor-pointer",
                           "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue",
-                          isActive
+                          isCatActive
                             ? "border-l-[#0065CA] bg-surface text-brand-blue shadow-xs"
                             : "border-l-transparent text-midnight-ink hover:bg-surface/70"
                         )}
                       >
                         <span className="block font-display text-[13.5px] font-bold leading-snug">
-                          {category.label}
+                          {t(`categories.${category.id}.label`)}
                         </span>
                         <span className="mt-0.5 block font-sans text-[11.5px] leading-snug text-slate-subtle">
-                          {category.subtitle}
+                          {t(`categories.${category.id}.subtitle`)}
                         </span>
                       </button>
                     );
@@ -211,7 +221,7 @@ export function PlatformMegaMenu({ isActive = false }: PlatformMegaMenuProps) {
                   onNavigate={closeImmediately}
                   className="inline-flex items-center gap-1.5 rounded px-2 py-1 font-sans text-[13px] font-semibold text-brand-blue transition-colors hover:text-brand-blue-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue"
                 >
-                  <span>Ver las 12 funcionalidades →</span>
+                  <span>{t("links.viewAllFeatures")} →</span>
                 </SmoothAnchorLink>
               </div>
             </div>
@@ -219,7 +229,7 @@ export function PlatformMegaMenu({ isActive = false }: PlatformMegaMenuProps) {
             {/* Columna Central: Grilla 2x2 de módulos reales */}
             <div className="p-5">
               <p className="mb-3 font-sans text-[11px] font-bold uppercase tracking-[0.08em] text-brand-blue">
-                {activeCategory.label}
+                {t(`categories.${activeCategory.id}.label`)}
               </p>
 
               <div className="grid grid-cols-2 gap-3">
@@ -242,16 +252,16 @@ export function PlatformMegaMenu({ isActive = false }: PlatformMegaMenuProps) {
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-1.5">
                           <span className="font-display text-[13.5px] font-bold leading-snug text-midnight-ink group-hover:text-brand-blue">
-                            {item.title}
+                            {t(`modules.${item.messageKey}.title`)}
                           </span>
-                          {item.badge && (
+                          {item.isRoadmap && (
                             <span className="inline-flex items-center rounded-full bg-surface-muted px-2 py-0.5 font-sans text-[10.5px] font-semibold text-slate-muted">
-                              {item.badge}
+                              {t("megaMenu.roadmapBadge")}
                             </span>
                           )}
                         </div>
                         <p className="mt-0.5 font-sans text-[12px] leading-[1.45] text-slate-muted">
-                          {item.description}
+                          {t(`modules.${item.messageKey}.description`)}
                         </p>
                       </div>
                     </SmoothAnchorLink>
@@ -264,13 +274,13 @@ export function PlatformMegaMenu({ isActive = false }: PlatformMegaMenuProps) {
             <div className="flex flex-col justify-between border-l border-outline bg-surface-subtle/50 p-5">
               <div>
                 <p className="mb-3 font-sans text-[11px] font-bold uppercase tracking-[0.08em] text-slate-subtle">
-                  Destacado
+                  {t("megaMenu.featuredHeading")}
                 </p>
 
                 <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-outline bg-surface">
                   <Image
                     src="/images/hero-warehouse.webp"
-                    alt="Sucursal de paquetería ENTREKIA operando el corredor Miami a Managua"
+                    alt={t("megaMenu.featuredImageAlt")}
                     fill
                     sizes="240px"
                     className="object-cover"
@@ -278,11 +288,10 @@ export function PlatformMegaMenu({ isActive = false }: PlatformMegaMenuProps) {
                 </div>
 
                 <h3 className="mt-3.5 font-display text-[15px] font-bold leading-snug text-midnight-ink">
-                  Demo Interactiva en Vivo
+                  {t("megaMenu.featuredTitle")}
                 </h3>
                 <p className="mt-1 font-sans text-[12.5px] leading-[1.5] text-slate-muted">
-                  Prueba escaneo QR, cierre de manifiestos y alertas de WhatsApp en
-                  el corredor Miami ↔ Managua.
+                  {t("megaMenu.featuredDescription")}
                 </p>
               </div>
 
@@ -291,7 +300,7 @@ export function PlatformMegaMenu({ isActive = false }: PlatformMegaMenuProps) {
                 onClick={closeImmediately}
                 className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-brand-blue px-3.5 py-2 font-sans text-[13px] font-semibold text-white transition-colors hover:bg-brand-blue-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2"
               >
-                <span>Explorar Demo</span>
+                <span>{t("links.exploreDemo")}</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
             </div>

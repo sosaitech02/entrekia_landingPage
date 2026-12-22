@@ -7,6 +7,7 @@ export interface EntrekiaLogoProps {
   variant?: EntrekiaLogoVariant;
   showWordmark?: boolean;
   showDescriptor?: boolean;
+  descriptor?: string;
   size?: EntrekiaLogoSize;
   className?: string;
 }
@@ -39,6 +40,7 @@ export function EntrekiaLogo({
   variant = "light",
   showWordmark = true,
   showDescriptor = false,
+  descriptor = "Courier & Delivery Operations Platform",
   size = "md",
   className,
 }: EntrekiaLogoProps) {
@@ -99,7 +101,7 @@ export function EntrekiaLogo({
                 isDark ? "text-dark-slate-text" : "text-slate-muted"
               )}
             >
-              Courier &amp; Delivery Operations Platform
+              {descriptor}
             </span>
           )}
         </span>

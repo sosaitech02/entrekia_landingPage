@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { Check, Copy } from "lucide-react";
 import { cn } from "@/lib/cn";
 
@@ -15,6 +16,7 @@ export function CopyCodeButton({
   variant = "light",
   className,
 }: CopyCodeButtonProps) {
+  const t = useTranslations("Common");
   const [copied, setCopied] = useState(false);
 
   async function handleCopy() {
@@ -32,8 +34,12 @@ export function CopyCodeButton({
     <button
       type="button"
       onClick={handleCopy}
-      aria-label={copied ? `Código ${code} copiado` : `Copiar código ${code}`}
-      title={copied ? "Copiado" : "Copiar código"}
+      aria-label={
+        copied
+          ? t("copyCode.ariaCopied", { code })
+          : t("copyCode.ariaCopy", { code })
+      }
+      title={copied ? t("copyCode.copied") : t("copyCode.copy")}
       className={cn(
         "inline-flex h-6 w-6 items-center justify-center rounded transition-colors duration-150 ease-out cursor-pointer",
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-1",

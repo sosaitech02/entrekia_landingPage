@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect } from "react";
-import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { AlertTriangle, RotateCcw } from "lucide-react";
 import { EntrekiaLogo } from "@/components/brand/EntrekiaLogo";
 import { Button, buttonVariants } from "@/components/ui/Button";
+import { Link } from "@/i18n/navigation";
 
 export default function GlobalError({
   error,
@@ -13,6 +14,8 @@ export default function GlobalError({
   error: Error & { digest?: string };
   reset: () => void;
 }) {
+  const t = useTranslations("Error");
+
   useEffect(() => {
     // Log error only in development diagnostics without exposing internal stack to users
     if (process.env.NODE_ENV === "development") {
@@ -29,34 +32,33 @@ export default function GlobalError({
 
         <span className="inline-flex items-center gap-1.5 rounded-full border border-coral-danger/30 bg-coral-danger/10 px-3 py-1 font-mono text-[12px] font-semibold text-coral-danger">
           <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
-          INCIDENCIA INESPERADA
+          {t("badge")}
         </span>
 
         <h1 className="mt-4 font-display text-[26px] font-extrabold leading-tight tracking-[-0.02em] text-midnight-ink">
-          Ocurrió un problema al cargar esta vista
+          {t("title")}
         </h1>
 
         <p className="mt-2.5 font-sans text-[15px] leading-relaxed text-slate-muted">
-          Puedes reintentar la operación o volver a la página principal sin perder
-          tu navegación.
+          {t("description")}
         </p>
 
         <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
           <Button variant="primary" size="md" onClick={reset}>
             <RotateCcw className="h-4 w-4" aria-hidden="true" />
-            Reintentar
+            {t("retry")}
           </Button>
           <Link
             href="/"
             className={buttonVariants({ variant: "secondary", size: "md" })}
           >
-            Ir al Inicio
+            {t("goHome")}
           </Link>
           <Link
             href="/demo"
             className={buttonVariants({ variant: "ghost", size: "md" })}
           >
-            Abrir Demo
+            {t("openDemo")}
           </Link>
         </div>
       </div>

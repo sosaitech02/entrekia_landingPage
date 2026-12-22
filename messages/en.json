@@ -395,7 +395,7 @@
       },
       "controlIncidencias": {
         "title": "Exception Control",
-        "description": "Isolate claims and auditable resolutions without delays."
+        "description": "Isolate delivery exceptions with auditable resolution trails."
       },
       "escaneoQrRoles": {
         "title": "QR Scanning & Roles",
@@ -450,7 +450,7 @@
     "scene2": {
       "badge": "02 · AUTOMATED MANIFESTS",
       "title": "Manifests and batches closed in 1 click.",
-      "subtitle": "Consolidate air or ocean waybills, verify total weights, and export your consolidated manifest to PDF or Excel without manual tables.",
+      "subtitle": "Group air or ocean waybills, verify total weights, and export your consolidated manifest to PDF or Excel without manual spreadsheets.",
       "cardLabel": "Consolidated Manifest",
       "packagesCount": "{count} packages",
       "closedPill": "CLOSED · PDF / EXCEL READY"

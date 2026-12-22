@@ -1,22 +1,28 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { buttonVariants } from "@/components/ui/Button";
+import { LocaleSwitcher } from "@/components/ui/LocaleSwitcher";
 import { SmoothAnchorLink } from "@/components/ui/SmoothAnchorLink";
+import { Link } from "@/i18n/navigation";
 import {
   PLATFORM_CATEGORIES,
   type PlatformCategoryId,
 } from "@/data/platform-nav";
-import { WHATSAPP_DEMO_URL } from "@/lib/constants";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 export function MobileNavMenu() {
+  const tNav = useTranslations("Nav");
+  const tCommon = useTranslations("Common");
   const [open, setOpen] = useState(false);
   const [openCategory, setOpenCategory] = useState<PlatformCategoryId | null>(
     "operacion"
   );
+
+  const whatsappDemoUrl = buildWhatsAppUrl(tCommon("whatsapp.demoMessage"));
 
   useEffect(() => {
     if (!open) return;
@@ -38,7 +44,9 @@ export function MobileNavMenu() {
         onClick={() => setOpen((prev) => !prev)}
         aria-expanded={open}
         aria-controls="mobile-primary-nav"
-        aria-label={open ? "Cerrar menú de navegación" : "Abrir menú de navegación"}
+        aria-label={
+          open ? tNav("closeMenuAriaLabel") : tNav("openMenuAriaLabel")
+        }
         className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-outline bg-surface text-midnight-ink transition-colors hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue cursor-pointer"
       >
         {open ? (
@@ -53,11 +61,22 @@ export function MobileNavMenu() {
           id="mobile-primary-nav"
           className="absolute inset-x-0 top-full max-h-[calc(100svh-64px)] overflow-y-auto border-b border-outline bg-white/98 px-5 pb-6 pt-4 shadow-elevated backdrop-blur-md"
         >
-          <nav aria-label="Navegación móvil" className="flex flex-col gap-1.5">
+          <nav
+            aria-label={tNav("mobileAriaLabel")}
+            className="flex flex-col gap-1.5"
+          >
+            {/* Selector de idioma móvil */}
+            <div className="mb-2 flex items-center justify-between rounded-xl border border-outline bg-surface-subtle/60 px-3.5 py-2.5 sm:hidden">
+              <span className="font-sans text-[13px] font-semibold text-midnight-ink">
+                {tCommon("localeSwitcher.ariaLabel")}
+              </span>
+              <LocaleSwitcher size="md" onSwitch={closeMenu} />
+            </div>
+
             {/* Acordeón táctil de Plataforma (3 categorías) */}
             <div className="mb-1 rounded-xl border border-outline bg-surface-subtle/60 p-2">
               <p className="px-2.5 pb-1.5 pt-1 font-sans text-[11px] font-bold uppercase tracking-[0.08em] text-brand-blue">
-                Plataforma
+                {tNav("links.platform")}
               </p>
               <div className="divide-y divide-outline">
                 {PLATFORM_CATEGORIES.map((category) => {
@@ -74,7 +93,7 @@ export function MobileNavMenu() {
                         }
                         className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left font-display text-[14px] font-bold text-midnight-ink cursor-pointer"
                       >
-                        <span>{category.label}</span>
+                        <span>{tNav(`categories.${category.id}.label`)}</span>
                         <ChevronDown
                           aria-hidden="true"
                           className={cn(
@@ -99,16 +118,16 @@ export function MobileNavMenu() {
                             >
                               <div className="flex flex-wrap items-center gap-1.5">
                                 <span className="font-sans text-[13.5px] font-semibold text-midnight-ink">
-                                  {item.title}
+                                  {tNav(`modules.${item.messageKey}.title`)}
                                 </span>
-                                {item.badge && (
+                                {item.isRoadmap && (
                                   <span className="rounded-full bg-surface-muted px-2 py-0.5 font-sans text-[10px] font-semibold text-slate-muted">
-                                    {item.badge}
+                                    {tNav("megaMenu.roadmapBadge")}
                                   </span>
                                 )}
                               </div>
                               <p className="mt-0.5 font-sans text-[12px] text-slate-muted">
-                                {item.description}
+                                {tNav(`modules.${item.messageKey}.description`)}
                               </p>
                             </SmoothAnchorLink>
                           ))}
@@ -124,7 +143,7 @@ export function MobileNavMenu() {
                 onNavigate={closeMenu}
                 className="mt-1.5 block rounded-lg px-2.5 py-2 font-sans text-[13px] font-semibold text-brand-blue hover:bg-surface"
               >
-                Ver las 12 funcionalidades →
+                {tNav("links.viewAllFeatures")} →
               </SmoothAnchorLink>
             </div>
 
@@ -134,33 +153,33 @@ export function MobileNavMenu() {
               onNavigate={closeMenu}
               className="rounded-lg px-3 py-2.5 font-sans text-[15px] font-medium text-slate-muted transition-colors hover:bg-surface-subtle hover:text-midnight-ink"
             >
-              Cómo funciona
+              {tNav("links.howItWorks")}
             </SmoothAnchorLink>
             <SmoothAnchorLink
               href="/#calculadora"
               onNavigate={closeMenu}
               className="rounded-lg px-3 py-2.5 font-sans text-[15px] font-medium text-slate-muted transition-colors hover:bg-surface-subtle hover:text-midnight-ink"
             >
-              Calculadora
+              {tNav("links.calculator")}
             </SmoothAnchorLink>
             <SmoothAnchorLink
               href="/#empresas-piloto"
               onNavigate={closeMenu}
               className="rounded-lg px-3 py-2.5 font-sans text-[15px] font-semibold text-brand-orange transition-colors hover:bg-cream-surface"
             >
-              Empresas Piloto
+              {tNav("links.pilotProgram")}
             </SmoothAnchorLink>
             <Link
               href="/track/ETK-4082"
               onClick={closeMenu}
               className="rounded-lg px-3 py-2.5 font-sans text-[15px] font-medium text-slate-muted transition-colors hover:bg-surface-subtle hover:text-midnight-ink"
             >
-              Rastrear
+              {tNav("links.track")}
             </Link>
 
             <div className="mt-3 flex flex-col gap-2.5 border-t border-outline pt-4">
               <a
-                href={WHATSAPP_DEMO_URL}
+                href={whatsappDemoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={closeMenu}
@@ -170,7 +189,7 @@ export function MobileNavMenu() {
                   className: "w-full",
                 })}
               >
-                Solicitar Demo
+                {tNav("links.requestDemo")}
               </a>
               <Link
                 href="/demo"
@@ -181,7 +200,7 @@ export function MobileNavMenu() {
                   className: "w-full",
                 })}
               >
-                Explorar Demo Interactiva
+                {tNav("mobileExploreDemoCta")}
               </Link>
             </div>
           </nav>

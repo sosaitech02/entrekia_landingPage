@@ -1,17 +1,25 @@
 import Image from "next/image";
+import { getLocale, getTranslations } from "next-intl/server";
 import { Check, CheckCheck, MessageCircle, Sparkles } from "lucide-react";
 import { buttonVariants } from "@/components/ui/Button";
 import { SmoothAnchorLink } from "@/components/ui/SmoothAnchorLink";
-import { WHATSAPP_DIAGNOSIS_URL } from "@/lib/constants";
+import type { AppLocale } from "@/i18n/routing";
+import { formatUsd, formatWeightLbs } from "@/lib/formatters";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
-const HERO_BENEFITS = [
-  "Notificaciones automáticas por WhatsApp en cada cambio de estado",
-  "Portal de rastreo propio para que tus clientes consulten sin saturar tu chat",
-  "Manifiestos automáticos, control de bodegas, retiros y entregas a domicilio",
-  "Migración guiada desde tus hojas actuales de Excel sin frenar tu operación",
-] as const;
+const BENEFIT_KEYS = ["b1", "b2", "b3", "b4"] as const;
 
-export function HeroSection() {
+export async function HeroSection() {
+  const [locale, tHero, tCommon] = await Promise.all([
+    getLocale(),
+    getTranslations("Hero"),
+    getTranslations("Common"),
+  ]);
+  const appLocale = locale as AppLocale;
+  const whatsappDiagnosisUrl = buildWhatsAppUrl(
+    tCommon("whatsapp.diagnosisMessage")
+  );
+
   return (
     <section className="w-full bg-surface">
       <div className="mx-auto max-w-[1360px] px-5 pb-10 pt-6 sm:px-8 lg:px-16 lg:pb-12 lg:pt-8">
@@ -24,7 +32,7 @@ export function HeroSection() {
                 role="status"
                 className="inline-flex items-center rounded-full bg-ice-surface px-3.5 py-1.5 font-sans text-[12.5px] font-semibold leading-tight text-brand-blue"
               >
-                Diseñado para couriers EE. UU. ↔ LATAM
+                {tHero("badgeCorridor")}
               </span>
 
               <span
@@ -32,33 +40,30 @@ export function HeroSection() {
                 className="inline-flex items-center gap-1.5 rounded-full bg-cream-surface px-3.5 py-1.5 font-sans text-[12.5px] font-semibold leading-tight text-brand-orange"
               >
                 <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                <span>Programa de Empresas Fundadoras</span>
+                <span>{tHero("badgeFounders")}</span>
               </span>
             </div>
 
             {/* Titular H1 */}
             <h1 className="font-display text-[34px] font-extrabold leading-[1.08] tracking-[-0.02em] text-midnight-ink text-balance sm:text-[40px] lg:text-[46px] xl:text-[52px]">
-              La Plataforma Todo en Uno para{" "}
+              {tHero("titlePrefix")}{" "}
               <span className="text-gradient-entrekia">
-                Empresas de Paquetería y Entregas
+                {tHero("titleHighlight")}
               </span>
             </h1>
 
             {/* Subtítulo */}
             <p className="max-w-[58ch] font-sans text-[15px] leading-[1.55] text-slate-muted text-pretty sm:text-[15.5px]">
-              Deja atrás las hojas de Excel y las respuestas manuales en WhatsApp.
-              Con ENTREKIA registras paquetes en segundos, generas manifiestos en un
-              clic, controlas incidencias y mantienes a cada cliente informado 24/7
-              hasta la entrega final.
+              {tHero("subtitle")}
             </p>
 
             {/* Lista de 4 Beneficios */}
             <ul
               className="flex w-full flex-col gap-2.5"
-              aria-label="Beneficios clave de ENTREKIA"
+              aria-label={tHero("benefitsAriaLabel")}
             >
-              {HERO_BENEFITS.map((benefit) => (
-                <li key={benefit} className="flex items-start gap-2.5">
+              {BENEFIT_KEYS.map((key) => (
+                <li key={key} className="flex items-start gap-2.5">
                   <span
                     aria-hidden="true"
                     className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-blue text-white"
@@ -66,7 +71,7 @@ export function HeroSection() {
                     <Check className="h-3.5 w-3.5 stroke-[2.5]" />
                   </span>
                   <span className="font-sans text-[14.5px] leading-[1.45] text-slate-body">
-                    {benefit}
+                    {tHero(`benefits.${key}`)}
                   </span>
                 </li>
               ))}
@@ -82,11 +87,11 @@ export function HeroSection() {
                   className: "px-7 shadow-cta-lg",
                 })}
               >
-                Ver Demo Interactiva →
+                {tHero("ctaPrimary")}
               </SmoothAnchorLink>
 
               <a
-                href={WHATSAPP_DIAGNOSIS_URL}
+                href={whatsappDiagnosisUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={buttonVariants({
@@ -95,7 +100,7 @@ export function HeroSection() {
                   className: "px-7",
                 })}
               >
-                Solicitar Diagnóstico
+                {tHero("ctaSecondary")}
               </a>
             </div>
           </div>
@@ -106,7 +111,7 @@ export function HeroSection() {
             <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-outline bg-surface-subtle shadow-hero-media">
               <Image
                 src="/images/hero-warehouse.webp"
-                alt="Operación moderna y ordenada en sucursal de paquetería ENTREKIA"
+                alt={tHero("imageAlt")}
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 48vw"
@@ -122,7 +127,7 @@ export function HeroSection() {
             <article className="relative z-10 mt-4 rounded-xl border border-outline bg-surface p-4 shadow-[0_18px_40px_-12px_rgba(17,26,43,0.16)] sm:absolute sm:-left-4 sm:-top-1 sm:mt-0 sm:max-w-[300px] lg:-left-6">
               <div className="mb-2 flex items-center justify-between gap-3">
                 <span className="font-mono text-[13px] font-semibold text-midnight-ink tabular-nums">
-                  ETK-4082 · 3.2 lb
+                  ETK-4082 · {formatWeightLbs(3.2, appLocale)}
                 </span>
                 <span
                   aria-hidden="true"
@@ -133,7 +138,7 @@ export function HeroSection() {
                 role="status"
                 className="inline-flex items-center gap-1.5 rounded-full bg-mint-surface px-3 py-1 font-sans text-[12.5px] font-semibold text-mint-ink"
               >
-                Listo para entrega · Sucursal Managua
+                {tHero("cardStatus.badge")}
               </span>
             </article>
 
@@ -148,30 +153,30 @@ export function HeroSection() {
                     <MessageCircle className="h-3.5 w-3.5" />
                   </span>
                   <span className="font-sans text-[13px] font-semibold text-midnight-ink">
-                    WhatsApp Automático
+                    {tHero("cardWhatsapp.title")}
                   </span>
                 </div>
                 <span className="font-mono text-[12px] font-medium text-slate-subtle">
-                  Ahora
+                  {tHero("cardWhatsapp.now")}
                 </span>
               </div>
               <p className="mb-1.5 font-sans text-[14px] leading-[1.45] text-slate-body">
-                Hola Carlos, tu paquete{" "}
+                {tHero("cardWhatsapp.greeting")}{" "}
                 <strong className="font-mono text-[12.5px] font-semibold text-midnight-ink">
                   #ETK-4082
                 </strong>{" "}
-                ya está listo para retiro o entrega. Total:{" "}
+                {tHero("cardWhatsapp.bodyReady")}{" "}
                 <strong className="font-semibold text-midnight-ink tabular-nums">
-                  $14.40
+                  {formatUsd(14.4, appLocale)}
                 </strong>
               </p>
               <div className="flex items-center justify-end gap-1">
                 <span className="font-mono text-[11.5px] text-slate-subtle">
-                  10:42 a. m.
+                  {tHero("cardWhatsapp.time")}
                 </span>
                 <CheckCheck
                   className="h-4 w-4 text-brand-cyan"
-                  aria-label="Leído"
+                  aria-label={tHero("cardWhatsapp.readAriaLabel")}
                 />
               </div>
             </article>

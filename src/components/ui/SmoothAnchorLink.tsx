@@ -1,8 +1,7 @@
 "use client";
 
 import type { MouseEvent, ReactNode } from "react";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { Link, usePathname } from "@/i18n/navigation";
 import { useSmoothNavigation } from "@/components/landing/SmoothScrollProvider";
 
 export interface SmoothAnchorLinkProps {
@@ -30,8 +29,8 @@ export function SmoothAnchorLink({
       return;
     }
 
-    // Solo intercepta navegación en `/` donde vive SmoothScrollProvider.
-    // En subrutas (`/demo`, `/track/[code]`, `/dashboard`), Next.js `<Link>` navega de forma nativa.
+    // Solo intercepta navegación en `/` (tanto ES como EN) donde vive SmoothScrollProvider.
+    // En subrutas (`/demo`, `/track/[code]`, `/dashboard`), `@/i18n/navigation` navega de forma nativa.
     if (pathname === "/") {
       if (href === "/") {
         e.preventDefault();

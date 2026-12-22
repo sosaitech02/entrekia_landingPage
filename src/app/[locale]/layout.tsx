@@ -91,8 +91,7 @@ export default async function RootLayout({
   }
 
   const messages = (await getMessages()) as AppMessages;
-  // Fase 2: aún no se inyectan diccionarios de UI al cliente (se habilitará por ruta en Fase 3)
-  const clientMessages = pickMessages(messages, []);
+  const clientMessages = pickMessages(messages, ["Common", "Error"]);
 
   return (
     <html
@@ -101,7 +100,7 @@ export default async function RootLayout({
     >
       <body className="min-h-full flex flex-col bg-surface text-midnight-ink font-sans">
         <RouteTransitionBar />
-        <NextIntlClientProvider messages={clientMessages}>
+        <NextIntlClientProvider locale={locale} messages={clientMessages}>
           {children}
         </NextIntlClientProvider>
       </body>

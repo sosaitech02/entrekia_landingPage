@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import { useLocale, useTranslations } from "next-intl";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
@@ -24,11 +24,15 @@ import {
 import { buttonVariants } from "@/components/ui/Button";
 import { SmoothAnchorLink } from "@/components/ui/SmoothAnchorLink";
 import { StatusBadge } from "@/components/ui/StatusBadge";
+import { Link } from "@/i18n/navigation";
+import type { AppLocale } from "@/i18n/routing";
+import { formatUsd, formatWeightLbs } from "@/lib/formatters";
 import { computeCssMatrix3d, type Point2D } from "@/lib/homography";
+import { SCROLLYTELLING_READY_EVENT } from "@/lib/scrollytelling-bridge";
 import {
-  MOCK_INCIDENTS,
-  MOCK_MANIFESTS,
-  MOCK_PACKAGES,
+  getMockIncidents,
+  getMockManifests,
+  getMockPackages,
 } from "@/data/mock-courier";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -65,11 +69,21 @@ function getFrameUrl(zeroBasedIndex: number): string {
   return `/scrollytelling/frames/frame_${num}.webp`;
 }
 
-const FEATURED_PKG = MOCK_PACKAGES[0];
-const FEATURED_MANIFEST = MOCK_MANIFESTS[0];
-const FEATURED_INCIDENT = MOCK_INCIDENTS[0];
-
 export function ScrollytellingCanvas() {
+  const locale = useLocale() as AppLocale;
+  const t = useTranslations("Scrollytelling");
+  const tCommon = useTranslations("Common");
+
+  const featuredPkg = getMockPackages(locale)[0];
+  const featuredManifest = getMockManifests(locale)[0];
+  const featuredIncident = getMockIncidents(locale)[0];
+  const formattedPkgWeight = formatWeightLbs(featuredPkg.weightLbs, locale);
+  const formattedPkgAmount = formatUsd(featuredPkg.amountUsd, locale);
+  const formattedManifestWeight = formatWeightLbs(
+    featuredManifest.totalWeightLbs,
+    locale
+  );
+
   const [mode, setMode] = useState<"pending" | "desktop" | "fallback">("pending");
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
   const [networkFailed, setNetworkFailed] = useState(false);
@@ -555,6 +569,20 @@ export function ScrollytellingCanvas() {
       }
     };
 
+    window.__entrekiaGetScrollytellingState = () => {
+      const st = ScrollTrigger.getById("entrekia-scrollytelling");
+      if (!st) return null;
+      const start = st.start;
+      const end = st.end;
+      const y = window.scrollY;
+      const inScrollytelling = y >= start && y <= end;
+      const scrollyProgress = inScrollytelling
+        ? Math.min(1, Math.max(0, (y - start) / Math.max(end - start, 1)))
+        : 0;
+      return { inScrollytelling, scrollyProgress, start, end };
+    };
+    window.dispatchEvent(new Event(SCROLLYTELLING_READY_EVENT));
+
     if (typeof document !== "undefined" && document.fonts?.ready) {
       void document.fonts.ready.then(handleRefresh);
     }
@@ -562,6 +590,7 @@ export function ScrollytellingCanvas() {
 
     return () => {
       unmounted = true;
+      delete window.__entrekiaGetScrollytellingState;
       window.removeEventListener("load", handleRefresh);
       mm?.revert();
       ctx.revert();
@@ -602,7 +631,7 @@ export function ScrollytellingCanvas() {
     <section
       ref={sectionRef}
       id="como-funciona"
-      aria-label="Recorrido interactivo de la operación courier en ENTREKIA"
+      aria-label={t("sectionAriaLabel")}
       className="relative w-full scroll-mt-20 bg-[#EEF3F9]"
     >
       {/* DESKTOP 3D SCROLLYTELLING ENGINE (>= 768px & motion enabled) */}
@@ -641,7 +670,7 @@ export function ScrollytellingCanvas() {
             </div>
 
             {/* ============================================================== */}
-            {/* ESCENA 1 (0.00 - 0.20) — Recepción y Escaneo                   */}
+            {/* ESCENA 1 — Recepción y Escaneo                                 */}
             {/* ============================================================== */}
             <div
               data-scene="1"
@@ -651,14 +680,13 @@ export function ScrollytellingCanvas() {
               <div className="max-w-md rounded-2xl border border-outline/80 bg-white/88 p-6 shadow-elevated backdrop-blur-md">
                 <span className="inline-flex items-center gap-2 rounded-full bg-ice-surface px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-brand-blue">
                   <PackageIcon className="h-3.5 w-3.5" aria-hidden="true" />
-                  01 · RECEPCIÓN EN BODEGA
+                  {t("scene1.badge")}
                 </span>
                 <h3 className="mt-3 font-display text-[26px] font-extrabold leading-[1.14] tracking-[-0.02em] text-midnight-ink lg:text-[32px]">
-                  De la caja física al control digital en segundos.
+                  {t("scene1.title")}
                 </h3>
                 <p className="mt-2.5 font-sans text-[14.5px] leading-[1.55] text-slate-muted">
-                  Escanea la etiqueta al entrar a bodega, registra peso y casillero al
-                  instante y elimina la digitación manual en hojas de Excel.
+                  {t("scene1.subtitle")}
                 </p>
               </div>
 
@@ -666,14 +694,18 @@ export function ScrollytellingCanvas() {
               <div className="w-[310px] rounded-xl border border-outline bg-white/95 p-4 shadow-elevated backdrop-blur-md">
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-mono text-[13px] font-semibold text-midnight-ink tabular-nums">
-                    {FEATURED_PKG.trackingCode} · {FEATURED_PKG.weightLbs} lb
+                    {featuredPkg.trackingCode} · {formattedPkgWeight}
                   </span>
-                  <StatusBadge status="received_miami" size="sm" />
+                  <StatusBadge
+                    status="received_miami"
+                    label={tCommon("status.received_miami")}
+                    size="sm"
+                  />
                 </div>
                 <div className="mt-2 flex items-center justify-between text-[12.5px] text-slate-muted">
-                  <span>{FEATURED_PKG.customerName}</span>
+                  <span>{featuredPkg.customerName}</span>
                   <span className="font-mono font-medium text-midnight-ink">
-                    Casillero {FEATURED_PKG.lockerCode}
+                    {t("scene1.lockerLabel", { code: featuredPkg.lockerCode })}
                   </span>
                 </div>
 
@@ -687,9 +719,7 @@ export function ScrollytellingCanvas() {
                       className="h-3.5 w-3.5 shrink-0 text-emerald-ink/70"
                       aria-hidden="true"
                     />
-                    <span className="truncate">
-                      bodega_miami_v7_FINAL.xlsx · Fila 418
-                    </span>
+                    <span className="truncate">{t("scene1.excelFile")}</span>
                   </div>
                   <div
                     data-excel-strike=""
@@ -701,7 +731,7 @@ export function ScrollytellingCanvas() {
             </div>
 
             {/* ============================================================== */}
-            {/* ESCENA 2 (0.20 - 0.46) — Manifiesto Cerrado                    */}
+            {/* ESCENA 2 — Manifiesto Cerrado                                  */}
             {/* ============================================================== */}
             <div
               data-scene="2"
@@ -711,15 +741,13 @@ export function ScrollytellingCanvas() {
               <div className="max-w-md rounded-2xl border border-outline/80 bg-white/90 p-6 shadow-elevated backdrop-blur-md">
                 <span className="inline-flex items-center gap-2 rounded-full bg-ice-surface px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-brand-blue">
                   <Plane className="h-3.5 w-3.5" aria-hidden="true" />
-                  02 · MANIFIESTOS AUTOMÁTICOS
+                  {t("scene2.badge")}
                 </span>
                 <h3 className="mt-3 font-display text-[26px] font-extrabold leading-[1.14] tracking-[-0.02em] text-midnight-ink lg:text-[32px]">
-                  Manifiestos y lotes cerrados en 1 clic.
+                  {t("scene2.title")}
                 </h3>
                 <p className="mt-2.5 font-sans text-[14.5px] leading-[1.55] text-slate-muted">
-                  Consolida decenas de guías aéreas o marítimas, valida pesos totales
-                  y exporta tu manifiesto consolidado en PDF o Excel sin cuadrar
-                  tablas a mano.
+                  {t("scene2.subtitle")}
                 </p>
               </div>
 
@@ -728,10 +756,10 @@ export function ScrollytellingCanvas() {
                 <div className="flex items-center justify-between gap-2 border-b border-outline pb-3">
                   <div>
                     <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-subtle">
-                      Manifiesto Consolidado
+                      {t("scene2.cardLabel")}
                     </p>
                     <p className="mt-0.5 font-mono text-[18px] font-semibold text-midnight-ink tabular-nums">
-                      {FEATURED_MANIFEST.code}
+                      {featuredManifest.code}
                     </p>
                   </div>
                   <span className="rounded-md bg-ice-surface px-2.5 py-1 font-mono text-[11px] font-semibold text-brand-blue">
@@ -740,20 +768,24 @@ export function ScrollytellingCanvas() {
                 </div>
 
                 <div className="mt-3 flex items-center justify-between font-mono text-[13px] font-semibold text-midnight-ink tabular-nums">
-                  <span>{FEATURED_MANIFEST.packageCount} paquetes</span>
+                  <span>
+                    {t("scene2.packagesCount", {
+                      count: featuredManifest.packageCount,
+                    })}
+                  </span>
                   <span className="text-slate-subtle">·</span>
-                  <span>{FEATURED_MANIFEST.totalWeightLbs} lb</span>
+                  <span>{formattedManifestWeight}</span>
                 </div>
 
                 <div className="mt-3.5 inline-flex w-full items-center justify-center gap-2 rounded-full border border-mint-border bg-mint-surface px-3 py-1.5 font-mono text-[11.5px] font-semibold tracking-[0.03em] text-emerald-ink">
                   <CheckCircle2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                  CERRADO · PDF / EXCEL LISTO
+                  {t("scene2.closedPill")}
                 </div>
               </div>
             </div>
 
             {/* ============================================================== */}
-            {/* ESCENA 3 (0.46 - 0.75) — Ruta Miami-Managua e Incidencias      */}
+            {/* ESCENA 3 — Ruta Miami-Managua e Incidencias                    */}
             {/* ============================================================== */}
             <div
               data-scene="3"
@@ -769,18 +801,17 @@ export function ScrollytellingCanvas() {
               <div className="absolute left-5 top-6 w-[31%] max-w-[330px] rounded-2xl border border-white/15 bg-brand-navy/80 p-5 shadow-dark-card backdrop-blur-md lg:left-8 lg:top-8">
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-amber/35 bg-brand-amber/15 px-2.5 py-1 font-mono text-[10.5px] font-semibold uppercase tracking-[0.06em] text-brand-amber">
                   <MapPin className="h-3 w-3 shrink-0" aria-hidden="true" />
-                  03 · TRAZABILIDAD E INCIDENCIAS
+                  {t("scene3.badge")}
                 </span>
                 <h3 className="mt-2.5 font-display text-[21px] font-extrabold leading-[1.15] tracking-[-0.02em] text-white lg:text-[25px]">
-                  Control total entre EE. UU. y Nicaragua.
+                  {t("scene3.title")}
                 </h3>
                 <p className="mt-2 font-sans text-[13px] leading-[1.5] text-dark-slate-text">
-                  Cada cambio de estado actualiza la ruta en tiempo real y aísla
-                  incidencias puntuales sin detener el despacho completo.
+                  {t("scene3.subtitle")}
                 </p>
               </div>
 
-              {/* Etiqueta espacial MIAMI (sobre nodo inferior izquierdo del frame) */}
+              {/* Etiqueta espacial MIAMI */}
               <div
                 style={{ left: "19.5%", top: "85%" }}
                 className="absolute -translate-x-1/2 -translate-y-1/2"
@@ -790,11 +821,11 @@ export function ScrollytellingCanvas() {
                     aria-hidden="true"
                     className="h-2 w-2 rounded-full bg-brand-cyan"
                   />
-                  MIAMI
+                  {t("scene3.originCity")}
                 </span>
               </div>
 
-              {/* Etiqueta espacial MANAGUA (sobre nodo superior derecho del frame) */}
+              {/* Etiqueta espacial MANAGUA */}
               <div
                 style={{ left: "79.5%", top: "14%" }}
                 className="absolute -translate-x-1/2 -translate-y-1/2"
@@ -804,7 +835,7 @@ export function ScrollytellingCanvas() {
                     aria-hidden="true"
                     className="h-2 w-2 rounded-full bg-brand-amber"
                   />
-                  MANAGUA
+                  {t("scene3.destCity")}
                 </span>
               </div>
 
@@ -835,14 +866,16 @@ export function ScrollytellingCanvas() {
                 <div className="relative rounded-xl border border-white/15 bg-brand-navy/92 p-3.5 shadow-dark-card backdrop-blur-md">
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-mono text-[11.5px] font-semibold text-white">
-                      {FEATURED_INCIDENT.code} · {FEATURED_INCIDENT.trackingCode}
+                      {featuredIncident.code} · {featuredIncident.trackingCode}
                     </span>
                     <span className="font-mono text-[10.5px] text-dark-slate-text">
-                      Casillero {FEATURED_INCIDENT.lockerCode}
+                      {t("scene3.lockerLabel", {
+                        code: featuredIncident.lockerCode,
+                      })}
                     </span>
                   </div>
 
-                  {/* Swapping status block at scroll progress 0.64 */}
+                  {/* Swapping status block at scroll progress 0.500 */}
                   <div className="relative mt-2 h-9">
                     <div
                       data-incident-open=""
@@ -853,7 +886,7 @@ export function ScrollytellingCanvas() {
                         aria-hidden="true"
                       />
                       <span className="truncate">
-                        {FEATURED_INCIDENT.code} · {FEATURED_INCIDENT.title}
+                        {featuredIncident.code} · {featuredIncident.title}
                       </span>
                     </div>
 
@@ -866,7 +899,7 @@ export function ScrollytellingCanvas() {
                         aria-hidden="true"
                       />
                       <span className="truncate">
-                        Aislada y resuelta · Sin retrasar el lote
+                        {t("scene3.incidentResolved")}
                       </span>
                     </div>
                   </div>
@@ -875,13 +908,13 @@ export function ScrollytellingCanvas() {
             </div>
 
             {/* ============================================================== */}
-            {/* ESCENA 4 (0.75 - 1.00) — Bot WhatsApp sobre pantalla del móvil */}
+            {/* ESCENA 4 — Bot WhatsApp sobre pantalla del móvil               */}
             {/* ============================================================== */}
             <div
               data-scene="4"
               className="pointer-events-none invisible absolute inset-0 z-20"
             >
-              {/* Bloque izquierdo con degradado suave de contraste (entra 0.81 - 0.85) */}
+              {/* Bloque izquierdo con degradado suave de contraste */}
               <div
                 data-scene4-copy=""
                 className="pointer-events-none invisible absolute inset-y-0 left-0 flex w-[54%] items-start bg-gradient-to-r from-[#08294B]/90 via-[#08294B]/55 to-transparent p-8 lg:p-14"
@@ -889,14 +922,13 @@ export function ScrollytellingCanvas() {
                 <div className="pointer-events-auto max-w-md pt-2">
                   <span className="inline-flex items-center gap-2 rounded-full bg-brand-orange px-3.5 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-white shadow-cta">
                     <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
-                    04 · AUTOMATIZACIÓN WHATSAPP 24/7
+                    {t("scene4.badge")}
                   </span>
                   <h3 className="mt-4 font-display text-[26px] font-extrabold leading-[1.12] tracking-[-0.02em] text-white lg:text-[34px]">
-                    Tus clientes informados sin saturar tu chat.
+                    {t("scene4.title")}
                   </h3>
                   <p className="mt-3 font-sans text-[14.5px] leading-[1.6] text-dark-slate-text">
-                    Cada consulta por WhatsApp responde al instante con peso real,
-                    monto a pagar y enlace directo al portal de rastreo.
+                    {t("scene4.subtitle")}
                   </p>
                   <div className="mt-5">
                     <SmoothAnchorLink
@@ -907,7 +939,7 @@ export function ScrollytellingCanvas() {
                         className: "shadow-cta-lg",
                       })}
                     >
-                      Probar Demo Interactiva
+                      {t("scene4.cta")}
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
                     </SmoothAnchorLink>
                   </div>
@@ -974,7 +1006,7 @@ export function ScrollytellingCanvas() {
                     </span>
                     <div className="min-w-0 flex-1">
                       <p className="truncate font-display text-[13.5px] font-bold leading-tight text-white">
-                        ENTREKIA Business
+                        {t("scene4.phone.businessName")}
                       </p>
                       <p className="mt-0.5 flex items-center gap-1 truncate font-sans text-[11px] font-medium leading-tight text-[#25D366]">
                         <span
@@ -982,7 +1014,7 @@ export function ScrollytellingCanvas() {
                           className="inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-[#25D366]"
                         />
                         <span className="truncate">
-                          En línea · Respuesta automática
+                          {t("scene4.phone.onlineStatus")}
                         </span>
                       </p>
                     </div>
@@ -995,21 +1027,21 @@ export function ScrollytellingCanvas() {
                         "radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px)",
                       backgroundSize: "16px 16px",
                     }}
-                    className="flex flex-1 flex-col gap-3 overflow-hidden bg-[#0B141A] px-3.5 py-3 text-[12.5px] leading-[1.4]"
+                    className="flex min-h-0 flex-1 flex-col gap-3 overflow-hidden bg-[#0B141A] px-3.5 py-3 text-[12.5px] leading-[1.4]"
                   >
-                    {/* Pill "Hoy" */}
+                    {/* Pill "Hoy" / "Today" */}
                     <div className="mx-auto rounded-lg bg-[#182229] px-3 py-1 font-sans text-[10.5px] font-medium text-[#8696A0]">
-                      Hoy
+                      {t("scene4.phone.todayPill")}
                     </div>
 
-                    {/* Mensaje 1 (0.880) — Cliente (#005C4B) */}
+                    {/* Mensaje 1 — Cliente (#005C4B) */}
                     <div
                       data-wa-msg="1"
                       className="ml-auto max-w-[85%] rounded-2xl rounded-tr-sm bg-[#005C4B] px-3.5 py-2.5 text-white shadow-sm"
                     >
-                      <p>Hola, ¿ya llegó mi paquete de Amazon?</p>
+                      <p>{t("scene4.phone.bubble1Customer")}</p>
                       <div className="mt-1 flex items-center justify-end gap-1 text-[10px] text-white/75">
-                        <span>9:42 PM</span>
+                        <span>{t("scene4.phone.bubble1Time")}</span>
                         <CheckCheck
                           className="h-3.5 w-3.5 text-[#53BDEB]"
                           aria-hidden="true"
@@ -1017,25 +1049,20 @@ export function ScrollytellingCanvas() {
                       </div>
                     </div>
 
-                    {/* Mensaje 2 (0.915) — Bot ENTREKIA (#202C33) */}
+                    {/* Mensaje 2 — Bot ENTREKIA (#202C33) */}
                     <div
                       data-wa-msg="2"
                       className="mr-auto max-w-[92%] rounded-2xl rounded-tl-sm bg-[#202C33] px-3.5 py-2.5 text-white shadow-sm"
                     >
                       <p>
-                        ¡Hola Carlos! Tu paquete{" "}
-                        <strong className="font-mono text-brand-amber">
-                          #{FEATURED_PKG.trackingCode}
-                        </strong>{" "}
-                        ({FEATURED_PKG.weightLbs} lb) ya está listo en Sucursal
-                        Managua. Total:{" "}
-                        <strong className="font-mono text-white">
-                          ${FEATURED_PKG.amountUsd.toFixed(2)}
-                        </strong>
-                        .
+                        {t("scene4.phone.bubble2Bot", {
+                          code: featuredPkg.trackingCode,
+                          weight: formattedPkgWeight,
+                          amount: formattedPkgAmount,
+                        })}
                       </p>
                       <div className="mt-1.5 flex items-center justify-between text-[10px] text-[#8696A0]">
-                        <span>Bot ENTREKIA · 2 seg</span>
+                        <span>{t("scene4.phone.bubble2Meta")}</span>
                         <CheckCheck
                           className="h-3.5 w-3.5 text-[#53BDEB]"
                           aria-hidden="true"
@@ -1043,32 +1070,34 @@ export function ScrollytellingCanvas() {
                       </div>
                     </div>
 
-                    {/* Mensaje 3 (0.950) — Tarjeta interactiva ETK-4082 */}
+                    {/* Mensaje 3 — Tarjeta interactiva ETK-4082 */}
                     <div
                       data-wa-msg="3"
                       className="mr-auto w-full rounded-2xl border border-white/10 bg-[#202C33] p-3.5 shadow-md"
                     >
                       <div className="flex items-center justify-between gap-2">
                         <span className="font-mono text-[12px] font-semibold text-white">
-                          {FEATURED_PKG.trackingCode}
+                          {featuredPkg.trackingCode}
                         </span>
                         <span className="inline-flex items-center gap-1 rounded-full bg-mint-surface px-2.5 py-0.5 font-sans text-[10px] font-semibold text-emerald-ink">
                           <span
                             aria-hidden="true"
                             className="h-1.5 w-1.5 rounded-full bg-[#25D366]"
                           />
-                          Listo para entrega
+                          {t("scene4.phone.bubble3Status")}
                         </span>
                       </div>
                       <p className="mt-1.5 font-sans text-[11px] text-[#8696A0]">
-                        Sucursal Managua · {FEATURED_PKG.weightLbs} lb · $
-                        {FEATURED_PKG.amountUsd.toFixed(2)} USD
+                        {t("scene4.phone.bubble3Meta", {
+                          weight: formattedPkgWeight,
+                          amount: formattedPkgAmount,
+                        })}
                       </p>
                       <Link
-                        href={`/track/${FEATURED_PKG.trackingCode}`}
+                        href={`/track/${featuredPkg.trackingCode}`}
                         className="mt-2.5 flex w-full items-center justify-center gap-1 rounded-lg bg-brand-blue px-3 py-2 font-sans text-[11.5px] font-semibold text-white transition-colors hover:bg-brand-blue-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#53BDEB]"
                       >
-                        Ver rastreo en tu Portal →
+                        {t("scene4.phone.bubble3Cta")}
                       </Link>
                     </div>
                   </div>
@@ -1079,7 +1108,7 @@ export function ScrollytellingCanvas() {
                       <div className="flex flex-1 items-center gap-2 rounded-full bg-[#2A3942] px-3 py-2 text-[#8696A0]">
                         <Smile className="h-4 w-4 shrink-0" aria-hidden="true" />
                         <span className="flex-1 truncate font-sans text-[11.5px]">
-                          Escribe un mensaje...
+                          {t("scene4.phone.inputPlaceholder")}
                         </span>
                         <Paperclip className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                       </div>
@@ -1116,10 +1145,10 @@ export function ScrollytellingCanvas() {
           <div className="mx-auto max-w-5xl px-4 sm:px-6">
             <div className="mx-auto max-w-2xl text-center">
               <span className="font-sans text-[12px] font-bold uppercase tracking-[0.08em] text-brand-blue">
-                OPERACIÓN DE PRINCIPIO A FIN
+                {t("fallback.eyebrow")}
               </span>
               <h2 className="mt-2.5 font-display text-[28px] font-extrabold leading-[1.15] tracking-[-0.02em] text-midnight-ink sm:text-[34px]">
-                Del escaneo en Miami al aviso por WhatsApp en Managua
+                {t("fallback.title")}
               </h2>
             </div>
 
@@ -1134,7 +1163,7 @@ export function ScrollytellingCanvas() {
                 loop
                 playsInline
                 controls={prefersReducedMotion}
-                aria-label="Vista previa del flujo operativo de ENTREKIA desde recepción hasta entrega"
+                aria-label={t("fallback.videoAriaLabel")}
                 className="aspect-video w-full object-cover"
               />
             </div>
@@ -1144,41 +1173,48 @@ export function ScrollytellingCanvas() {
               {/* Tarjeta 1: Recepción */}
               <article className="rounded-xl border border-outline bg-surface p-5 shadow-card">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-ice-surface px-2.5 py-1 font-mono text-[11px] font-semibold text-brand-blue">
-                  01 · RECEPCIÓN EN BODEGA
+                  {t("scene1.badge")}
                 </span>
                 <h3 className="mt-3 font-display text-[20px] font-bold leading-snug text-midnight-ink">
-                  De la caja física al control digital en segundos.
+                  {t("scene1.title")}
                 </h3>
                 <p className="mt-1.5 font-sans text-[14px] leading-relaxed text-slate-muted">
-                  Registro con escáner, peso automático y cero hojas de Excel manuales.
+                  {t("fallback.card1Subtitle")}
                 </p>
                 <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-outline bg-surface-subtle px-3 py-2.5">
                   <span className="font-mono text-[12.5px] font-semibold text-midnight-ink">
-                    {FEATURED_PKG.trackingCode} · {FEATURED_PKG.weightLbs} lb ·{" "}
-                    {FEATURED_PKG.lockerCode}
+                    {featuredPkg.trackingCode} · {formattedPkgWeight} ·{" "}
+                    {featuredPkg.lockerCode}
                   </span>
-                  <StatusBadge status="received_miami" size="sm" />
+                  <StatusBadge
+                    status="received_miami"
+                    label={tCommon("status.received_miami")}
+                    size="sm"
+                  />
                 </div>
               </article>
 
               {/* Tarjeta 2: Manifiesto */}
               <article className="rounded-xl border border-outline bg-surface p-5 shadow-card">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-ice-surface px-2.5 py-1 font-mono text-[11px] font-semibold text-brand-blue">
-                  02 · MANIFIESTOS AUTOMÁTICOS
+                  {t("scene2.badge")}
                 </span>
                 <h3 className="mt-3 font-display text-[20px] font-bold leading-snug text-midnight-ink">
-                  Manifiestos y lotes cerrados en 1 clic.
+                  {t("scene2.title")}
                 </h3>
                 <p className="mt-1.5 font-sans text-[14px] leading-relaxed text-slate-muted">
-                  Consolidación aérea y marítima lista para exportar en PDF o Excel.
+                  {t("fallback.card2Subtitle")}
                 </p>
                 <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-outline bg-surface-subtle px-3 py-2.5">
                   <span className="font-mono text-[12.5px] font-semibold text-midnight-ink">
-                    {FEATURED_MANIFEST.code} · {FEATURED_MANIFEST.packageCount} paq ·{" "}
-                    {FEATURED_MANIFEST.totalWeightLbs} lb
+                    {t("fallback.card2Summary", {
+                      code: featuredManifest.code,
+                      count: featuredManifest.packageCount,
+                      weight: formattedManifestWeight,
+                    })}
                   </span>
                   <span className="rounded-full border border-mint-border bg-mint-surface px-2.5 py-0.5 font-mono text-[10.5px] font-semibold text-emerald-ink">
-                    CERRADO · PDF / EXCEL
+                    {t("fallback.card2Pill")}
                   </span>
                 </div>
               </article>
@@ -1186,27 +1222,26 @@ export function ScrollytellingCanvas() {
               {/* Tarjeta 3: Ruta e Incidencias */}
               <article className="rounded-xl border border-white/10 bg-brand-navy p-5 text-white shadow-dark-card">
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-amber/35 bg-brand-amber/15 px-2.5 py-1 font-mono text-[11px] font-semibold text-brand-amber">
-                  03 · TRAZABILIDAD E INCIDENCIAS
+                  {t("scene3.badge")}
                 </span>
                 <h3 className="mt-3 font-display text-[20px] font-bold leading-snug text-white">
-                  Control total entre EE. UU. y Nicaragua.
+                  {t("scene3.title")}
                 </h3>
                 <p className="mt-1.5 font-sans text-[14px] leading-relaxed text-dark-slate-text">
-                  Ruta MIAMI → MANAGUA en vivo aislando incidencias sin retrasar el
-                  lote.
+                  {t("fallback.card3Subtitle")}
                 </p>
                 <div className="mt-4 space-y-2 rounded-lg border border-white/10 bg-navy-glass/70 p-3">
                   <div className="flex items-center justify-between font-mono text-[12px]">
                     <span className="text-white">
-                      {FEATURED_INCIDENT.code} · {FEATURED_INCIDENT.title}
+                      {featuredIncident.code} · {featuredIncident.title}
                     </span>
                     <span className="text-dark-slate-text">
-                      {FEATURED_INCIDENT.trackingCode}
+                      {featuredIncident.trackingCode}
                     </span>
                   </div>
                   <div className="inline-flex items-center gap-1.5 rounded-full bg-mint-surface px-2.5 py-1 text-[11.5px] font-semibold text-emerald-ink">
                     <CheckCircle2 className="h-3.5 w-3.5 text-mint-ink" aria-hidden="true" />
-                    Aislada y resuelta · Sin retrasar el lote
+                    {t("scene3.incidentResolved")}
                   </div>
                 </div>
               </article>
@@ -1214,34 +1249,33 @@ export function ScrollytellingCanvas() {
               {/* Tarjeta 4: Bot WhatsApp */}
               <article className="rounded-xl border border-white/10 bg-brand-navy p-5 text-white shadow-dark-card">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-orange px-2.5 py-1 font-mono text-[11px] font-semibold text-white">
-                  04 · AUTOMATIZACIÓN WHATSAPP 24/7
+                  {t("scene4.badge")}
                 </span>
                 <h3 className="mt-3 font-display text-[20px] font-bold leading-snug text-white">
-                  Tus clientes informados sin saturar tu chat.
+                  {t("scene4.title")}
                 </h3>
                 <div className="mt-3 space-y-2 rounded-lg border border-white/10 bg-[#0B141A] p-3 text-[12px]">
                   <p className="ml-auto max-w-[85%] rounded-lg bg-[#005C4B] px-2.5 py-1.5 text-white">
-                    Hola, ¿ya llegó mi paquete de Amazon?
+                    {t("scene4.phone.bubble1Customer")}
                   </p>
                   <p className="mr-auto max-w-[92%] rounded-lg bg-[#1F2C34] px-2.5 py-1.5 text-white">
-                    ¡Hola Carlos! Tu paquete{" "}
-                    <strong className="font-mono text-brand-amber">
-                      #{FEATURED_PKG.trackingCode}
-                    </strong>{" "}
-                    ({FEATURED_PKG.weightLbs} lb) ya está listo en Sucursal Managua.
-                    Total: <strong>${FEATURED_PKG.amountUsd.toFixed(2)}</strong>.
+                    {t("scene4.phone.bubble2Bot", {
+                      code: featuredPkg.trackingCode,
+                      weight: formattedPkgWeight,
+                      amount: formattedPkgAmount,
+                    })}
                   </p>
                   <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
                     <StatusBadge
                       status="ready_pickup"
-                      label="Listo para entrega"
+                      label={t("scene4.phone.bubble3Status")}
                       size="sm"
                     />
                     <Link
-                      href={`/track/${FEATURED_PKG.trackingCode}`}
+                      href={`/track/${featuredPkg.trackingCode}`}
                       className="font-sans text-[12px] font-semibold text-brand-cyan underline-offset-4 hover:underline"
                     >
-                      Ver rastreo en tu Portal →
+                      {t("scene4.phone.bubble3Cta")}
                     </Link>
                   </div>
                 </div>
@@ -1254,7 +1288,7 @@ export function ScrollytellingCanvas() {
                       className: "w-full",
                     })}
                   >
-                    Probar Demo Interactiva →
+                    {t("fallback.card4Cta")}
                   </SmoothAnchorLink>
                 </div>
               </article>

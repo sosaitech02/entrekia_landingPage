@@ -1,8 +1,9 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { Search } from "lucide-react";
+import { useRouter } from "@/i18n/navigation";
 import { Button } from "@/components/ui/Button";
 
 export interface TrackingSearchFormProps {
@@ -12,6 +13,7 @@ export interface TrackingSearchFormProps {
 export function TrackingSearchForm({
   initialCode = "",
 }: TrackingSearchFormProps) {
+  const t = useTranslations("Tracking");
   const router = useRouter();
   const [query, setQuery] = useState(initialCode);
 
@@ -27,7 +29,7 @@ export function TrackingSearchForm({
       onSubmit={handleSubmit}
       className="flex w-full max-w-md items-center gap-2"
       role="search"
-      aria-label="Buscar código de rastreo"
+      aria-label={t("search.formAriaLabel")}
     >
       <div className="relative flex-1">
         <Search
@@ -38,13 +40,13 @@ export function TrackingSearchForm({
           type="text"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Ej. ETK-4082"
-          aria-label="Código de rastreo ENTREKIA"
+          placeholder={t("search.inputPlaceholder")}
+          aria-label={t("search.inputAriaLabel")}
           className="h-10 w-full rounded-lg border border-outline bg-surface pl-9 pr-3 font-mono text-[13.5px] font-medium uppercase text-midnight-ink placeholder:normal-case placeholder:text-slate-subtle focus:border-brand-blue focus:outline-none focus:ring-2 focus:ring-brand-blue/20"
         />
       </div>
       <Button type="submit" variant="primary" size="sm" className="h-10 px-4">
-        Rastrear
+        {t("search.submitBtn")}
       </Button>
     </form>
   );

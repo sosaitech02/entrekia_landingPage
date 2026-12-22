@@ -1,3 +1,4 @@
+import { getTranslations } from "next-intl/server";
 import {
   FileText,
   Globe,
@@ -11,67 +12,38 @@ import {
 } from "lucide-react";
 import { EntrekiaLogo } from "@/components/brand/EntrekiaLogo";
 
-interface ConnectedPillar {
+type PillarKey =
+  | "migracion"
+  | "eventos"
+  | "manifiestos"
+  | "bodegaUsa"
+  | "puestaMarcha"
+  | "acompanamiento";
+
+const CONNECTED_PILLARS: readonly {
   id: string;
-  title: string;
-  description: string;
+  key: PillarKey;
   icon: LucideIcon;
-}
-
-const CONNECTED_PILLARS: ConnectedPillar[] = [
-  {
-    id: "card-ops-1",
-    title: "Migración Guiada desde Excel",
-    description:
-      "Importamos tu directorio de clientes, casilleros y tarifas actuales sin pérdida de historial ni interrupciones.",
-    icon: Upload,
-  },
-  {
-    id: "card-ops-2",
-    title: "Eventos en Tiempo Real",
-    description:
-      "Cada escaneo o cambio de estado registra quién lo hizo, dónde y cuándo, disparando avisos automáticos sin depender de chats.",
-    icon: ScanLine,
-  },
-  {
-    id: "card-ops-3",
-    title: "Manifiestos con Cierre Histórico",
-    description:
-      "Consolida paquetes en embarques aéreos o marítimos con totales exactos y exportación PDF/Excel protegida contra cambios accidentales.",
-    icon: FileText,
-  },
-  {
-    id: "card-ops-4",
-    title: "Compatible con tu Bodega en EE. UU.",
-    description:
-      "Funciona con tu bodega propia o tu consolidador actual en Miami; da acceso controlado por rol sin costos ocultos.",
-    icon: Globe,
-  },
-  {
-    id: "card-ops-5",
-    title: "Puesta en Marcha Rápida",
-    description:
-      "Interfaz intuitiva para que tu personal de bodega y atención al cliente la domine desde los primeros días en PC o celular.",
-    icon: Zap,
-  },
-  {
-    id: "card-ops-6",
-    title: "Acompañamiento Local Real",
-    description:
-      "Soporte humano directo en español que entiende la operación EE. UU.–Nicaragua, sin tickets eternos ni contratos forzosos.",
-    icon: ShieldCheck,
-  },
-];
-
-const COMPATIBILITY_CHIPS = [
-  "WhatsApp Business API (Meta)",
-  "Exportación PDF y Excel",
-  "Lectores QR / Cámara móvil",
-  "Roles y Auditoría",
-  "Respaldo en la Nube",
+}[] = [
+  { id: "card-ops-1", key: "migracion", icon: Upload },
+  { id: "card-ops-2", key: "eventos", icon: ScanLine },
+  { id: "card-ops-3", key: "manifiestos", icon: FileText },
+  { id: "card-ops-4", key: "bodegaUsa", icon: Globe },
+  { id: "card-ops-5", key: "puestaMarcha", icon: Zap },
+  { id: "card-ops-6", key: "acompanamiento", icon: ShieldCheck },
 ] as const;
 
-export function DarkConnectedSection() {
+const COMPATIBILITY_CHIP_KEYS = [
+  "whatsappApi",
+  "pdfExcel",
+  "qrScanner",
+  "rolesAudit",
+  "cloudBackup",
+] as const;
+
+export async function DarkConnectedSection() {
+  const t = await getTranslations("DarkConnected");
+
   return (
     <section
       id="empresas-piloto"
@@ -85,24 +57,22 @@ export function DarkConnectedSection() {
             className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 font-mono text-[12px] font-medium text-white"
           >
             <Link2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            <span>Implementación Acompañada · Sin Fricción</span>
+            <span>{t("badge")}</span>
           </span>
 
           <h2 className="font-display text-[30px] font-extrabold leading-[1.16] tracking-[-0.02em] text-white text-balance lg:text-[38px]">
-            De tu Bodega al{" "}
-            <span className="text-brand-amber">WhatsApp de tu Cliente</span>
+            {t("titlePrefix")}{" "}
+            <span className="text-brand-amber">{t("titleAccent")}</span>
           </h2>
 
           <p className="max-w-[640px] font-sans text-[15px] leading-[1.55] text-outline-strong text-pretty">
-            No necesitas cambiar tu bodega en Estados Unidos ni frenar tus despachos
-            de la semana. ENTREKIA conecta tus procesos actuales en una sola
-            arquitectura preparada para crecer.
+            {t("subtitle")}
           </p>
         </header>
 
         {/* Diagrama Central de Conexión */}
         <div
-          aria-label="Conexión de tu operación actual con ENTREKIA"
+          aria-label={t("diagramAriaLabel")}
           className="mx-auto mb-12 flex max-w-[420px] flex-col gap-2.5"
         >
           <div className="flex items-center justify-between">
@@ -128,10 +98,10 @@ export function DarkConnectedSection() {
 
           <div className="flex items-center justify-between">
             <span className="font-mono text-[12px] font-medium text-dark-slate-text">
-              Tu Operación Actual
+              {t("diagramCurrentOps")}
             </span>
             <span className="font-mono text-[12px] font-medium text-white">
-              ENTREKIA
+              {t("diagramEntrekia")}
             </span>
           </div>
         </div>
@@ -153,10 +123,10 @@ export function DarkConnectedSection() {
                 </div>
                 <div className="flex flex-col gap-2">
                   <h3 className="font-display text-[16px] font-bold leading-[1.3] tracking-[-0.01em] text-white">
-                    {pillar.title}
+                    {t(`pillars.${pillar.key}.title`)}
                   </h3>
                   <p className="font-sans text-[13.5px] leading-[1.55] text-dark-slate-text">
-                    {pillar.description}
+                    {t(`pillars.${pillar.key}.description`)}
                   </p>
                 </div>
               </article>
@@ -166,20 +136,20 @@ export function DarkConnectedSection() {
 
         {/* Cierre Sutil */}
         <p className="text-center font-sans text-[15px] font-semibold text-white">
-          Escala desde 1 oficina hasta múltiples sucursales sin cambiar de sistema.
+          {t("closingLine")}
         </p>
 
         {/* Compatibilidad Técnica Real */}
         <div
-          aria-label="Compatibilidad técnica real de ENTREKIA"
+          aria-label={t("compatibilityAriaLabel")}
           className="mt-7 flex flex-wrap items-center justify-center gap-2.5"
         >
-          {COMPATIBILITY_CHIPS.map((chip) => (
+          {COMPATIBILITY_CHIP_KEYS.map((chipKey) => (
             <span
-              key={chip}
+              key={chipKey}
               className="inline-flex items-center rounded-full border border-white/15 bg-white/8 px-3.5 py-1.5 font-mono text-[11.5px] font-medium text-outline-strong backdrop-blur-xs"
             >
-              {chip}
+              {t(`chips.${chipKey}`)}
             </span>
           ))}
         </div>
