@@ -333,8 +333,9 @@
       "sea": "Marítimo"
     },
     "whatsapp": {
-      "demoMessage": "Hola Cruzmar, me interesa ver una demo de ENTREKIA para mi agencia de paquetería",
-      "diagnosisMessage": "Hola Cruzmar, me interesa solicitar un diagnóstico de mi operación courier con ENTREKIA"
+      "generalDemo": "Hola Cruzmar, me gustaría agendar una demo de ENTREKIA para evaluar cómo aplicaría a mi operación courier.",
+      "heroDiagnostic": "Hola Cruzmar, me gustaría solicitar un diagnóstico de mi operación courier con ENTREKIA.",
+      "trackingPortal": "Hola Cruzmar, vi el portal de rastreo de ENTREKIA y me gustaría un diagnóstico para implementarlo en mi operación courier."
     },
     "units": {
       "lb": "lb",
@@ -512,6 +513,14 @@
     "profileAriaLabel": "Estructura de tu operación",
     "profileSingle": "Equipo Reducido (1 oficina)",
     "profileMulti": "Multisucursal (+2 oficinas)",
+    "profileHelp": {
+      "single": "Operación centralizada en 1 sucursal: tiempos base de bodega, manifiestos y atención por WhatsApp.",
+      "multi": "+25 % de carga estimada por coordinación, traspasos y control de incidencias entre bodega y sucursales."
+    },
+    "profileWhatsappPhrase": {
+      "single": "con equipo reducido (1 oficina)",
+      "multi": "con operación multisucursal (+2 oficinas)"
+    },
     "manual": {
       "title": "Operación Manual Actual",
       "subtitle": "Excel + manifiestos manuales + respuestas en WhatsApp",
@@ -527,9 +536,15 @@
       "weeklyNote": "≈ {hours} horas/semana de supervisión operativa"
     },
     "savingsBanner": "↘ Recuperas ~{savedHours} horas al mes para tu equipo ({savedPercent}% menos carga manual)",
+    "dailyEquivalence": "≈ {dailyHours} hrs por día hábil (base 22 días/mes) liberadas para ventas y atención",
+    "formula": {
+      "summary": "¿Cómo estimamos estas horas? Ver referencia de cálculo",
+      "baseReference": "Referencia base (1 oficina): ~7.2 min/paquete en operación manual (registro en Excel, armado de manifiestos y consultas por WhatsApp) frente a ~1.6 min/paquete con ENTREKIA (escaneo ágil, consolidación en 1 clic y avisos automáticos).",
+      "multiBranchNote": "En operación multisucursal (+2 oficinas) aplicamos un factor ×1.25 sobre ambos escenarios por coordinación, traspasos y control de incidencias entre sucursales."
+    },
     "cta": "Agendar Demo con Estos Datos por WhatsApp →",
     "estimateNote": "Cálculo estimativo basado en tiempos promedio de registro, manifiestos y consultas. En la demo lo ajustamos a tus datos reales.",
-    "whatsappTemplate": "Hola Cruzmar, en nuestra agencia procesamos aprox. {packages} paquetes/mes ({profileLabel}) y calculé que podemos recuperar ~{savedHours} horas/mes con ENTREKIA. Me gustaría agendar una demo."
+    "whatsappMessage": "Hola Cruzmar, en nuestra agencia procesamos aprox. {packages} paquetes/mes {profilePhrase}. Probé la calculadora de ENTREKIA (~{savedHours} hrs/mes estimadas) y me gustaría agendar un diagnóstico de mi operación courier."
   },
   "Demo": {
     "page": {
@@ -728,6 +743,10 @@
     "timeline": {
       "heading": "Línea de Tiempo Operativa ({count} eventos)"
     },
+    "timelineOrderHint": "Más reciente primero",
+    "timelineLatestBadge": "Actual",
+    "timelineOriginBadge": "Inicio",
+    "timelineStepAriaLabel": "Evento {step} de {total}",
     "whatsapp": {
       "heading": "Avisos WhatsApp Enviados",
       "empty": "Sin notificaciones registradas aún para este envío."

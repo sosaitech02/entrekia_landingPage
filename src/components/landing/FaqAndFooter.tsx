@@ -36,7 +36,7 @@ export async function FaqAndFooter() {
     answer: tFaq(`items.${id}.answer`),
   }));
 
-  const whatsappDemoUrl = buildWhatsAppUrl(tCommon("whatsapp.demoMessage"));
+  const whatsappDemoUrl = buildWhatsAppUrl(tCommon("whatsapp.generalDemo"));
 
   return (
     <>

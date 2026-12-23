@@ -65,7 +65,7 @@ export default async function DashboardPage() {
   ]);
   const appLocale = locale as AppLocale;
   const { packages, manifests, incidents } = getMockCourierData(appLocale);
-  const whatsappDemoUrl = buildWhatsAppUrl(tCommon("whatsapp.demoMessage"));
+  const whatsappDemoUrl = buildWhatsAppUrl(tCommon("whatsapp.generalDemo"));
 
   const readyCount = packages.filter((p) => p.status === "ready_pickup").length;
   const openIncidents = incidents.filter((i) => i.status !== "resolved").length;

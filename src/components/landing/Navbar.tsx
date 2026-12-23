@@ -19,7 +19,7 @@ export async function Navbar({ showScrollProgress = false }: NavbarProps) {
     getTranslations("Nav"),
     getTranslations("Common"),
   ]);
-  const whatsappDemoUrl = buildWhatsAppUrl(tCommon("whatsapp.demoMessage"));
+  const whatsappDemoUrl = buildWhatsAppUrl(tCommon("whatsapp.generalDemo"));
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-outline bg-surface-canvas/92 backdrop-blur-md">

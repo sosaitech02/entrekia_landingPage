@@ -23,7 +23,7 @@ export function MobileNavMenu() {
     "operacion"
   );
 
-  const whatsappDemoUrl = buildWhatsAppUrl(tCommon("whatsapp.demoMessage"));
+  const whatsappDemoUrl = buildWhatsAppUrl(tCommon("whatsapp.generalDemo"));
 
   useEffect(() => {
     if (!open) return;

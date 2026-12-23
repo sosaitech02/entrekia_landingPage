@@ -72,7 +72,7 @@ export default async function DemoPage() {
     "Common",
     "Demo",
   ]);
-  const whatsappDemoUrl = buildWhatsAppUrl(tCommon("whatsapp.demoMessage"));
+  const whatsappDemoUrl = buildWhatsAppUrl(tCommon("whatsapp.generalDemo"));
 
   return (
     <div className="flex min-h-screen flex-col bg-surface-canvas text-midnight-ink">

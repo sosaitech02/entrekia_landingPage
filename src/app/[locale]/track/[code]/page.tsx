@@ -298,26 +298,55 @@ async function TrackingDetails({
       {/* Línea de tiempo de PackageEvent + Avisos WhatsApp */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.35fr_0.65fr]">
         <section className="rounded-2xl border border-outline bg-surface p-6 shadow-card">
-          <h2 className="font-display text-[18px] font-bold text-midnight-ink">
-            {t("timeline.heading", { count: pkg.events.length })}
-          </h2>
-          <ol className="mt-5 space-y-5 border-l-2 border-outline-strong pl-5">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 className="font-display text-[18px] font-bold text-midnight-ink">
+              {t("timeline.heading", { count: pkg.events.length })}
+            </h2>
+            <span className="font-sans text-xs font-medium text-slate-subtle">
+              {t("timelineOrderHint")}
+            </span>
+          </div>
+          <ol className="ml-3 mt-5 space-y-6 border-l-2 border-outline-strong pl-7">
             {orderedEvents.map((evt, index) => {
+              const total = orderedEvents.length;
+              const stepNumber = total - index;
               const isLatest = index === 0;
+              const isOrigin = index === total - 1 && total > 1;
               return (
                 <li key={evt.id} className="relative">
                   <span
-                    aria-hidden="true"
+                    aria-label={t("timelineStepAriaLabel", {
+                      step: stepNumber,
+                      total,
+                    })}
+                    title={t("timelineStepAriaLabel", {
+                      step: stepNumber,
+                      total,
+                    })}
                     className={
                       isLatest
-                        ? "absolute -left-[27px] top-1 h-3.5 w-3.5 rounded-full border-2 border-surface bg-brand-orange ring-4 ring-brand-orange/25"
-                        : "absolute -left-[25px] top-1.5 h-2.5 w-2.5 rounded-full bg-accent-blue"
+                        ? "absolute -left-[41px] top-0.5 flex h-6 w-6 items-center justify-center rounded-full bg-brand-orange font-mono text-[11px] font-bold text-white ring-4 ring-brand-orange/20 tabular-nums"
+                        : "absolute -left-[41px] top-0.5 flex h-6 w-6 items-center justify-center rounded-full border border-accent-blue/35 bg-ice-surface font-mono text-[11px] font-bold text-accent-blue tabular-nums"
                     }
-                  />
+                  >
+                    {stepNumber}
+                  </span>
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <h3 className="font-display text-[15px] font-bold text-midnight-ink">
-                      {evt.title}
-                    </h3>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h3 className="font-display text-[15px] font-bold text-midnight-ink">
+                        {evt.title}
+                      </h3>
+                      {isLatest && (
+                        <span className="inline-flex items-center rounded-full border border-brand-orange/30 bg-cream-surface px-2 py-0.5 font-sans text-[11px] font-semibold text-[#C2410C] dark:text-[#FDBA74]">
+                          {t("timelineLatestBadge")}
+                        </span>
+                      )}
+                      {isOrigin && (
+                        <span className="inline-flex items-center rounded-full border border-outline bg-surface-muted px-2 py-0.5 font-sans text-[11px] font-semibold text-slate-muted">
+                          {t("timelineOriginBadge")}
+                        </span>
+                      )}
+                    </div>
                     <span className="font-mono text-[12px] text-slate-subtle tabular-nums">
                       {formatCourierTimestamp(evt.timestamp, locale)}
                     </span>
@@ -411,7 +440,9 @@ export default async function TrackCodePage({
     "Common",
     "Tracking",
   ]);
-  const whatsappDemoUrl = buildWhatsAppUrl(tCommon("whatsapp.demoMessage"));
+  const whatsappPortalUrl = buildWhatsAppUrl(
+    tCommon("whatsapp.trackingPortal")
+  );
 
   return (
     <div className="flex min-h-screen flex-col bg-surface-canvas text-midnight-ink">
@@ -452,7 +483,7 @@ export default async function TrackCodePage({
               <ThemeToggle size="sm" />
             </div>
             <a
-              href={whatsappDemoUrl}
+              href={whatsappPortalUrl}
               target="_blank"
               rel="noopener noreferrer"
               className={buttonVariants({

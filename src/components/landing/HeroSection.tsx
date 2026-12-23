@@ -17,7 +17,7 @@ export async function HeroSection() {
   ]);
   const appLocale = locale as AppLocale;
   const whatsappDiagnosisUrl = buildWhatsAppUrl(
-    tCommon("whatsapp.diagnosisMessage")
+    tCommon("whatsapp.heroDiagnostic")
   );
 
   return (

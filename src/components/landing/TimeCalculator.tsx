@@ -2,6 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { useLocale, useTranslations } from "next-intl";
+import { ChevronDown } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { buttonVariants } from "@/components/ui/Button";
 import type { AppLocale } from "@/i18n/routing";
@@ -100,6 +101,7 @@ export function TimeCalculator() {
   const entrekiaHours = Math.round(packages * 0.027 * factor);
   const savedHours = Math.max(1, manualHours - entrekiaHours);
   const savedPercent = Math.round((savedHours / Math.max(1, manualHours)) * 100);
+  const dailySavedHours = Math.round((savedHours / 22) * 10) / 10;
 
   const manualWeekly = Math.max(1, Math.round(manualHours / 4));
   const entrekiaWeekly = Math.max(1, Math.round(entrekiaHours / 4));
@@ -112,13 +114,15 @@ export function TimeCalculator() {
   const formattedReadout = t("packagesReadout", {
     formatted: formattedPackages,
   });
-  const profileLabel =
-    profile === "single" ? t("profileSingle") : t("profileMulti");
+  const profilePhrase =
+    profile === "single"
+      ? t("profileWhatsappPhrase.single")
+      : t("profileWhatsappPhrase.multi");
 
   const whatsappHref = buildWhatsAppUrl(
-    t("whatsappTemplate", {
+    t("whatsappMessage", {
       packages: formattedPackages,
-      profileLabel,
+      profilePhrase,
       savedHours: formatNumber(savedHours, locale),
     })
   );
@@ -187,42 +191,49 @@ export function TimeCalculator() {
           </div>
 
           {/* 2. Selector de Perfil Operativo */}
-          <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-            <span className="font-sans text-[14px] font-medium text-slate-muted">
-              {t("profileLabel")}
-            </span>
-            <div
-              role="group"
-              aria-label={t("profileAriaLabel")}
-              className="flex flex-wrap items-center gap-2.5"
-            >
-              <button
-                type="button"
-                aria-pressed={profile === "single"}
-                onClick={() => setProfile("single")}
-                className={cn(
-                  "rounded-full px-4 py-2 font-sans text-[13px] font-semibold transition-colors duration-150 ease-out cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2",
-                  profile === "single"
-                    ? "bg-brand-blue text-white"
-                    : "border border-outline bg-surface text-slate-muted hover:border-outline-strong"
-                )}
+          <div>
+            <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+              <span className="font-sans text-[14px] font-medium text-slate-muted">
+                {t("profileLabel")}
+              </span>
+              <div
+                role="group"
+                aria-label={t("profileAriaLabel")}
+                className="flex flex-wrap items-center gap-2.5"
               >
-                {t("profileSingle")}
-              </button>
-              <button
-                type="button"
-                aria-pressed={profile === "multi"}
-                onClick={() => setProfile("multi")}
-                className={cn(
-                  "rounded-full px-4 py-2 font-sans text-[13px] font-semibold transition-colors duration-150 ease-out cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2",
-                  profile === "multi"
-                    ? "bg-brand-blue text-white"
-                    : "border border-outline bg-surface text-slate-muted hover:border-outline-strong"
-                )}
-              >
-                {t("profileMulti")}
-              </button>
+                <button
+                  type="button"
+                  aria-pressed={profile === "single"}
+                  onClick={() => setProfile("single")}
+                  className={cn(
+                    "rounded-full px-4 py-2 font-sans text-[13px] font-semibold transition-colors duration-150 ease-out cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue focus-visible:ring-offset-2 focus-visible:ring-offset-surface",
+                    profile === "single"
+                      ? "bg-brand-blue text-white"
+                      : "border border-outline bg-surface text-slate-muted hover:border-outline-strong"
+                  )}
+                >
+                  {t("profileSingle")}
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={profile === "multi"}
+                  onClick={() => setProfile("multi")}
+                  className={cn(
+                    "rounded-full px-4 py-2 font-sans text-[13px] font-semibold transition-colors duration-150 ease-out cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue focus-visible:ring-offset-2 focus-visible:ring-offset-surface",
+                    profile === "multi"
+                      ? "bg-brand-blue text-white"
+                      : "border border-outline bg-surface text-slate-muted hover:border-outline-strong"
+                  )}
+                >
+                  {t("profileMulti")}
+                </button>
+              </div>
             </div>
+            <p className="mt-2 font-sans text-xs leading-relaxed text-slate-muted">
+              {profile === "single"
+                ? t("profileHelp.single")
+                : t("profileHelp.multi")}
+            </p>
           </div>
 
           {/* 3. Dos Tarjetas Comparativas Lado a Lado */}
@@ -298,7 +309,29 @@ export function TimeCalculator() {
                 savedPercent,
               })}
             </p>
+            <p className="mt-1 font-sans text-[13px] font-medium text-emerald-ink/90 tabular-nums">
+              {t("dailyEquivalence", {
+                dailyHours: formatNumber(dailySavedHours, locale, {
+                  maximumFractionDigits: 1,
+                }),
+              })}
+            </p>
           </div>
+
+          {/* 4.5. Transparencia de Fórmula (sin JS extra) */}
+          <details className="group rounded-xl border border-outline bg-surface-subtle px-4 py-3">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-2 font-sans text-[13px] font-semibold text-accent-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue focus-visible:ring-offset-2 focus-visible:ring-offset-surface-subtle [&::-webkit-details-marker]:hidden">
+              <span>{t("formula.summary")}</span>
+              <ChevronDown
+                className="h-4 w-4 shrink-0 transition-transform duration-150 group-open:rotate-180"
+                aria-hidden="true"
+              />
+            </summary>
+            <div className="mt-2.5 space-y-1.5 border-t border-outline pt-2.5 font-sans text-[12.5px] leading-[1.55] text-slate-muted">
+              <p>{t("formula.baseReference")}</p>
+              <p>{t("formula.multiBranchNote")}</p>
+            </div>
+          </details>
 
           {/* 5. CTA y Nota de Transparencia */}
           <div className="flex flex-col items-center gap-3 pt-1">
