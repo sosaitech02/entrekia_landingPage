@@ -10,6 +10,7 @@ import { pickMessages, type AppMessages } from "@/i18n/messages";
 import { routing } from "@/i18n/routing";
 import { SITE_URL } from "@/lib/constants";
 import { buildSharedOpenGraph, buildSharedTwitter } from "@/lib/seo";
+import { THEME_INIT_SCRIPT } from "@/lib/theme";
 import "../globals.css";
 
 const manrope = Manrope({
@@ -103,9 +104,13 @@ export default async function RootLayout({
   return (
     <html
       lang={locale}
+      suppressHydrationWarning
       className={`${manrope.variable} ${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-surface text-midnight-ink font-sans">
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
+      <body className="min-h-full flex flex-col bg-surface-canvas text-midnight-ink font-sans">
         <Suspense fallback={null}>
           <RouteTransitionBar />
         </Suspense>

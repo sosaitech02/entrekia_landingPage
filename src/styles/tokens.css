@@ -1,4 +1,6 @@
 :root {
+  color-scheme: light;
+
   /* Brand Core & Surfaces */
   --entrekia-midnight-ink: #111A2B;
   --entrekia-brand-navy: #08294B;
@@ -10,6 +12,7 @@
   /* Action & Accent */
   --entrekia-brand-blue: #0065CA;
   --entrekia-brand-blue-hover: #1673D1;
+  --entrekia-accent-blue: #0065CA;
   --entrekia-brand-cyan: #11A1E8;
   --entrekia-gradient-mid: #0371D0;
   --entrekia-gradient-end: #437EEA;
@@ -27,6 +30,7 @@
   --entrekia-cream-surface: #FEF5EC;
 
   /* Neutrals */
+  --entrekia-surface-canvas: #FFFFFF;
   --entrekia-surface: #FFFFFF;
   --entrekia-surface-subtle: #F8FAFC;
   --entrekia-surface-muted: #F1F5F9;
@@ -61,4 +65,40 @@
   --entrekia-duration-enter: 240ms;
   --entrekia-ease-state: ease-out;
   --entrekia-ease-enter: cubic-bezier(0.2, 0, 0, 1);
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Surfaces (derived from official ENTREKIA Navy palette) */
+  --entrekia-surface-canvas: #061629;
+  --entrekia-surface: #0B223D;
+  --entrekia-surface-subtle: #102C4D;
+  --entrekia-surface-muted: #15365C;
+
+  /* Typography & Borders (WCAG 2.1 AA/AAA verified) */
+  --entrekia-midnight-ink: #F1F5F9;
+  --entrekia-slate-body: #CBD5E1;
+  --entrekia-slate-muted: #9FB3C8;
+  --entrekia-slate-subtle: #8BA3BE;
+  --entrekia-outline: #1E3E63;
+  --entrekia-outline-strong: #4E78A3;
+
+  /* Readable blue accent (brand-blue #0065CA stays intact for solid CTA fills) */
+  --entrekia-accent-blue: #56B4FF;
+
+  /* Semantic Status & Tints */
+  --entrekia-coral-danger: #F87171;
+  --entrekia-ice-surface: #0F3359;
+  --entrekia-cream-surface: #2C1F14;
+  --entrekia-mint-surface: #0B352A;
+  --entrekia-emerald-ink: #6EE7B7;
+  --entrekia-mint-ink: #34D399;
+  --entrekia-mint-border: #1B6B54;
+
+  /* Gradients & Elevation */
+  --entrekia-gradient-headline: linear-gradient(90deg, #38BDF8 0%, #60C8FF 50%, #93C5FD 100%);
+  --entrekia-shadow-card: 0 12px 32px rgba(2, 10, 22, 0.42);
+  --entrekia-shadow-elevated: 0 20px 48px -12px rgba(2, 10, 22, 0.62);
+  --entrekia-shadow-hero-media: 0 24px 60px -15px rgba(2, 10, 22, 0.68);
 }

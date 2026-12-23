@@ -75,7 +75,7 @@ export default async function HomePage() {
 
   return (
     <SmoothScrollProvider>
-      <div className="flex min-h-screen flex-col bg-surface text-midnight-ink">
+      <div className="flex min-h-screen flex-col bg-surface-canvas text-midnight-ink">
         <StructuredData locale={appLocale} />
         <NextIntlClientProvider locale={locale} messages={navMessages}>
           <Navbar showScrollProgress />

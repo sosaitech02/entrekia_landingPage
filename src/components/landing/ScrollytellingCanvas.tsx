@@ -414,9 +414,9 @@ export function ScrollytellingCanvas() {
       mm.add(
         "(min-width: 768px) and (prefers-reduced-motion: no-preference)",
         () => {
-          // Initial states for HUD layers
-          gsap.set([sectionEl, pinEl], { backgroundColor: "#EEF3F9" });
+          // Initial states for HUD layers (sin inline backgroundColor en sectionEl/pinEl para Dark Mode 0ms)
           gsap.set("[data-scene='1']", { autoAlpha: 1, y: 0 });
+          gsap.set("[data-scrolly-light-bg]", { opacity: 1 });
           gsap.set("[data-scene='2']", { autoAlpha: 0, y: 24 });
           gsap.set("[data-scene='3']", { autoAlpha: 0, y: 24 });
           gsap.set("[data-scene='4']", { autoAlpha: 0 });
@@ -489,10 +489,11 @@ export function ScrollytellingCanvas() {
             0
           );
 
-          // Ultrawide seamless backdrop transition: #EEF3F9 (0.000-0.250) -> #08294B (0.250-0.328)
+          // Light-mode seamless backdrop transition: underlay #EEF3F9 opacity 1 -> 0 (0.250-0.328)
+          // En Dark Mode el underlay permanece oculto (dark:hidden) y el fondo #08294B responde en 0ms sin inline style cacheado.
           tl.to(
-            [sectionEl, pinEl],
-            { backgroundColor: "#08294B", duration: 0.078, ease: "none" },
+            "[data-scrolly-light-bg]",
+            { opacity: 0, duration: 0.078, ease: "none" },
             0.25
           );
 
@@ -632,21 +633,40 @@ export function ScrollytellingCanvas() {
       id="como-funciona"
       aria-label={t("sectionAriaLabel")}
       className={cn(
-        "relative w-full scroll-mt-20 bg-[#EEF3F9]",
+        "relative w-full scroll-mt-20 bg-[#08294B]",
         effectiveMode !== "fallback" && "scrollytelling-track"
       )}
     >
       {/* DESKTOP 3D SCROLLYTELLING ENGINE (>= 768px & motion enabled, GPU sticky track) */}
       {effectiveMode === "desktop" && (
         <>
+        {/* Underlay light-only para transición #EEF3F9 -> #08294B sin inline backgroundColor en section/pin */}
+        <div
+          data-scrolly-light-bg=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-0 bg-[#EEF3F9] dark:hidden"
+        />
+
+        {/* Transición superior suave en Dark Mode desde Hero (#061629 -> #08294B) */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none hidden dark:block absolute inset-x-0 top-0 z-10 h-12 bg-gradient-to-b from-surface-canvas to-transparent"
+        />
+
         <div
           ref={pinContainerRef}
-          className="sticky top-16 flex h-[calc(100svh-64px)] w-full items-center justify-center overflow-x-clip bg-[#EEF3F9] py-3"
+          className="sticky top-16 flex h-[calc(100svh-64px)] w-full items-center justify-center overflow-x-clip bg-[#08294B] py-3"
         >
+          <div
+            data-scrolly-light-bg=""
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-0 bg-[#EEF3F9] dark:hidden"
+          />
+
           {/* Locked 16:9 spatial stage constrained in both width and height (safe on 1366x768, 1280x720, 1920+) */}
           <div
             ref={stageRef}
-            className="relative mx-auto aspect-video w-full max-w-[min(100%,1440px,calc((100svh-88px)*16/9))] max-h-[calc(100svh-88px)] overflow-hidden"
+            className="relative z-10 mx-auto aspect-video w-full max-w-[min(100%,1440px,calc((100svh-88px)*16/9))] max-h-[calc(100svh-88px)] overflow-hidden dark:rounded-2xl dark:ring-1 dark:ring-white/12 dark:shadow-[0_24px_60px_rgba(0,0,0,0.5)]"
           >
             <canvas
               ref={canvasRef}
@@ -679,8 +699,8 @@ export function ScrollytellingCanvas() {
               className="pointer-events-none absolute inset-0 z-10 flex items-start justify-between p-8 lg:p-12"
             >
               {/* Copy izquierdo */}
-              <div className="max-w-md rounded-2xl border border-outline/80 bg-white/88 p-6 shadow-elevated backdrop-blur-md">
-                <span className="inline-flex items-center gap-2 rounded-full bg-ice-surface px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-brand-blue">
+              <div className="max-w-md rounded-2xl border border-outline/80 bg-white/90 p-6 shadow-elevated backdrop-blur-md dark:border-white/15 dark:bg-[#08294B]/92">
+                <span className="inline-flex items-center gap-2 rounded-full bg-ice-surface px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-accent-blue">
                   <PackageIcon className="h-3.5 w-3.5" aria-hidden="true" />
                   {t("scene1.badge")}
                 </span>
@@ -693,7 +713,7 @@ export function ScrollytellingCanvas() {
               </div>
 
               {/* Tarjeta flotante derecha */}
-              <div className="w-[310px] rounded-xl border border-outline bg-white/95 p-4 shadow-elevated backdrop-blur-md">
+              <div className="w-[310px] rounded-xl border border-outline bg-white/90 p-4 shadow-elevated backdrop-blur-md dark:border-white/15 dark:bg-[#08294B]/92">
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-mono text-[13px] font-semibold text-midnight-ink tabular-nums">
                     {featuredPkg.trackingCode} · {formattedPkgWeight}
@@ -712,13 +732,13 @@ export function ScrollytellingCanvas() {
                 </div>
 
                 {/* Mini-fila estilo Excel tachándose */}
-                <div className="relative mt-3.5 overflow-hidden rounded-lg border border-outline bg-surface-subtle px-3 py-2">
+                <div className="relative mt-3.5 overflow-hidden rounded-lg border border-outline bg-surface-subtle px-3 py-2 dark:border-white/15 dark:bg-[#0F2C4D]">
                   <div
                     data-excel-row=""
-                    className="flex items-center gap-2 font-mono text-[11px] text-slate-subtle"
+                    className="flex items-center gap-2 font-mono text-[11px] text-slate-subtle dark:text-[#CBD5E1]"
                   >
                     <FileSpreadsheet
-                      className="h-3.5 w-3.5 shrink-0 text-emerald-ink/70"
+                      className="h-3.5 w-3.5 shrink-0 text-emerald-ink/80"
                       aria-hidden="true"
                     />
                     <span className="truncate">{t("scene1.excelFile")}</span>
@@ -740,8 +760,8 @@ export function ScrollytellingCanvas() {
               className="pointer-events-none invisible absolute inset-0 z-10 flex items-start justify-between p-8 lg:p-12"
             >
               {/* Copy izquierdo */}
-              <div className="max-w-md rounded-2xl border border-outline/80 bg-white/90 p-6 shadow-elevated backdrop-blur-md">
-                <span className="inline-flex items-center gap-2 rounded-full bg-ice-surface px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-brand-blue">
+              <div className="max-w-md rounded-2xl border border-outline/80 bg-white/90 p-6 shadow-elevated backdrop-blur-md dark:border-white/15 dark:bg-[#08294B]/92">
+                <span className="inline-flex items-center gap-2 rounded-full bg-ice-surface px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-accent-blue">
                   <Plane className="h-3.5 w-3.5" aria-hidden="true" />
                   {t("scene2.badge")}
                 </span>
@@ -754,8 +774,8 @@ export function ScrollytellingCanvas() {
               </div>
 
               {/* Tarjeta de manifiesto viva */}
-              <div className="w-[330px] rounded-xl border border-outline bg-white/95 p-5 shadow-elevated backdrop-blur-md">
-                <div className="flex items-center justify-between gap-2 border-b border-outline pb-3">
+              <div className="w-[330px] rounded-xl border border-outline bg-white/90 p-5 shadow-elevated backdrop-blur-md dark:border-white/15 dark:bg-[#08294B]/92">
+                <div className="flex items-center justify-between gap-2 border-b border-outline pb-3 dark:border-white/15">
                   <div>
                     <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-subtle">
                       {t("scene2.cardLabel")}
@@ -764,7 +784,7 @@ export function ScrollytellingCanvas() {
                       {featuredManifest.code}
                     </p>
                   </div>
-                  <span className="rounded-md bg-ice-surface px-2.5 py-1 font-mono text-[11px] font-semibold text-brand-blue">
+                  <span className="rounded-md bg-ice-surface px-2.5 py-1 font-mono text-[11px] font-semibold text-accent-blue">
                     MIA → MGA
                   </span>
                 </div>
@@ -1097,6 +1117,7 @@ export function ScrollytellingCanvas() {
                       </p>
                       <Link
                         href={`/track/${featuredPkg.trackingCode}`}
+                        prefetch={false}
                         className="mt-2.5 flex w-full items-center justify-center gap-1 rounded-lg bg-brand-blue px-3 py-2 font-sans text-[11.5px] font-semibold text-white transition-colors hover:bg-brand-blue-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#53BDEB]"
                       >
                         {t("scene4.phone.bubble3Cta")}
@@ -1131,10 +1152,10 @@ export function ScrollytellingCanvas() {
             </div>
           </div>
         </div>
-        {/* Transición inferior limpia hacia la sección blanca siguiente */}
+        {/* Transición inferior limpia hacia la sección siguiente (blanco en Light, #061629 en Dark) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-14 bg-gradient-to-b from-transparent to-surface"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-14 bg-gradient-to-b from-transparent to-surface-canvas"
         />
         </>
       )}
@@ -1146,7 +1167,7 @@ export function ScrollytellingCanvas() {
         <div className="w-full bg-surface-subtle py-14 sm:py-16">
           <div className="mx-auto max-w-5xl px-4 sm:px-6">
             <div className="mx-auto max-w-2xl text-center">
-              <span className="font-sans text-[12px] font-bold uppercase tracking-[0.08em] text-brand-blue">
+              <span className="font-sans text-[12px] font-bold uppercase tracking-[0.08em] text-accent-blue">
                 {t("fallback.eyebrow")}
               </span>
               <h2 className="mt-2.5 font-display text-[28px] font-extrabold leading-[1.15] tracking-[-0.02em] text-midnight-ink sm:text-[34px]">
@@ -1155,7 +1176,7 @@ export function ScrollytellingCanvas() {
             </div>
 
             {/* Lightweight MP4 video (< 500 KB) with instant 9.8 KB WebP poster */}
-            <div className="mt-8 overflow-hidden rounded-2xl border border-outline bg-brand-navy shadow-elevated">
+            <div className="mt-8 overflow-hidden rounded-2xl border border-outline bg-brand-navy shadow-elevated dark:border-white/12">
               <video
                 ref={mobileVideoRef}
                 src="/scrollytelling/mobile-preview.mp4"
@@ -1174,7 +1195,7 @@ export function ScrollytellingCanvas() {
             <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
               {/* Tarjeta 1: Recepción */}
               <article className="rounded-xl border border-outline bg-surface p-5 shadow-card">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-ice-surface px-2.5 py-1 font-mono text-[11px] font-semibold text-brand-blue">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-ice-surface px-2.5 py-1 font-mono text-[11px] font-semibold text-accent-blue">
                   {t("scene1.badge")}
                 </span>
                 <h3 className="mt-3 font-display text-[20px] font-bold leading-snug text-midnight-ink">
@@ -1198,7 +1219,7 @@ export function ScrollytellingCanvas() {
 
               {/* Tarjeta 2: Manifiesto */}
               <article className="rounded-xl border border-outline bg-surface p-5 shadow-card">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-ice-surface px-2.5 py-1 font-mono text-[11px] font-semibold text-brand-blue">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-ice-surface px-2.5 py-1 font-mono text-[11px] font-semibold text-accent-blue">
                   {t("scene2.badge")}
                 </span>
                 <h3 className="mt-3 font-display text-[20px] font-bold leading-snug text-midnight-ink">
@@ -1222,7 +1243,7 @@ export function ScrollytellingCanvas() {
               </article>
 
               {/* Tarjeta 3: Ruta e Incidencias */}
-              <article className="rounded-xl border border-white/10 bg-brand-navy p-5 text-white shadow-dark-card">
+              <article className="rounded-xl border border-white/10 bg-brand-navy p-5 text-white shadow-dark-card dark:border-white/12">
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-amber/35 bg-brand-amber/15 px-2.5 py-1 font-mono text-[11px] font-semibold text-brand-amber">
                   {t("scene3.badge")}
                 </span>
@@ -1249,7 +1270,7 @@ export function ScrollytellingCanvas() {
               </article>
 
               {/* Tarjeta 4: Bot WhatsApp */}
-              <article className="rounded-xl border border-white/10 bg-brand-navy p-5 text-white shadow-dark-card">
+              <article className="rounded-xl border border-white/10 bg-brand-navy p-5 text-white shadow-dark-card dark:border-white/12">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-orange px-2.5 py-1 font-mono text-[11px] font-semibold text-white">
                   {t("scene4.badge")}
                 </span>
@@ -1275,6 +1296,7 @@ export function ScrollytellingCanvas() {
                     />
                     <Link
                       href={`/track/${featuredPkg.trackingCode}`}
+                      prefetch={false}
                       className="font-sans text-[12px] font-semibold text-brand-cyan underline-offset-4 hover:underline"
                     >
                       {t("scene4.phone.bubble3Cta")}
@@ -1303,9 +1325,9 @@ export function ScrollytellingCanvas() {
       {effectiveMode === "pending" && (
         <div
           aria-hidden="true"
-          className="sticky top-16 mx-auto flex h-[calc(100svh-64px)] w-full items-center justify-center bg-[#EEF3F9]"
+          className="sticky top-16 mx-auto flex h-[calc(100svh-64px)] w-full items-center justify-center bg-[#EEF3F9] dark:bg-[#08294B]"
         >
-          <div className="aspect-video w-full max-w-[min(100%,1440px,calc((100svh-88px)*16/9))] max-h-[calc(100svh-88px)] bg-[#EEF3F9]" />
+          <div className="aspect-video w-full max-w-[min(100%,1440px,calc((100svh-88px)*16/9))] max-h-[calc(100svh-88px)] bg-[#EEF3F9] dark:bg-[#08294B]" />
         </div>
       )}
     </section>

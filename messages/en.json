@@ -305,6 +305,13 @@
       "switchToEs": "Cambiar a Español",
       "switchToEn": "Switch to English"
     },
+    "themeSwitcher": {
+      "ariaLabel": "Toggle color theme",
+      "switchToDark": "Switch to dark mode",
+      "switchToLight": "Switch to light mode",
+      "darkLabel": "Dark",
+      "lightLabel": "Light"
+    },
     "copyCode": {
       "copy": "Copy code",
       "copied": "Copied",
@@ -326,8 +333,9 @@
       "sea": "Ocean"
     },
     "whatsapp": {
-      "demoMessage": "Hi Cruzmar, I'd like to see a demo of ENTREKIA for my parcel & courier agency",
-      "diagnosisMessage": "Hi Cruzmar, I'd like to request an operations assessment for my courier agency with ENTREKIA"
+      "generalDemo": "Hi Cruzmar, I'd like to schedule an ENTREKIA demo to see how it fits our courier operation.",
+      "heroDiagnostic": "Hi Cruzmar, I'd like to request an operational assessment for our courier business with ENTREKIA.",
+      "trackingPortal": "Hi Cruzmar, I saw ENTREKIA's tracking portal and would like an assessment to implement it in our courier operation."
     },
     "units": {
       "lb": "lb",
@@ -505,6 +513,14 @@
     "profileAriaLabel": "Your operational structure",
     "profileSingle": "Lean Team (1 office)",
     "profileMulti": "Multi-Branch (2+ offices)",
+    "profileHelp": {
+      "single": "Single-branch workflow: baseline times for intake, manifests, and WhatsApp inquiries.",
+      "multi": "+25% estimated workload for coordination, transfers, and exception handling across branches."
+    },
+    "profileWhatsappPhrase": {
+      "single": "with a small team (1 branch)",
+      "multi": "with multi-branch operations (2+ branches)"
+    },
     "manual": {
       "title": "Current Manual Operation",
       "subtitle": "Excel + manual manifests + WhatsApp replies",
@@ -519,10 +535,17 @@
       "perMonth": "/mo",
       "weeklyNote": "≈ {hours} hrs/week of operational oversight"
     },
+    "minutesPerPkgPill": "~{minutes} min / package",
     "savingsBanner": "↘ Reclaim ~{savedHours} hours/month for your team ({savedPercent}% less manual work)",
+    "dailyEquivalence": "≈ {weeklyHours} hrs/week · {dailyHours} hrs per business day (22-day basis) freed for growth & customer service",
+    "formula": {
+      "summary": "How do we estimate these hours? View calculation reference",
+      "baseReference": "Baseline reference (1 office): ~7.2 min/package in manual operations (Excel logging, manual manifests, and WhatsApp replies) vs. ~1.6 min/package with ENTREKIA (fast scan intake, 1-click consolidation, and automated alerts).",
+      "multiBranchNote": "For multi-branch operations (2+ offices), we apply a ×1.25 factor to both scenarios for cross-branch coordination, transfers, and exception handling."
+    },
     "cta": "Book a Demo with These Numbers on WhatsApp →",
     "estimateNote": "Estimated calculation based on average intake, manifest, and inquiry times. We'll refine it with your real numbers during the demo.",
-    "whatsappTemplate": "Hi Cruzmar, our agency processes roughly {packages} packages/month ({profileLabel}) and I estimated we can reclaim ~{savedHours} hours/month with ENTREKIA. I'd like to schedule a demo."
+    "whatsappMessage": "Hi Cruzmar, our agency handles around {packages} packages/month {profilePhrase}. I tried the ENTREKIA calculator (~{savedHours} hrs/mo estimated) and would like to schedule an assessment of our courier operation."
   },
   "Demo": {
     "page": {
@@ -721,6 +744,10 @@
     "timeline": {
       "heading": "Operational Timeline ({count} events)"
     },
+    "timelineOrderHint": "Latest first",
+    "timelineLatestBadge": "Latest",
+    "timelineOriginBadge": "Origin",
+    "timelineStepAriaLabel": "Event {step} of {total}",
     "whatsapp": {
       "heading": "WhatsApp Alerts Sent",
       "empty": "No notifications recorded yet for this shipment."

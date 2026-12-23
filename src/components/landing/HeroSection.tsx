@@ -17,11 +17,11 @@ export async function HeroSection() {
   ]);
   const appLocale = locale as AppLocale;
   const whatsappDiagnosisUrl = buildWhatsAppUrl(
-    tCommon("whatsapp.diagnosisMessage")
+    tCommon("whatsapp.heroDiagnostic")
   );
 
   return (
-    <section className="w-full bg-surface">
+    <section className="w-full bg-surface-canvas">
       <div className="mx-auto max-w-[1360px] px-5 pb-10 pt-6 sm:px-8 lg:px-16 lg:pb-12 lg:pt-8">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[52fr_48fr] xl:gap-14">
           {/* Columna Izquierda (52%) */}
@@ -30,14 +30,14 @@ export async function HeroSection() {
             <div className="flex flex-wrap items-center gap-2">
               <span
                 role="status"
-                className="inline-flex items-center rounded-full bg-ice-surface px-3.5 py-1.5 font-sans text-[12.5px] font-semibold leading-tight text-brand-blue"
+                className="inline-flex items-center rounded-full bg-ice-surface px-3.5 py-1.5 font-sans text-[12.5px] font-semibold leading-tight text-accent-blue"
               >
                 {tHero("badgeCorridor")}
               </span>
 
               <span
                 role="status"
-                className="inline-flex items-center gap-1.5 rounded-full bg-cream-surface px-3.5 py-1.5 font-sans text-[12.5px] font-semibold leading-tight text-brand-orange"
+                className="inline-flex items-center gap-1.5 rounded-full bg-cream-surface px-3.5 py-1.5 font-sans text-[12.5px] font-semibold leading-tight text-brand-orange dark:text-brand-amber"
               >
                 <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 <span>{tHero("badgeFounders")}</span>
@@ -124,7 +124,7 @@ export async function HeroSection() {
             </div>
 
             {/* Micro-tarjeta 1 (Arriba-Izquierda): Estado de Paquete */}
-            <article className="relative z-10 mt-4 rounded-xl border border-outline bg-surface p-4 shadow-[0_18px_40px_-12px_rgba(17,26,43,0.16)] sm:absolute sm:-left-4 sm:-top-1 sm:mt-0 sm:max-w-[300px] lg:-left-6">
+            <article className="relative z-10 mt-4 rounded-xl border border-outline bg-surface p-4 shadow-elevated sm:absolute sm:-left-4 sm:-top-1 sm:mt-0 sm:max-w-[300px] lg:-left-6">
               <div className="mb-2 flex items-center justify-between gap-3">
                 <span className="font-mono text-[13px] font-semibold text-midnight-ink tabular-nums">
                   ETK-4082 · {formatWeightLbs(3.2, appLocale)}
@@ -143,7 +143,7 @@ export async function HeroSection() {
             </article>
 
             {/* Micro-tarjeta 2 (Abajo-Derecha): Burbuja WhatsApp Automático */}
-            <article className="relative z-10 mt-3 rounded-xl border border-outline bg-surface p-4 shadow-[0_20px_44px_-12px_rgba(17,26,43,0.2)] sm:absolute sm:-bottom-3 sm:-right-3 sm:mt-0 sm:max-w-[340px] lg:-right-5">
+            <article className="relative z-10 mt-3 rounded-xl border border-outline bg-surface p-4 shadow-elevated sm:absolute sm:-bottom-3 sm:-right-3 sm:mt-0 sm:max-w-[340px] lg:-right-5">
               <div className="mb-2 flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <span

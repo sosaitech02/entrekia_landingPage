@@ -9,6 +9,7 @@ import { InteractiveDemo } from "@/components/landing/InteractiveDemo";
 import { buttonVariants } from "@/components/ui/Button";
 import { LocaleSwitcher } from "@/components/ui/LocaleSwitcher";
 import { SmoothAnchorLink } from "@/components/ui/SmoothAnchorLink";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { pickMessages, type AppMessages } from "@/i18n/messages";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
@@ -71,21 +72,21 @@ export default async function DemoPage() {
     "Common",
     "Demo",
   ]);
-  const whatsappDemoUrl = buildWhatsAppUrl(tCommon("whatsapp.demoMessage"));
+  const whatsappDemoUrl = buildWhatsAppUrl(tCommon("whatsapp.generalDemo"));
 
   return (
-    <div className="flex min-h-screen flex-col bg-surface-subtle text-midnight-ink">
-      <header className="sticky top-0 z-50 w-full border-b border-outline bg-white/95 backdrop-blur-md">
+    <div className="flex min-h-screen flex-col bg-surface-canvas text-midnight-ink">
+      <header className="sticky top-0 z-50 w-full border-b border-outline bg-surface-canvas/92 backdrop-blur-md">
         <div className="relative mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-4">
             <SmoothAnchorLink
               href="/"
               ariaLabel={tCommon("homeAriaLabel")}
-              className="shrink-0 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2"
+              className="shrink-0 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue focus-visible:ring-offset-2"
             >
-              <EntrekiaLogo variant="light" size="md" showWordmark />
+              <EntrekiaLogo variant="auto" size="md" showWordmark />
             </SmoothAnchorLink>
-            <span className="hidden rounded-full bg-ice-surface px-3 py-1 font-mono text-[11.5px] font-semibold text-brand-blue sm:inline-flex">
+            <span className="hidden rounded-full bg-ice-surface px-3 py-1 font-mono text-[11.5px] font-semibold text-accent-blue sm:inline-flex">
               {tDemo("page.headerBadge")}
             </span>
           </div>
@@ -104,6 +105,7 @@ export default async function DemoPage() {
             </Link>
             <Link
               href="/track/ETK-4082"
+              prefetch={false}
               className={buttonVariants({
                 variant: "secondary",
                 size: "sm",
@@ -115,6 +117,7 @@ export default async function DemoPage() {
             </Link>
             <div className="flex items-center gap-2">
               <LocaleSwitcher size="sm" />
+              <ThemeToggle size="sm" />
             </div>
             <a
               href={whatsappDemoUrl}
@@ -123,7 +126,7 @@ export default async function DemoPage() {
               className={buttonVariants({
                 variant: "primary",
                 size: "sm",
-                className: "whitespace-nowrap",
+                className: "hidden whitespace-nowrap sm:inline-flex",
               })}
             >
               {tDemo("page.scheduleDemo")}
@@ -136,7 +139,7 @@ export default async function DemoPage() {
         <div className="mx-auto max-w-[1240px] px-5 pt-7 sm:px-8 lg:px-10">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <span className="font-sans text-[12px] font-bold uppercase tracking-[0.08em] text-brand-blue">
+              <span className="font-sans text-[12px] font-bold uppercase tracking-[0.08em] text-accent-blue">
                 {tDemo("page.eyebrow")}
               </span>
               <h1 className="mt-1 font-display text-[26px] font-extrabold leading-tight tracking-[-0.02em] text-midnight-ink sm:text-[32px]">

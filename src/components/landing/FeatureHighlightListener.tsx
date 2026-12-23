@@ -4,8 +4,9 @@ import { useEffect } from "react";
 
 const HIGHLIGHT_CLASSES = [
   "ring-2",
-  "ring-[#0065CA]",
+  "ring-accent-blue",
   "ring-offset-2",
+  "ring-offset-surface-canvas",
   "shadow-elevated",
   "-translate-y-0.5",
   "bg-ice-surface/50",

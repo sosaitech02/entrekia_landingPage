@@ -518,15 +518,17 @@ export function InteractiveDemo({
     <section
       id={standalone ? undefined : "demo"}
       className={cn(
-        "w-full border-b border-outline bg-surface-subtle",
-        standalone ? "py-8 lg:py-10" : "scroll-mt-20 py-16 lg:py-20"
+        "w-full",
+        standalone
+          ? "bg-surface-canvas py-8 lg:py-10"
+          : "scroll-mt-20 border-b border-outline bg-surface-subtle py-16 lg:py-20"
       )}
     >
       <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-10">
         {!standalone && (
           <>
             <header className="mb-8 flex flex-col items-center gap-3.5 text-center">
-              <span className="font-sans text-[12px] font-bold uppercase tracking-[0.08em] text-brand-blue">
+              <span className="font-sans text-[12px] font-bold uppercase tracking-[0.08em] text-accent-blue">
                 {t("section.eyebrow")}
               </span>
               <h2 className="font-display text-[28px] font-extrabold leading-[1.15] tracking-[-0.02em] text-midnight-ink text-balance lg:text-[36px]">
@@ -554,7 +556,7 @@ export function InteractiveDemo({
                 aria-selected={isActive}
                 onClick={() => setActiveTab(tabId)}
                 className={cn(
-                  "rounded-lg border px-4 py-2.5 font-sans text-[13px] font-semibold transition-colors duration-150 ease-out cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2",
+                  "rounded-lg border px-4 py-2.5 font-sans text-[13px] font-semibold transition-colors duration-150 ease-out cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue focus-visible:ring-offset-2 focus-visible:ring-offset-surface-canvas",
                   isActive
                     ? "border-brand-blue bg-brand-blue text-white"
                     : "border-outline bg-surface text-slate-muted hover:border-outline-strong hover:text-midnight-ink"
@@ -567,9 +569,9 @@ export function InteractiveDemo({
         </div>
 
         {/* Ventana de Aplicación ENTREKIA */}
-        <div className="grid grid-cols-1 overflow-hidden rounded-2xl border border-outline bg-surface shadow-[0_20px_50px_-14px_rgba(17,26,43,0.1)] lg:grid-cols-[235px_1fr]">
+        <div className="grid grid-cols-1 overflow-hidden rounded-2xl border border-outline bg-surface shadow-elevated lg:grid-cols-[235px_1fr]">
           {/* Sidebar Oscuro (#08294B) */}
-          <aside className="flex flex-col justify-between gap-6 bg-brand-navy p-5 text-white">
+          <aside className="flex flex-col justify-between gap-6 bg-brand-navy p-5 text-white dark:border-b dark:border-white/10 lg:dark:border-b-0 lg:dark:border-r">
             <div>
               <div className="mb-4 border-b border-white/15 pb-5">
                 <EntrekiaLogo variant="dark" size="sm" showWordmark />
@@ -599,7 +601,7 @@ export function InteractiveDemo({
                           "flex w-full items-center justify-between rounded-lg px-3 py-2 text-left font-sans text-[13px] font-semibold transition-colors cursor-pointer",
                           isActive
                             ? "bg-white/15 text-white"
-                            : "text-dark-slate-text hover:bg-white/5 hover:text-white"
+                            : "text-[#CBD5E1] hover:bg-white/5 hover:text-white"
                         )}
                       >
                         <span>{t(`tabs.${tabId}.sidebarLabel`)}</span>
@@ -621,11 +623,12 @@ export function InteractiveDemo({
             </div>
 
             <div className="space-y-2 border-t border-white/15 pt-4">
-              <p className="font-mono text-[12px] text-dark-slate-text">
+              <p className="font-mono text-[12px] text-[#CBD5E1]">
                 {t("section.corridorLabel")}
               </p>
               <Link
                 href="/track/ETK-4082"
+                prefetch={false}
                 className="inline-flex items-center gap-1.5 font-sans text-[12px] font-medium text-brand-cyan hover:underline"
               >
                 {t("section.publicPortalLink")}
@@ -661,6 +664,7 @@ export function InteractiveDemo({
               ) : (
                 <Link
                   href="/dashboard"
+                  prefetch={false}
                   className={buttonVariants({
                     variant: "secondary",
                     size: "sm",
@@ -697,7 +701,7 @@ export function InteractiveDemo({
                       value={formCustomer}
                       onChange={(e) => setFormCustomer(e.target.value)}
                       placeholder={t("receptionForm.customerPlaceholder")}
-                      className="h-9 w-full rounded-lg border border-outline bg-surface px-3 font-sans text-[13px] text-midnight-ink focus:border-brand-blue focus:outline-none focus:ring-2 focus:ring-brand-blue/20"
+                      className="h-9 w-full rounded-lg border border-outline-strong bg-surface-subtle px-3 font-sans text-[13px] text-midnight-ink placeholder:text-slate-subtle focus:border-accent-blue focus:outline-none focus:ring-2 focus:ring-accent-blue/25"
                     />
                   </div>
                   <div className="lg:col-span-2">
@@ -713,7 +717,7 @@ export function InteractiveDemo({
                       value={formLocker}
                       onChange={(e) => setFormLocker(e.target.value)}
                       placeholder={t("receptionForm.lockerPlaceholder")}
-                      className="h-9 w-full rounded-lg border border-outline bg-surface px-3 font-mono text-[13px] text-midnight-ink focus:border-brand-blue focus:outline-none focus:ring-2 focus:ring-brand-blue/20"
+                      className="h-9 w-full rounded-lg border border-outline-strong bg-surface-subtle px-3 font-mono text-[13px] text-midnight-ink placeholder:text-slate-subtle focus:border-accent-blue focus:outline-none focus:ring-2 focus:ring-accent-blue/25"
                     />
                   </div>
                   <div className="lg:col-span-2">
@@ -730,7 +734,7 @@ export function InteractiveDemo({
                       min="0.5"
                       value={formWeight}
                       onChange={(e) => setFormWeight(e.target.value)}
-                      className="h-9 w-full rounded-lg border border-outline bg-surface px-3 font-mono text-[13px] text-midnight-ink tabular-nums focus:border-brand-blue focus:outline-none focus:ring-2 focus:ring-brand-blue/20"
+                      className="h-9 w-full rounded-lg border border-outline-strong bg-surface-subtle px-3 font-mono text-[13px] text-midnight-ink tabular-nums placeholder:text-slate-subtle focus:border-accent-blue focus:outline-none focus:ring-2 focus:ring-accent-blue/25"
                     />
                   </div>
                   <div className="lg:col-span-4">
@@ -746,7 +750,7 @@ export function InteractiveDemo({
                       onChange={(e) =>
                         setFormModality(e.target.value as ServiceModality)
                       }
-                      className="h-9 w-full rounded-lg border border-outline bg-surface px-2.5 font-sans text-[13px] text-midnight-ink focus:border-brand-blue focus:outline-none focus:ring-2 focus:ring-brand-blue/20"
+                      className="h-9 w-full rounded-lg border border-outline-strong bg-surface-subtle px-2.5 font-sans text-[13px] text-midnight-ink focus:border-accent-blue focus:outline-none focus:ring-2 focus:ring-accent-blue/25"
                     >
                       <option value="air">
                         {t("receptionForm.modalityAirOption")}
@@ -841,7 +845,8 @@ export function InteractiveDemo({
                           <td className="py-3">
                             <Link
                               href={`/track/${pkg.trackingCode}`}
-                              className="font-sans text-[12.5px] font-semibold text-brand-blue hover:underline"
+                              prefetch={false}
+                              className="font-sans text-[12.5px] font-semibold text-accent-blue hover:underline"
                             >
                               {t("receptionTable.viewPortalLink")}
                             </Link>
@@ -876,7 +881,7 @@ export function InteractiveDemo({
                       <p className="font-sans text-[11.5px] font-semibold uppercase tracking-[0.06em] text-slate-subtle">
                         {t("manifestTab.selectedLabel")}
                       </p>
-                      <p className="font-mono text-[15px] font-semibold text-brand-blue tabular-nums">
+                      <p className="font-mono text-[15px] font-semibold text-accent-blue tabular-nums">
                         {t("manifestTab.selectedSummary", {
                           count: selectedManifestPackages.length,
                           weight: formatWeightLbs(
@@ -991,7 +996,7 @@ export function InteractiveDemo({
                                     manifest: manifest.code,
                                   }
                                 )}
-                                className="h-4 w-4 rounded border-outline-strong text-brand-blue focus:ring-brand-blue"
+                                className="h-4 w-4 rounded border-outline-strong bg-surface-subtle accent-brand-blue focus:ring-accent-blue"
                               />
                             </td>
                             <td className="py-3 pr-4 font-mono text-[13px] font-semibold text-midnight-ink">
@@ -1031,21 +1036,28 @@ export function InteractiveDemo({
                       aria-label={t("manifestTab.printModal.ariaLabel", {
                         code: closedSnapshot.code,
                       })}
-                      className="fixed inset-0 z-50 flex items-center justify-center bg-midnight-ink/60 p-4 backdrop-blur-xs"
+                      className="fixed inset-0 z-50 flex items-center justify-center bg-[#111A2B]/60 p-4 backdrop-blur-xs dark:bg-[#020B17]/75"
                     >
                       <div
                         data-printable-manifest=""
-                        className="w-full max-w-2xl rounded-2xl border border-outline bg-surface p-6 shadow-2xl"
+                        className="w-full max-w-2xl rounded-2xl border border-outline bg-surface p-6 text-midnight-ink shadow-elevated"
                       >
                         <div className="flex items-start justify-between gap-4 border-b border-outline pb-4">
                           <div className="space-y-2">
                             <EntrekiaLogo
+                              variant="auto"
+                              size="sm"
+                              showWordmark
+                              className="print:hidden"
+                            />
+                            <EntrekiaLogo
                               variant="light"
                               size="sm"
                               showWordmark
+                              className="hidden print:inline-flex"
                             />
                             <div>
-                              <span className="font-mono text-[11px] font-semibold uppercase text-brand-blue">
+                              <span className="font-mono text-[11px] font-semibold uppercase text-accent-blue">
                                 {t("manifestTab.printModal.eyebrow")}
                               </span>
                               <h4 className="mt-0.5 font-display text-[22px] font-extrabold text-midnight-ink">
@@ -1190,7 +1202,7 @@ export function InteractiveDemo({
                             className={cn(
                               "flex flex-wrap items-center justify-between gap-3 rounded-xl border p-3.5 transition-colors",
                               isSelected
-                                ? "border-brand-blue bg-ice-surface/50"
+                                ? "border-accent-blue bg-ice-surface/50"
                                 : "border-outline bg-surface"
                             )}
                           >
@@ -1242,7 +1254,7 @@ export function InteractiveDemo({
                     <div className="flex flex-wrap items-center justify-between gap-2 border-b border-outline pb-3">
                       <div className="flex items-center gap-2">
                         <PackageIcon
-                          className="h-4 w-4 text-brand-blue"
+                          className="h-4 w-4 text-accent-blue"
                           aria-hidden="true"
                         />
                         <span className="font-display text-[14px] font-bold text-midnight-ink">
@@ -1270,7 +1282,8 @@ export function InteractiveDemo({
                     <div className="mt-3">
                       <Link
                         href={`/track/${activeWaPackage.trackingCode}`}
-                        className="inline-flex items-center gap-1 font-sans text-[13px] font-semibold text-brand-blue hover:underline"
+                        prefetch={false}
+                        className="inline-flex items-center gap-1 font-sans text-[13px] font-semibold text-accent-blue hover:underline"
                       >
                         {t("whatsappTab.openPublicTrack", {
                           code: activeWaPackage.trackingCode,
@@ -1281,7 +1294,7 @@ export function InteractiveDemo({
                 </div>
 
                 {/* Columna Derecha: Mockup WhatsApp en vivo */}
-                <div className="flex flex-col overflow-hidden rounded-2xl border border-outline bg-[#0B141A] text-white shadow-card">
+                <div className="flex flex-col overflow-hidden rounded-2xl border border-outline bg-[#0B141A] text-white shadow-card dark:border-white/12">
                   <div className="flex items-center gap-2.5 border-b border-white/10 bg-brand-navy px-4 py-3">
                     <span className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-orange font-display text-[12px] font-extrabold text-white">
                       EK
@@ -1290,7 +1303,7 @@ export function InteractiveDemo({
                       <p className="font-display text-[13.5px] font-bold leading-tight">
                         {t("whatsappTab.mockupTitle")}
                       </p>
-                      <p className="font-sans text-[11px] text-mint-border">
+                      <p className="font-sans text-[11px] text-[#A7F3D0]">
                         {t("whatsappTab.mockupSubtitle")}
                       </p>
                     </div>
@@ -1356,7 +1369,7 @@ export function InteractiveDemo({
                       id="inc-pkg"
                       value={incPkgCode}
                       onChange={(e) => setIncPkgCode(e.target.value)}
-                      className="h-9 w-full rounded-lg border border-outline bg-surface px-2.5 font-mono text-[13px] text-midnight-ink"
+                      className="h-9 w-full rounded-lg border border-outline-strong bg-surface-subtle px-2.5 font-mono text-[13px] text-midnight-ink focus:border-accent-blue focus:outline-none focus:ring-2 focus:ring-accent-blue/25"
                     >
                       {packages.map((p) => (
                         <option key={p.id} value={p.trackingCode}>
@@ -1378,7 +1391,7 @@ export function InteractiveDemo({
                       onChange={(e) =>
                         setIncType(e.target.value as IncidentReasonKey)
                       }
-                      className="h-9 w-full rounded-lg border border-outline bg-surface px-2.5 font-sans text-[13px] text-midnight-ink"
+                      className="h-9 w-full rounded-lg border border-outline-strong bg-surface-subtle px-2.5 font-sans text-[13px] text-midnight-ink focus:border-accent-blue focus:outline-none focus:ring-2 focus:ring-accent-blue/25"
                     >
                       <option value="wrong_address">
                         {t("incidentsTab.reasonWrongAddress")}
@@ -1404,7 +1417,7 @@ export function InteractiveDemo({
                       value={incNote}
                       onChange={(e) => setIncNote(e.target.value)}
                       placeholder={t("incidentsTab.notePlaceholder")}
-                      className="h-9 w-full rounded-lg border border-outline bg-surface px-3 font-sans text-[13px] text-midnight-ink"
+                      className="h-9 w-full rounded-lg border border-outline-strong bg-surface-subtle px-3 font-sans text-[13px] text-midnight-ink placeholder:text-slate-subtle focus:border-accent-blue focus:outline-none focus:ring-2 focus:ring-accent-blue/25"
                     />
                   </div>
                   <div className="flex items-end">

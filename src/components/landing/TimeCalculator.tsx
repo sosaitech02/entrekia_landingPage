@@ -2,6 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { useLocale, useTranslations } from "next-intl";
+import { ChevronDown } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { buttonVariants } from "@/components/ui/Button";
 import type { AppLocale } from "@/i18n/routing";
@@ -15,21 +16,34 @@ interface CalculatorState {
   profile: OperationalProfile;
 }
 
-const MIN_PACKAGES = 100;
+const MIN_PACKAGES = 50;
 const MAX_PACKAGES = 3000;
+const STEP_PACKAGES = 50;
+const DEFAULT_PACKAGES = 600;
+const MANUAL_HOURS_PER_PKG = 0.12;
+const ENTREKIA_HOURS_PER_PKG = 0.027;
+const MULTI_MULTIPLIER = 1.25;
 const CALCULATOR_STORAGE_KEY = "entrekia:calculator-state";
 
 const DEFAULT_CALCULATOR_STATE: CalculatorState = {
-  packages: 600,
+  packages: DEFAULT_PACKAGES,
   profile: "single",
 };
 
 const listeners = new Set<() => void>();
 let cachedClientState: CalculatorState | null = null;
 
+function roundHours(value: number): number {
+  if (value >= 10) return Math.round(value);
+  return Math.max(0.1, Math.round(value * 10) / 10);
+}
+
 function clampPackages(val: number): number {
   if (!Number.isFinite(val)) return DEFAULT_CALCULATOR_STATE.packages;
-  return Math.min(MAX_PACKAGES, Math.max(MIN_PACKAGES, Math.round(val / 50) * 50));
+  return Math.min(
+    MAX_PACKAGES,
+    Math.max(MIN_PACKAGES, Math.round(val / STEP_PACKAGES) * STEP_PACKAGES)
+  );
 }
 
 function readStoredCalculatorState(): CalculatorState {
@@ -95,16 +109,28 @@ export function TimeCalculator() {
     writeCalculatorState({ packages, profile: nextProfile });
   }
 
-  const factor = profile === "single" ? 1.0 : 1.25;
-  const manualHours = Math.round(packages * 0.12 * factor);
-  const entrekiaHours = Math.round(packages * 0.027 * factor);
-  const savedHours = Math.max(1, manualHours - entrekiaHours);
-  const savedPercent = Math.round((savedHours / Math.max(1, manualHours)) * 100);
+  const multiplier = profile === "single" ? 1.0 : MULTI_MULTIPLIER;
+  const manualRaw = packages * MANUAL_HOURS_PER_PKG * multiplier;
+  const entrekiaRaw = packages * ENTREKIA_HOURS_PER_PKG * multiplier;
+  const savedRaw = manualRaw - entrekiaRaw;
 
-  const manualWeekly = Math.max(1, Math.round(manualHours / 4));
-  const entrekiaWeekly = Math.max(1, Math.round(entrekiaHours / 4));
+  const manualHours = roundHours(manualRaw);
+  const entrekiaHours = roundHours(entrekiaRaw);
+  const savedHours = roundHours(Math.max(0.1, manualHours - entrekiaHours));
+  const reductionPct = Math.round((savedRaw / manualRaw) * 100);
 
-  const pct = ((packages - MIN_PACKAGES) / (MAX_PACKAGES - MIN_PACKAGES)) * 100;
+  const manualWeekly = roundHours(manualRaw / 4);
+  const entrekiaWeekly = roundHours(entrekiaRaw / 4);
+  const weeklySaved = roundHours(savedRaw / 4);
+  const dailySaved = roundHours(savedRaw / 22);
+
+  const manualMinutesPerPkg =
+    Math.round(MANUAL_HOURS_PER_PKG * multiplier * 60 * 10) / 10;
+  const entrekiaMinutesPerPkg =
+    Math.round(ENTREKIA_HOURS_PER_PKG * multiplier * 60 * 10) / 10;
+
+  const fillPct =
+    ((packages - MIN_PACKAGES) / (MAX_PACKAGES - MIN_PACKAGES)) * 100;
   const formattedPackages =
     packages >= MAX_PACKAGES
       ? `${formatNumber(MAX_PACKAGES, locale)}+`
@@ -112,13 +138,15 @@ export function TimeCalculator() {
   const formattedReadout = t("packagesReadout", {
     formatted: formattedPackages,
   });
-  const profileLabel =
-    profile === "single" ? t("profileSingle") : t("profileMulti");
+  const profilePhrase =
+    profile === "single"
+      ? t("profileWhatsappPhrase.single")
+      : t("profileWhatsappPhrase.multi");
 
   const whatsappHref = buildWhatsAppUrl(
-    t("whatsappTemplate", {
+    t("whatsappMessage", {
       packages: formattedPackages,
-      profileLabel,
+      profilePhrase,
       savedHours: formatNumber(savedHours, locale),
     })
   );
@@ -126,7 +154,7 @@ export function TimeCalculator() {
   return (
     <section
       id="calculadora"
-      className="w-full scroll-mt-20 bg-surface py-16 lg:py-20"
+      className="w-full scroll-mt-20 bg-surface-subtle py-16 lg:py-20"
     >
       <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-16">
         {/* Encabezado Centrado */}
@@ -140,7 +168,7 @@ export function TimeCalculator() {
         </header>
 
         {/* Contenedor Central de la Calculadora */}
-        <div className="mx-auto flex w-full max-w-[760px] flex-col gap-7 rounded-2xl border border-outline bg-surface p-6 shadow-[0_18px_48px_-16px_rgba(17,26,43,0.08)] sm:p-9">
+        <div className="mx-auto flex w-full max-w-[760px] flex-col gap-7 rounded-2xl border border-outline bg-surface p-6 shadow-elevated sm:p-9">
           {/* 1. Control Deslizante */}
           <div className="flex flex-col gap-3.5">
             <label
@@ -156,7 +184,7 @@ export function TimeCalculator() {
                 type="range"
                 min={MIN_PACKAGES}
                 max={MAX_PACKAGES}
-                step={50}
+                step={STEP_PACKAGES}
                 value={packages}
                 onChange={(e) => setPackages(Number(e.target.value))}
                 aria-label={t("sliderAriaLabel")}
@@ -166,7 +194,7 @@ export function TimeCalculator() {
                 aria-valuetext={formattedReadout}
                 className="entrekia-slider"
                 style={{
-                  background: `linear-gradient(to right, #0065CA 0%, #0065CA ${pct.toFixed(2)}%, #E2E8F0 ${pct.toFixed(2)}%, #E2E8F0 100%)`,
+                  background: `linear-gradient(to right, var(--entrekia-accent-blue) 0%, var(--entrekia-accent-blue) ${fillPct.toFixed(2)}%, var(--entrekia-outline-strong) ${fillPct.toFixed(2)}%, var(--entrekia-outline-strong) 100%)`,
                 }}
               />
             </div>
@@ -187,42 +215,49 @@ export function TimeCalculator() {
           </div>
 
           {/* 2. Selector de Perfil Operativo */}
-          <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-            <span className="font-sans text-[14px] font-medium text-slate-muted">
-              {t("profileLabel")}
-            </span>
-            <div
-              role="group"
-              aria-label={t("profileAriaLabel")}
-              className="flex flex-wrap items-center gap-2.5"
-            >
-              <button
-                type="button"
-                aria-pressed={profile === "single"}
-                onClick={() => setProfile("single")}
-                className={cn(
-                  "rounded-full px-4 py-2 font-sans text-[13px] font-semibold transition-colors duration-150 ease-out cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2",
-                  profile === "single"
-                    ? "bg-brand-blue text-white"
-                    : "border border-outline bg-surface text-slate-muted hover:border-outline-strong"
-                )}
+          <div>
+            <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+              <span className="font-sans text-[14px] font-medium text-slate-muted">
+                {t("profileLabel")}
+              </span>
+              <div
+                role="group"
+                aria-label={t("profileAriaLabel")}
+                className="flex flex-wrap items-center gap-2.5"
               >
-                {t("profileSingle")}
-              </button>
-              <button
-                type="button"
-                aria-pressed={profile === "multi"}
-                onClick={() => setProfile("multi")}
-                className={cn(
-                  "rounded-full px-4 py-2 font-sans text-[13px] font-semibold transition-colors duration-150 ease-out cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2",
-                  profile === "multi"
-                    ? "bg-brand-blue text-white"
-                    : "border border-outline bg-surface text-slate-muted hover:border-outline-strong"
-                )}
-              >
-                {t("profileMulti")}
-              </button>
+                <button
+                  type="button"
+                  aria-pressed={profile === "single"}
+                  onClick={() => setProfile("single")}
+                  className={cn(
+                    "rounded-full px-4 py-2 font-sans text-[13px] font-semibold transition-colors duration-150 ease-out cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue focus-visible:ring-offset-2 focus-visible:ring-offset-surface",
+                    profile === "single"
+                      ? "bg-brand-blue text-white"
+                      : "border border-outline bg-surface text-slate-muted hover:border-outline-strong"
+                  )}
+                >
+                  {t("profileSingle")}
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={profile === "multi"}
+                  onClick={() => setProfile("multi")}
+                  className={cn(
+                    "rounded-full px-4 py-2 font-sans text-[13px] font-semibold transition-colors duration-150 ease-out cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue focus-visible:ring-offset-2 focus-visible:ring-offset-surface",
+                    profile === "multi"
+                      ? "bg-brand-blue text-white"
+                      : "border border-outline bg-surface text-slate-muted hover:border-outline-strong"
+                  )}
+                >
+                  {t("profileMulti")}
+                </button>
+              </div>
             </div>
+            <p className="mt-2 font-sans text-xs leading-relaxed text-slate-muted">
+              {profile === "single"
+                ? t("profileHelp.single")
+                : t("profileHelp.multi")}
+            </p>
           </div>
 
           {/* 3. Dos Tarjetas Comparativas Lado a Lado */}
@@ -230,9 +265,16 @@ export function TimeCalculator() {
             {/* Tarjeta Izquierda: Operación Manual */}
             <article className="flex h-full flex-col justify-between gap-3 rounded-xl border border-outline bg-surface p-5">
               <div>
-                <h3 className="mb-1 font-display text-[16px] font-bold text-midnight-ink">
-                  {t("manual.title")}
-                </h3>
+                <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="font-display text-[16px] font-bold text-midnight-ink">
+                    {t("manual.title")}
+                  </h3>
+                  <span className="inline-flex shrink-0 items-center rounded-full border border-[#FECACA] bg-[#FEF2F2] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#B91C1C] tabular-nums dark:border-[#7F2D3F] dark:bg-[#3B1821] dark:text-[#FCA5A5]">
+                    {t("minutesPerPkgPill", {
+                      minutes: formatNumber(manualMinutesPerPkg, locale),
+                    })}
+                  </span>
+                </div>
                 <p className="font-sans text-[13.5px] leading-[1.5] text-slate-subtle">
                   {t("manual.subtitle")}
                 </p>
@@ -257,18 +299,25 @@ export function TimeCalculator() {
             </article>
 
             {/* Tarjeta Derecha: Con ENTREKIA */}
-            <article className="flex h-full flex-col justify-between gap-3 rounded-xl border-[1.5px] border-brand-blue bg-surface p-5">
+            <article className="flex h-full flex-col justify-between gap-3 rounded-xl border-[1.5px] border-accent-blue bg-surface p-5">
               <div>
-                <h3 className="mb-1 font-display text-[16px] font-bold text-midnight-ink">
-                  {t("entrekia.title")}
-                </h3>
+                <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="font-display text-[16px] font-bold text-midnight-ink">
+                    {t("entrekia.title")}
+                  </h3>
+                  <span className="inline-flex shrink-0 items-center rounded-full border border-accent-blue/30 bg-ice-surface px-2.5 py-0.5 font-mono text-[11px] font-semibold text-accent-blue tabular-nums">
+                    {t("minutesPerPkgPill", {
+                      minutes: formatNumber(entrekiaMinutesPerPkg, locale),
+                    })}
+                  </span>
+                </div>
                 <p className="font-sans text-[13.5px] leading-[1.5] text-slate-subtle">
                   {t("entrekia.subtitle")}
                 </p>
               </div>
               <div className="pt-1">
                 <div className="flex items-baseline gap-1.5">
-                  <span className="font-mono text-[32px] font-semibold leading-[1.1] tracking-[-0.02em] text-brand-blue tabular-nums">
+                  <span className="font-mono text-[32px] font-semibold leading-[1.1] tracking-[-0.02em] text-accent-blue tabular-nums">
                     {t("entrekia.hoursUnit", {
                       hours: formatNumber(entrekiaHours, locale),
                     })}
@@ -295,10 +344,31 @@ export function TimeCalculator() {
             <p className="font-sans text-[15px] font-semibold text-emerald-ink tabular-nums">
               {t("savingsBanner", {
                 savedHours: formatNumber(savedHours, locale),
-                savedPercent,
+                savedPercent: reductionPct,
+              })}
+            </p>
+            <p className="mt-1 font-sans text-[13px] font-medium text-emerald-ink/90 tabular-nums">
+              {t("dailyEquivalence", {
+                weeklyHours: formatNumber(weeklySaved, locale),
+                dailyHours: formatNumber(dailySaved, locale),
               })}
             </p>
           </div>
+
+          {/* 4.5. Transparencia de Fórmula (sin JS extra) */}
+          <details className="group rounded-xl border border-outline bg-surface-subtle px-4 py-3">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-2 font-sans text-[13px] font-semibold text-accent-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue focus-visible:ring-offset-2 focus-visible:ring-offset-surface-subtle [&::-webkit-details-marker]:hidden">
+              <span>{t("formula.summary")}</span>
+              <ChevronDown
+                className="h-4 w-4 shrink-0 transition-transform duration-150 group-open:rotate-180"
+                aria-hidden="true"
+              />
+            </summary>
+            <div className="mt-2.5 space-y-1.5 border-t border-outline pt-2.5 font-sans text-[12.5px] leading-[1.55] text-slate-muted">
+              <p>{t("formula.baseReference")}</p>
+              <p>{t("formula.multiBranchNote")}</p>
+            </div>
+          </details>
 
           {/* 5. CTA y Nota de Transparencia */}
           <div className="flex flex-col items-center gap-3 pt-1">
@@ -310,7 +380,7 @@ export function TimeCalculator() {
                 variant: "primary",
                 size: "lg",
                 className:
-                  "px-7 shadow-[0_10px_24px_-6px_rgba(243,106,19,0.38)]",
+                  "h-auto min-h-12 w-full max-w-full whitespace-normal px-5 py-3 text-center leading-snug sm:w-auto sm:whitespace-nowrap sm:px-7 shadow-[0_10px_24px_-6px_rgba(243,106,19,0.38)]",
               })}
             >
               {t("cta")}

@@ -13,7 +13,7 @@ export function FaqAccordion({ items }: FaqAccordionProps) {
   const [openId, setOpenId] = useState<string | null>(items[0]?.id ?? null);
 
   return (
-    <div className="divide-y divide-outline border-y border-outline">
+    <div className="divide-y divide-outline rounded-2xl border border-outline bg-surface px-5 shadow-card sm:px-7">
       {items.map((item) => {
         const isOpen = openId === item.id;
         const panelId = `faq-panel-${item.id}`;
@@ -28,7 +28,7 @@ export function FaqAccordion({ items }: FaqAccordionProps) {
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => setOpenId(isOpen ? null : item.id)}
-                className="flex w-full items-center justify-between gap-4 rounded-lg text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2"
+                className="flex w-full items-center justify-between gap-4 rounded-lg text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
               >
                 <span className="font-display text-[16px] font-bold leading-[1.35] tracking-[-0.01em] text-midnight-ink">
                   {item.question}
@@ -38,7 +38,7 @@ export function FaqAccordion({ items }: FaqAccordionProps) {
                   className={cn(
                     "h-5 w-5 shrink-0 transition-transform duration-200 ease-out",
                     isOpen
-                      ? "rotate-45 text-brand-blue"
+                      ? "rotate-45 text-accent-blue"
                       : "rotate-0 text-slate-muted"
                   )}
                 />

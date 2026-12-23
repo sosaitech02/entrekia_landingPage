@@ -83,7 +83,7 @@ export async function FeatureGridSection() {
   return (
     <section
       id="funcionalidades"
-      className="w-full scroll-mt-20 bg-surface py-16 lg:py-20"
+      className="w-full scroll-mt-20 bg-surface-canvas py-16 lg:py-20"
     >
       <FeatureHighlightListener />
       <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-16">
@@ -104,7 +104,7 @@ export async function FeatureGridSection() {
                 className={cn(
                   "flex h-full flex-col gap-4 rounded-xl bg-surface p-6 transition-all duration-300 ease-out",
                   feature.featured
-                    ? "border border-outline-strong shadow-card"
+                    ? "border border-accent-blue/40 shadow-elevated"
                     : "border border-outline hover:border-outline-strong hover:shadow-card"
                 )}
               >
@@ -115,7 +115,7 @@ export async function FeatureGridSection() {
                       "flex h-10 w-10 shrink-0 items-center justify-center rounded-lg",
                       feature.featured
                         ? "bg-brand-blue-hover text-white"
-                        : "bg-ice-surface text-brand-blue"
+                        : "bg-ice-surface text-accent-blue"
                     )}
                   >
                     <Icon className="h-5 w-5 stroke-[1.75]" />
