@@ -123,7 +123,7 @@ async function TrackingDetails({
           {validCode ? (
             <>
               {t("notFound.titleCodePrefix")}{" "}
-              <span className="font-mono text-brand-blue">{validCode}</span>
+              <span className="font-mono text-accent-blue">{validCode}</span>
             </>
           ) : (
             t("notFound.titleInvalid")
@@ -138,7 +138,8 @@ async function TrackingDetails({
             <Link
               key={sample.id}
               href={`/track/${sample.trackingCode}`}
-              className="rounded-lg border border-outline bg-surface-subtle px-3.5 py-2 font-mono text-[13px] font-semibold text-brand-blue transition-colors hover:border-brand-blue hover:bg-ice-surface"
+              prefetch={false}
+              className="rounded-lg border border-outline bg-surface-subtle px-3.5 py-2 font-mono text-[13px] font-semibold text-accent-blue transition-colors hover:border-accent-blue hover:bg-ice-surface"
             >
               {sample.trackingCode}
             </Link>
@@ -161,7 +162,7 @@ async function TrackingDetails({
       {/* Encabezado y barra de búsqueda */}
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <span className="font-sans text-[12px] font-bold uppercase tracking-[0.08em] text-brand-blue">
+          <span className="font-sans text-[12px] font-bold uppercase tracking-[0.08em] text-accent-blue">
             {t("hero.eyebrow")}
           </span>
           <h1 className="mt-1 font-display text-[26px] font-extrabold tracking-[-0.02em] text-midnight-ink sm:text-[32px]">
@@ -218,7 +219,7 @@ async function TrackingDetails({
         <div className="mt-5 grid grid-cols-2 gap-4 md:grid-cols-4">
           <div className="rounded-xl bg-surface-subtle p-3.5">
             <span className="flex items-center gap-1.5 font-sans text-[11.5px] font-semibold text-slate-subtle">
-              <Scale className="h-3.5 w-3.5 text-brand-blue" aria-hidden="true" />
+              <Scale className="h-3.5 w-3.5 text-accent-blue" aria-hidden="true" />
               {t("summary.billableWeight")}
             </span>
             <p className="mt-1 font-mono text-[15px] font-semibold text-midnight-ink tabular-nums">
@@ -229,9 +230,9 @@ async function TrackingDetails({
           <div className="rounded-xl bg-surface-subtle p-3.5">
             <span className="flex items-center gap-1.5 font-sans text-[11.5px] font-semibold text-slate-subtle">
               {pkg.modality === "air" ? (
-                <Plane className="h-3.5 w-3.5 text-brand-blue" aria-hidden="true" />
+                <Plane className="h-3.5 w-3.5 text-accent-blue" aria-hidden="true" />
               ) : (
-                <Ship className="h-3.5 w-3.5 text-brand-blue" aria-hidden="true" />
+                <Ship className="h-3.5 w-3.5 text-accent-blue" aria-hidden="true" />
               )}
               {t("summary.modalityBatch")}
             </span>
@@ -245,7 +246,7 @@ async function TrackingDetails({
 
           <div className="rounded-xl bg-surface-subtle p-3.5">
             <span className="flex items-center gap-1.5 font-sans text-[11.5px] font-semibold text-slate-subtle">
-              <MapPin className="h-3.5 w-3.5 text-brand-blue" aria-hidden="true" />
+              <MapPin className="h-3.5 w-3.5 text-accent-blue" aria-hidden="true" />
               {t("summary.origin")}
             </span>
             <p className="mt-1 font-sans text-[13.5px] font-semibold text-midnight-ink">
@@ -270,7 +271,7 @@ async function TrackingDetails({
 
       {/* Aviso de Incidencia si aplica */}
       {incident && (
-        <section className="rounded-2xl border border-coral-danger/35 bg-coral-danger/5 p-5">
+        <section className="rounded-2xl border border-coral-danger/40 bg-coral-danger/10 p-5 dark:border-[#7F2D3F] dark:bg-[#3B1821]/60">
           <div className="flex items-start gap-3">
             <AlertTriangle
               className="mt-0.5 h-5 w-5 shrink-0 text-coral-danger"
@@ -300,7 +301,7 @@ async function TrackingDetails({
           <h2 className="font-display text-[18px] font-bold text-midnight-ink">
             {t("timeline.heading", { count: pkg.events.length })}
           </h2>
-          <ol className="mt-5 space-y-5 border-l-2 border-outline pl-5">
+          <ol className="mt-5 space-y-5 border-l-2 border-outline-strong pl-5">
             {orderedEvents.map((evt, index) => {
               const isLatest = index === 0;
               return (
@@ -309,8 +310,8 @@ async function TrackingDetails({
                     aria-hidden="true"
                     className={
                       isLatest
-                        ? "absolute -left-[27px] top-1 h-3.5 w-3.5 rounded-full border-2 border-white bg-brand-orange ring-4 ring-brand-orange/20"
-                        : "absolute -left-[25px] top-1.5 h-2.5 w-2.5 rounded-full bg-brand-blue"
+                        ? "absolute -left-[27px] top-1 h-3.5 w-3.5 rounded-full border-2 border-surface bg-brand-orange ring-4 ring-brand-orange/25"
+                        : "absolute -left-[25px] top-1.5 h-2.5 w-2.5 rounded-full bg-accent-blue"
                     }
                   />
                   <div className="flex flex-wrap items-center justify-between gap-2">
@@ -376,10 +377,11 @@ async function TrackingDetails({
                 <Link
                   key={sample.id}
                   href={`/track/${sample.trackingCode}`}
+                  prefetch={false}
                   className={
                     sample.trackingCode === pkg.trackingCode
                       ? "rounded-lg border border-brand-blue bg-brand-blue px-3 py-1.5 font-mono text-[12px] font-semibold text-white"
-                      : "rounded-lg border border-outline bg-surface-subtle px-3 py-1.5 font-mono text-[12px] font-semibold text-slate-muted hover:border-brand-blue hover:text-brand-blue"
+                      : "rounded-lg border border-outline bg-surface-subtle px-3 py-1.5 font-mono text-[12px] font-semibold text-slate-muted hover:border-accent-blue hover:text-accent-blue"
                   }
                 >
                   {sample.trackingCode}
@@ -412,7 +414,7 @@ export default async function TrackCodePage({
   const whatsappDemoUrl = buildWhatsAppUrl(tCommon("whatsapp.demoMessage"));
 
   return (
-    <div className="flex min-h-screen flex-col bg-surface-subtle text-midnight-ink">
+    <div className="flex min-h-screen flex-col bg-surface-canvas text-midnight-ink">
       <header className="sticky top-0 z-50 w-full border-b border-outline bg-surface-canvas/92 backdrop-blur-md">
         <div className="relative mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           <SmoothAnchorLink
@@ -423,13 +425,13 @@ export default async function TrackCodePage({
             <EntrekiaLogo variant="auto" size="md" showWordmark />
           </SmoothAnchorLink>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2 sm:gap-2.5">
             <Link
               href="/"
               className={buttonVariants({
                 variant: "ghost",
                 size: "sm",
-                className: "hidden sm:inline-flex",
+                className: "hidden md:inline-flex",
               })}
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
@@ -437,7 +439,11 @@ export default async function TrackCodePage({
             </Link>
             <Link
               href="/demo"
-              className={buttonVariants({ variant: "secondary", size: "sm" })}
+              className={buttonVariants({
+                variant: "secondary",
+                size: "sm",
+                className: "hidden sm:inline-flex",
+              })}
             >
               {t("header.tryDemo")}
             </Link>
@@ -452,7 +458,7 @@ export default async function TrackCodePage({
               className={buttonVariants({
                 variant: "primary",
                 size: "sm",
-                className: "whitespace-nowrap",
+                className: "hidden whitespace-nowrap sm:inline-flex",
               })}
             >
               {t("header.cta")}

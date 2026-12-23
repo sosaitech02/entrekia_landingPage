@@ -75,7 +75,7 @@ export default async function DemoPage() {
   const whatsappDemoUrl = buildWhatsAppUrl(tCommon("whatsapp.demoMessage"));
 
   return (
-    <div className="flex min-h-screen flex-col bg-surface-subtle text-midnight-ink">
+    <div className="flex min-h-screen flex-col bg-surface-canvas text-midnight-ink">
       <header className="sticky top-0 z-50 w-full border-b border-outline bg-surface-canvas/92 backdrop-blur-md">
         <div className="relative mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-4">
@@ -105,6 +105,7 @@ export default async function DemoPage() {
             </Link>
             <Link
               href="/track/ETK-4082"
+              prefetch={false}
               className={buttonVariants({
                 variant: "secondary",
                 size: "sm",
@@ -125,7 +126,7 @@ export default async function DemoPage() {
               className={buttonVariants({
                 variant: "primary",
                 size: "sm",
-                className: "whitespace-nowrap",
+                className: "hidden whitespace-nowrap sm:inline-flex",
               })}
             >
               {tDemo("page.scheduleDemo")}
@@ -138,7 +139,7 @@ export default async function DemoPage() {
         <div className="mx-auto max-w-[1240px] px-5 pt-7 sm:px-8 lg:px-10">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <span className="font-sans text-[12px] font-bold uppercase tracking-[0.08em] text-brand-blue">
+              <span className="font-sans text-[12px] font-bold uppercase tracking-[0.08em] text-accent-blue">
                 {tDemo("page.eyebrow")}
               </span>
               <h1 className="mt-1 font-display text-[26px] font-extrabold leading-tight tracking-[-0.02em] text-midnight-ink sm:text-[32px]">

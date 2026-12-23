@@ -8,13 +8,13 @@ export default async function NotFound() {
   const t = await getTranslations("NotFound");
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-surface-subtle px-5 py-16 text-center text-midnight-ink">
+    <div className="flex min-h-screen flex-col items-center justify-center bg-surface-canvas px-5 py-16 text-center text-midnight-ink">
       <div className="w-full max-w-lg rounded-2xl border border-outline bg-surface p-8 shadow-elevated sm:p-10">
         <div className="mb-6 flex justify-center">
-          <EntrekiaLogo variant="light" size="md" showWordmark />
+          <EntrekiaLogo variant="auto" size="md" showWordmark />
         </div>
 
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-ice-surface px-3 py-1 font-mono text-[12px] font-semibold text-brand-blue">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-ice-surface px-3 py-1 font-mono text-[12px] font-semibold text-accent-blue">
           <Compass className="h-3.5 w-3.5" aria-hidden="true" />
           {t("badge")}
         </span>

@@ -40,6 +40,7 @@ export async function Navbar({ showScrollProgress = false }: NavbarProps) {
           <div className="hidden items-center lg:flex lg:gap-2.5 xl:gap-5">
             <Link
               href="/track/ETK-4082"
+              prefetch={false}
               className="whitespace-nowrap rounded font-sans text-[13.5px] font-medium text-slate-muted transition-colors duration-150 ease-out hover:text-midnight-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue focus-visible:ring-offset-2 xl:text-[14px]"
             >
               {tNav("links.track")}

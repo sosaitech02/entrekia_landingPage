@@ -1117,6 +1117,7 @@ export function ScrollytellingCanvas() {
                       </p>
                       <Link
                         href={`/track/${featuredPkg.trackingCode}`}
+                        prefetch={false}
                         className="mt-2.5 flex w-full items-center justify-center gap-1 rounded-lg bg-brand-blue px-3 py-2 font-sans text-[11.5px] font-semibold text-white transition-colors hover:bg-brand-blue-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#53BDEB]"
                       >
                         {t("scene4.phone.bubble3Cta")}
@@ -1295,6 +1296,7 @@ export function ScrollytellingCanvas() {
                     />
                     <Link
                       href={`/track/${featuredPkg.trackingCode}`}
+                      prefetch={false}
                       className="font-sans text-[12px] font-semibold text-brand-cyan underline-offset-4 hover:underline"
                     >
                       {t("scene4.phone.bubble3Cta")}

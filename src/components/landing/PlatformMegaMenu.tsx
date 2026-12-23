@@ -239,6 +239,12 @@ export function PlatformMegaMenu({ isActive = false }: PlatformMegaMenuProps) {
                     <SmoothAnchorLink
                       key={item.id}
                       href={item.href}
+                      prefetch={
+                        item.href.startsWith("/track/") ||
+                        item.href === "/dashboard"
+                          ? false
+                          : undefined
+                      }
                       highlightFeature={item.highlightFeature}
                       onNavigate={closeImmediately}
                       className="group flex items-start gap-3 rounded-xl border border-transparent p-3 transition-colors duration-150 hover:border-outline hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue"

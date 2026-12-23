@@ -116,6 +116,12 @@ export function MobileNavMenu() {
                             <SmoothAnchorLink
                               key={item.id}
                               href={item.href}
+                              prefetch={
+                                item.href.startsWith("/track/") ||
+                                item.href === "/dashboard"
+                                  ? false
+                                  : undefined
+                              }
                               highlightFeature={item.highlightFeature}
                               onNavigate={closeMenu}
                               className="rounded-lg px-2.5 py-2 transition-colors hover:bg-surface"
@@ -175,6 +181,7 @@ export function MobileNavMenu() {
             </SmoothAnchorLink>
             <Link
               href="/track/ETK-4082"
+              prefetch={false}
               onClick={closeMenu}
               className="rounded-lg px-3 py-2.5 font-sans text-[15px] font-medium text-slate-muted transition-colors hover:bg-surface-subtle hover:text-midnight-ink"
             >

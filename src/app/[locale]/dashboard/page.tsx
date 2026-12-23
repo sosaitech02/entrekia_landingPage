@@ -72,7 +72,7 @@ export default async function DashboardPage() {
   const activeManifest = manifests[0];
 
   return (
-    <div className="flex min-h-screen flex-col bg-surface-subtle text-midnight-ink">
+    <div className="flex min-h-screen flex-col bg-surface-canvas text-midnight-ink">
       {/* Barra superior unificada */}
       <header className="sticky top-0 z-50 w-full border-b border-outline bg-surface-canvas/92 backdrop-blur-md">
         <div className="relative mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
@@ -84,7 +84,7 @@ export default async function DashboardPage() {
             >
               <EntrekiaLogo variant="auto" size="md" showWordmark />
             </SmoothAnchorLink>
-            <span className="hidden rounded-full bg-cream-surface px-3 py-1 font-mono text-[11px] font-semibold text-brand-orange sm:inline-flex">
+            <span className="hidden rounded-full bg-cream-surface px-3 py-1 font-mono text-[11px] font-semibold text-brand-orange dark:text-brand-amber sm:inline-flex">
               {t("headerBadge")}
             </span>
           </div>
@@ -110,7 +110,7 @@ export default async function DashboardPage() {
               className={buttonVariants({
                 variant: "primary",
                 size: "sm",
-                className: "whitespace-nowrap",
+                className: "hidden whitespace-nowrap sm:inline-flex",
               })}
             >
               {t("headerGoDemo")}
@@ -125,7 +125,7 @@ export default async function DashboardPage() {
       >
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <span className="font-sans text-[12px] font-bold uppercase tracking-[0.08em] text-brand-blue">
+            <span className="font-sans text-[12px] font-bold uppercase tracking-[0.08em] text-accent-blue">
               {t("eyebrow")}
             </span>
             <h1 className="mt-1 font-display text-[28px] font-extrabold tracking-[-0.02em] text-midnight-ink sm:text-[34px]">
@@ -144,7 +144,7 @@ export default async function DashboardPage() {
               <span className="font-sans text-[12.5px] font-semibold">
                 {t("kpis.packagesInCorridor")}
               </span>
-              <PackageIcon className="h-4 w-4 text-brand-blue" aria-hidden="true" />
+              <PackageIcon className="h-4 w-4 text-accent-blue" aria-hidden="true" />
             </div>
             <p className="mt-2 font-mono text-[28px] font-semibold text-midnight-ink tabular-nums">
               {packages.length}
@@ -160,7 +160,7 @@ export default async function DashboardPage() {
                 {t("kpis.activeManifest")}
               </span>
               <ClipboardList
-                className="h-4 w-4 text-brand-blue"
+                className="h-4 w-4 text-accent-blue"
                 aria-hidden="true"
               />
             </div>
@@ -221,7 +221,7 @@ export default async function DashboardPage() {
               </h2>
               <Link
                 href="/demo"
-                className="font-sans text-[13px] font-semibold text-brand-blue hover:underline"
+                className="font-sans text-[13px] font-semibold text-accent-blue hover:underline"
               >
                 {t("table.openDemoLink")}
               </Link>
@@ -230,18 +230,18 @@ export default async function DashboardPage() {
             <div className="overflow-x-auto">
               <table className="w-full border-collapse text-left">
                 <thead>
-                  <tr className="border-b border-outline text-[12px] font-semibold text-slate-subtle">
-                    <th className="py-2.5 pr-4">{t("table.colCode")}</th>
+                  <tr className="border-b border-outline bg-surface-subtle text-[12px] font-semibold text-slate-subtle">
+                    <th className="py-2.5 pl-3 pr-4">{t("table.colCode")}</th>
                     <th className="py-2.5 pr-4">{t("table.colCustomer")}</th>
                     <th className="py-2.5 pr-4">{t("table.colWeight")}</th>
                     <th className="py-2.5 pr-4">{t("table.colStatus")}</th>
-                    <th className="py-2.5">{t("table.colPortal")}</th>
+                    <th className="py-2.5 pr-3">{t("table.colPortal")}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-outline text-[13.5px]">
                   {packages.map((pkg) => (
-                    <tr key={pkg.id}>
-                      <td className="py-3 pr-4">
+                    <tr key={pkg.id} className="hover:bg-surface-subtle/60">
+                      <td className="py-3 pl-3 pr-4">
                         <TrackingCode
                           code={pkg.trackingCode}
                           copyable
@@ -266,10 +266,11 @@ export default async function DashboardPage() {
                           size="sm"
                         />
                       </td>
-                      <td className="py-3">
+                      <td className="py-3 pr-3">
                         <Link
                           href={`/track/${pkg.trackingCode}`}
-                          className="font-sans text-[12.5px] font-semibold text-brand-blue hover:underline"
+                          prefetch={false}
+                          className="font-sans text-[12.5px] font-semibold text-accent-blue hover:underline"
                         >
                           {t("table.trackLink")}
                         </Link>
@@ -285,7 +286,7 @@ export default async function DashboardPage() {
           <div className="space-y-6">
             <section className="rounded-2xl border border-outline bg-surface p-6 shadow-card">
               <div className="flex items-center gap-2.5">
-                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-ice-surface text-brand-blue">
+                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-ice-surface text-accent-blue">
                   <Lock className="h-4 w-4" aria-hidden="true" />
                 </span>
                 <div>
@@ -335,7 +336,7 @@ export default async function DashboardPage() {
             <section className="rounded-2xl border border-outline bg-surface p-5">
               <div className="flex items-center gap-2">
                 <Database
-                  className="h-4 w-4 text-brand-blue"
+                  className="h-4 w-4 text-accent-blue"
                   aria-hidden="true"
                 />
                 <h2 className="font-display text-[14.5px] font-bold text-midnight-ink">

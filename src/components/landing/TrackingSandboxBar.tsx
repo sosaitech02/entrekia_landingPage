@@ -39,7 +39,7 @@ export function TrackingSandboxBar() {
     <div className="mb-8 rounded-2xl border border-outline bg-surface p-4 shadow-card sm:p-5">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex flex-col gap-1">
-          <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-brand-blue">
+          <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-accent-blue">
             <PackageIcon className="h-3.5 w-3.5" aria-hidden="true" />
             {t("sandbox.eyebrow")}
           </span>
@@ -65,7 +65,7 @@ export function TrackingSandboxBar() {
               onChange={(e) => setInputCode(e.target.value)}
               placeholder={t("sandbox.inputPlaceholder")}
               aria-label={t("sandbox.inputAriaLabel")}
-              className="h-10 w-full rounded-lg border border-outline bg-surface-subtle pl-9 pr-3 font-mono text-[13px] font-semibold uppercase text-midnight-ink focus:border-brand-blue focus:bg-surface focus:outline-none focus:ring-2 focus:ring-brand-blue/20"
+              className="h-10 w-full rounded-lg border border-outline-strong bg-surface-subtle pl-9 pr-3 font-mono text-[13px] font-semibold uppercase text-midnight-ink placeholder:text-slate-subtle focus:border-accent-blue focus:bg-surface focus:outline-none focus:ring-2 focus:ring-accent-blue/25"
             />
           </div>
 
@@ -85,9 +85,9 @@ export function TrackingSandboxBar() {
                   type="button"
                   onClick={() => handleQuickSelect(code)}
                   className={cn(
-                    "rounded-full border px-2.5 py-1 font-mono text-[11.5px] font-semibold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue",
+                    "rounded-full border px-2.5 py-1 font-mono text-[11.5px] font-semibold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue",
                     active
-                      ? "border-brand-blue bg-ice-surface text-brand-blue"
+                      ? "border-accent-blue bg-ice-surface text-accent-blue"
                       : "border-outline bg-surface text-slate-muted hover:border-outline-strong hover:text-midnight-ink"
                   )}
                 >
@@ -132,7 +132,7 @@ export function TrackingSandboxBar() {
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-slate-body">
                 <span className="inline-flex items-center gap-1.5 font-semibold text-midnight-ink">
                   <MapPin
-                    className="h-3.5 w-3.5 shrink-0 text-brand-blue"
+                    className="h-3.5 w-3.5 shrink-0 text-accent-blue"
                     aria-hidden="true"
                   />
                   {latestEvent.title}
@@ -146,6 +146,7 @@ export function TrackingSandboxBar() {
 
             <Link
               href={`/track/${pkg.trackingCode}`}
+              prefetch={false}
               className={buttonVariants({
                 variant: "secondary",
                 size: "sm",
@@ -163,7 +164,7 @@ export function TrackingSandboxBar() {
               <button
                 type="button"
                 onClick={() => handleQuickSelect("ETK-4082")}
-                className="font-mono font-semibold text-brand-blue underline-offset-2 hover:underline cursor-pointer"
+                className="font-mono font-semibold text-accent-blue underline-offset-2 hover:underline cursor-pointer"
               >
                 ETK-4082
               </button>
@@ -171,7 +172,7 @@ export function TrackingSandboxBar() {
               <button
                 type="button"
                 onClick={() => handleQuickSelect("ETK-4083")}
-                className="font-mono font-semibold text-brand-blue underline-offset-2 hover:underline cursor-pointer"
+                className="font-mono font-semibold text-accent-blue underline-offset-2 hover:underline cursor-pointer"
               >
                 ETK-4083
               </button>{" "}
@@ -179,7 +180,7 @@ export function TrackingSandboxBar() {
               <button
                 type="button"
                 onClick={() => handleQuickSelect("ETK-4084")}
-                className="font-mono font-semibold text-brand-blue underline-offset-2 hover:underline cursor-pointer"
+                className="font-mono font-semibold text-accent-blue underline-offset-2 hover:underline cursor-pointer"
               >
                 ETK-4084
               </button>
