@@ -535,8 +535,9 @@
       "perMonth": "/mes",
       "weeklyNote": "≈ {hours} horas/semana de supervisión operativa"
     },
+    "minutesPerPkgPill": "~{minutes} min / paquete",
     "savingsBanner": "↘ Recuperas ~{savedHours} horas al mes para tu equipo ({savedPercent}% menos carga manual)",
-    "dailyEquivalence": "≈ {dailyHours} hrs por día hábil (base 22 días/mes) liberadas para ventas y atención",
+    "dailyEquivalence": "≈ {weeklyHours} hrs/semana · {dailyHours} hrs por día hábil (base 22 días/mes) liberadas para ventas y atención",
     "formula": {
       "summary": "¿Cómo estimamos estas horas? Ver referencia de cálculo",
       "baseReference": "Referencia base (1 oficina): ~7.2 min/paquete en operación manual (registro en Excel, armado de manifiestos y consultas por WhatsApp) frente a ~1.6 min/paquete con ENTREKIA (escaneo ágil, consolidación en 1 clic y avisos automáticos).",

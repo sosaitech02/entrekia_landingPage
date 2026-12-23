@@ -16,21 +16,34 @@ interface CalculatorState {
   profile: OperationalProfile;
 }
 
-const MIN_PACKAGES = 100;
+const MIN_PACKAGES = 50;
 const MAX_PACKAGES = 3000;
+const STEP_PACKAGES = 50;
+const DEFAULT_PACKAGES = 600;
+const MANUAL_HOURS_PER_PKG = 0.12;
+const ENTREKIA_HOURS_PER_PKG = 0.027;
+const MULTI_MULTIPLIER = 1.25;
 const CALCULATOR_STORAGE_KEY = "entrekia:calculator-state";
 
 const DEFAULT_CALCULATOR_STATE: CalculatorState = {
-  packages: 600,
+  packages: DEFAULT_PACKAGES,
   profile: "single",
 };
 
 const listeners = new Set<() => void>();
 let cachedClientState: CalculatorState | null = null;
 
+function roundHours(value: number): number {
+  if (value >= 10) return Math.round(value);
+  return Math.max(0.1, Math.round(value * 10) / 10);
+}
+
 function clampPackages(val: number): number {
   if (!Number.isFinite(val)) return DEFAULT_CALCULATOR_STATE.packages;
-  return Math.min(MAX_PACKAGES, Math.max(MIN_PACKAGES, Math.round(val / 50) * 50));
+  return Math.min(
+    MAX_PACKAGES,
+    Math.max(MIN_PACKAGES, Math.round(val / STEP_PACKAGES) * STEP_PACKAGES)
+  );
 }
 
 function readStoredCalculatorState(): CalculatorState {
@@ -96,17 +109,28 @@ export function TimeCalculator() {
     writeCalculatorState({ packages, profile: nextProfile });
   }
 
-  const factor = profile === "single" ? 1.0 : 1.25;
-  const manualHours = Math.round(packages * 0.12 * factor);
-  const entrekiaHours = Math.round(packages * 0.027 * factor);
-  const savedHours = Math.max(1, manualHours - entrekiaHours);
-  const savedPercent = Math.round((savedHours / Math.max(1, manualHours)) * 100);
-  const dailySavedHours = Math.round((savedHours / 22) * 10) / 10;
+  const multiplier = profile === "single" ? 1.0 : MULTI_MULTIPLIER;
+  const manualRaw = packages * MANUAL_HOURS_PER_PKG * multiplier;
+  const entrekiaRaw = packages * ENTREKIA_HOURS_PER_PKG * multiplier;
+  const savedRaw = manualRaw - entrekiaRaw;
 
-  const manualWeekly = Math.max(1, Math.round(manualHours / 4));
-  const entrekiaWeekly = Math.max(1, Math.round(entrekiaHours / 4));
+  const manualHours = roundHours(manualRaw);
+  const entrekiaHours = roundHours(entrekiaRaw);
+  const savedHours = roundHours(Math.max(0.1, manualHours - entrekiaHours));
+  const reductionPct = Math.round((savedRaw / manualRaw) * 100);
 
-  const pct = ((packages - MIN_PACKAGES) / (MAX_PACKAGES - MIN_PACKAGES)) * 100;
+  const manualWeekly = roundHours(manualRaw / 4);
+  const entrekiaWeekly = roundHours(entrekiaRaw / 4);
+  const weeklySaved = roundHours(savedRaw / 4);
+  const dailySaved = roundHours(savedRaw / 22);
+
+  const manualMinutesPerPkg =
+    Math.round(MANUAL_HOURS_PER_PKG * multiplier * 60 * 10) / 10;
+  const entrekiaMinutesPerPkg =
+    Math.round(ENTREKIA_HOURS_PER_PKG * multiplier * 60 * 10) / 10;
+
+  const fillPct =
+    ((packages - MIN_PACKAGES) / (MAX_PACKAGES - MIN_PACKAGES)) * 100;
   const formattedPackages =
     packages >= MAX_PACKAGES
       ? `${formatNumber(MAX_PACKAGES, locale)}+`
@@ -160,7 +184,7 @@ export function TimeCalculator() {
                 type="range"
                 min={MIN_PACKAGES}
                 max={MAX_PACKAGES}
-                step={50}
+                step={STEP_PACKAGES}
                 value={packages}
                 onChange={(e) => setPackages(Number(e.target.value))}
                 aria-label={t("sliderAriaLabel")}
@@ -170,7 +194,7 @@ export function TimeCalculator() {
                 aria-valuetext={formattedReadout}
                 className="entrekia-slider"
                 style={{
-                  background: `linear-gradient(to right, var(--entrekia-accent-blue) 0%, var(--entrekia-accent-blue) ${pct.toFixed(2)}%, var(--entrekia-outline-strong) ${pct.toFixed(2)}%, var(--entrekia-outline-strong) 100%)`,
+                  background: `linear-gradient(to right, var(--entrekia-accent-blue) 0%, var(--entrekia-accent-blue) ${fillPct.toFixed(2)}%, var(--entrekia-outline-strong) ${fillPct.toFixed(2)}%, var(--entrekia-outline-strong) 100%)`,
                 }}
               />
             </div>
@@ -241,9 +265,16 @@ export function TimeCalculator() {
             {/* Tarjeta Izquierda: Operación Manual */}
             <article className="flex h-full flex-col justify-between gap-3 rounded-xl border border-outline bg-surface p-5">
               <div>
-                <h3 className="mb-1 font-display text-[16px] font-bold text-midnight-ink">
-                  {t("manual.title")}
-                </h3>
+                <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="font-display text-[16px] font-bold text-midnight-ink">
+                    {t("manual.title")}
+                  </h3>
+                  <span className="inline-flex shrink-0 items-center rounded-full border border-[#FECACA] bg-[#FEF2F2] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#B91C1C] tabular-nums dark:border-[#7F2D3F] dark:bg-[#3B1821] dark:text-[#FCA5A5]">
+                    {t("minutesPerPkgPill", {
+                      minutes: formatNumber(manualMinutesPerPkg, locale),
+                    })}
+                  </span>
+                </div>
                 <p className="font-sans text-[13.5px] leading-[1.5] text-slate-subtle">
                   {t("manual.subtitle")}
                 </p>
@@ -270,9 +301,16 @@ export function TimeCalculator() {
             {/* Tarjeta Derecha: Con ENTREKIA */}
             <article className="flex h-full flex-col justify-between gap-3 rounded-xl border-[1.5px] border-accent-blue bg-surface p-5">
               <div>
-                <h3 className="mb-1 font-display text-[16px] font-bold text-midnight-ink">
-                  {t("entrekia.title")}
-                </h3>
+                <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="font-display text-[16px] font-bold text-midnight-ink">
+                    {t("entrekia.title")}
+                  </h3>
+                  <span className="inline-flex shrink-0 items-center rounded-full border border-accent-blue/30 bg-ice-surface px-2.5 py-0.5 font-mono text-[11px] font-semibold text-accent-blue tabular-nums">
+                    {t("minutesPerPkgPill", {
+                      minutes: formatNumber(entrekiaMinutesPerPkg, locale),
+                    })}
+                  </span>
+                </div>
                 <p className="font-sans text-[13.5px] leading-[1.5] text-slate-subtle">
                   {t("entrekia.subtitle")}
                 </p>
@@ -306,14 +344,13 @@ export function TimeCalculator() {
             <p className="font-sans text-[15px] font-semibold text-emerald-ink tabular-nums">
               {t("savingsBanner", {
                 savedHours: formatNumber(savedHours, locale),
-                savedPercent,
+                savedPercent: reductionPct,
               })}
             </p>
             <p className="mt-1 font-sans text-[13px] font-medium text-emerald-ink/90 tabular-nums">
               {t("dailyEquivalence", {
-                dailyHours: formatNumber(dailySavedHours, locale, {
-                  maximumFractionDigits: 1,
-                }),
+                weeklyHours: formatNumber(weeklySaved, locale),
+                dailyHours: formatNumber(dailySaved, locale),
               })}
             </p>
           </div>

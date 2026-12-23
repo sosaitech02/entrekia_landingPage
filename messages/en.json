@@ -535,8 +535,9 @@
       "perMonth": "/mo",
       "weeklyNote": "≈ {hours} hrs/week of operational oversight"
     },
+    "minutesPerPkgPill": "~{minutes} min / package",
     "savingsBanner": "↘ Reclaim ~{savedHours} hours/month for your team ({savedPercent}% less manual work)",
-    "dailyEquivalence": "≈ {dailyHours} hrs per business day (22-day basis) freed for growth & customer service",
+    "dailyEquivalence": "≈ {weeklyHours} hrs/week · {dailyHours} hrs per business day (22-day basis) freed for growth & customer service",
     "formula": {
       "summary": "How do we estimate these hours? View calculation reference",
       "baseReference": "Baseline reference (1 office): ~7.2 min/package in manual operations (Excel logging, manual manifests, and WhatsApp replies) vs. ~1.6 min/package with ENTREKIA (fast scan intake, 1-click consolidation, and automated alerts).",
