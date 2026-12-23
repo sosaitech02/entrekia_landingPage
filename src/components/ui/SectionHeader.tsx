@@ -32,7 +32,7 @@ export function SectionHeader({
       <span
         className={cn(
           "font-sans text-[12px] font-bold uppercase tracking-[0.08em] leading-tight",
-          isDark ? "text-brand-cyan" : "text-brand-blue"
+          isDark ? "text-brand-cyan" : "text-accent-blue"
         )}
       >
         {eyebrow}

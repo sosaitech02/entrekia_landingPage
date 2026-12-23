@@ -126,7 +126,7 @@ export function TimeCalculator() {
   return (
     <section
       id="calculadora"
-      className="w-full scroll-mt-20 bg-surface py-16 lg:py-20"
+      className="w-full scroll-mt-20 bg-surface-subtle py-16 lg:py-20"
     >
       <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-16">
         {/* Encabezado Centrado */}
@@ -140,7 +140,7 @@ export function TimeCalculator() {
         </header>
 
         {/* Contenedor Central de la Calculadora */}
-        <div className="mx-auto flex w-full max-w-[760px] flex-col gap-7 rounded-2xl border border-outline bg-surface p-6 shadow-[0_18px_48px_-16px_rgba(17,26,43,0.08)] sm:p-9">
+        <div className="mx-auto flex w-full max-w-[760px] flex-col gap-7 rounded-2xl border border-outline bg-surface p-6 shadow-elevated sm:p-9">
           {/* 1. Control Deslizante */}
           <div className="flex flex-col gap-3.5">
             <label
@@ -166,7 +166,7 @@ export function TimeCalculator() {
                 aria-valuetext={formattedReadout}
                 className="entrekia-slider"
                 style={{
-                  background: `linear-gradient(to right, #0065CA 0%, #0065CA ${pct.toFixed(2)}%, #E2E8F0 ${pct.toFixed(2)}%, #E2E8F0 100%)`,
+                  background: `linear-gradient(to right, var(--entrekia-accent-blue) 0%, var(--entrekia-accent-blue) ${pct.toFixed(2)}%, var(--entrekia-outline-strong) ${pct.toFixed(2)}%, var(--entrekia-outline-strong) 100%)`,
                 }}
               />
             </div>
@@ -257,7 +257,7 @@ export function TimeCalculator() {
             </article>
 
             {/* Tarjeta Derecha: Con ENTREKIA */}
-            <article className="flex h-full flex-col justify-between gap-3 rounded-xl border-[1.5px] border-brand-blue bg-surface p-5">
+            <article className="flex h-full flex-col justify-between gap-3 rounded-xl border-[1.5px] border-accent-blue bg-surface p-5">
               <div>
                 <h3 className="mb-1 font-display text-[16px] font-bold text-midnight-ink">
                   {t("entrekia.title")}
@@ -268,7 +268,7 @@ export function TimeCalculator() {
               </div>
               <div className="pt-1">
                 <div className="flex items-baseline gap-1.5">
-                  <span className="font-mono text-[32px] font-semibold leading-[1.1] tracking-[-0.02em] text-brand-blue tabular-nums">
+                  <span className="font-mono text-[32px] font-semibold leading-[1.1] tracking-[-0.02em] text-accent-blue tabular-nums">
                     {t("entrekia.hoursUnit", {
                       hours: formatNumber(entrekiaHours, locale),
                     })}
@@ -310,7 +310,7 @@ export function TimeCalculator() {
                 variant: "primary",
                 size: "lg",
                 className:
-                  "px-7 shadow-[0_10px_24px_-6px_rgba(243,106,19,0.38)]",
+                  "h-auto min-h-12 w-full max-w-full whitespace-normal px-5 py-3 text-center leading-snug sm:w-auto sm:whitespace-nowrap sm:px-7 shadow-[0_10px_24px_-6px_rgba(243,106,19,0.38)]",
               })}
             >
               {t("cta")}

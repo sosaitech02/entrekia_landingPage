@@ -10,6 +10,7 @@ export interface SmoothAnchorLinkProps {
   highlightFeature?: string;
   onNavigate?: () => void;
   ariaLabel?: string;
+  prefetch?: boolean;
   children: ReactNode;
 }
 
@@ -19,6 +20,7 @@ export function SmoothAnchorLink({
   highlightFeature,
   onNavigate,
   ariaLabel,
+  prefetch,
   children,
 }: SmoothAnchorLinkProps) {
   const pathname = usePathname();
@@ -58,6 +60,7 @@ export function SmoothAnchorLink({
   return (
     <Link
       href={href}
+      prefetch={prefetch}
       onClick={handleClick}
       aria-label={ariaLabel}
       className={className}

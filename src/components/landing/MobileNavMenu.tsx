@@ -79,7 +79,7 @@ export function MobileNavMenu() {
 
             {/* Acordeón táctil de Plataforma (3 categorías) */}
             <div className="mb-1 rounded-xl border border-outline bg-surface-subtle/60 p-2">
-              <p className="px-2.5 pb-1.5 pt-1 font-sans text-[11px] font-bold uppercase tracking-[0.08em] text-brand-blue">
+              <p className="px-2.5 pb-1.5 pt-1 font-sans text-[11px] font-bold uppercase tracking-[0.08em] text-accent-blue">
                 {tNav("links.platform")}
               </p>
               <div className="divide-y divide-outline">
@@ -102,7 +102,7 @@ export function MobileNavMenu() {
                           aria-hidden="true"
                           className={cn(
                             "h-4 w-4 text-slate-muted transition-transform duration-150",
-                            isExpanded && "rotate-180 text-brand-blue"
+                            isExpanded && "rotate-180 text-accent-blue"
                           )}
                         />
                       </button>
@@ -145,7 +145,7 @@ export function MobileNavMenu() {
               <SmoothAnchorLink
                 href="/#funcionalidades"
                 onNavigate={closeMenu}
-                className="mt-1.5 block rounded-lg px-2.5 py-2 font-sans text-[13px] font-semibold text-brand-blue hover:bg-surface"
+                className="mt-1.5 block rounded-lg px-2.5 py-2 font-sans text-[13px] font-semibold text-accent-blue hover:bg-surface"
               >
                 {tNav("links.viewAllFeatures")} →
               </SmoothAnchorLink>
@@ -169,7 +169,7 @@ export function MobileNavMenu() {
             <SmoothAnchorLink
               href="/#empresas-piloto"
               onNavigate={closeMenu}
-              className="rounded-lg px-3 py-2.5 font-sans text-[15px] font-semibold text-brand-orange transition-colors hover:bg-cream-surface"
+              className="rounded-lg px-3 py-2.5 font-sans text-[15px] font-semibold text-brand-orange transition-colors hover:bg-cream-surface dark:text-brand-amber"
             >
               {tNav("links.pilotProgram")}
             </SmoothAnchorLink>

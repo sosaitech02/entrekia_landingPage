@@ -8,9 +8,9 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
     "bg-brand-orange text-white hover:bg-brand-orange-hover shadow-cta focus-visible:ring-brand-orange",
   secondary:
-    "bg-surface border-[1.5px] border-brand-blue text-brand-blue hover:bg-ice-surface focus-visible:ring-brand-blue",
+    "bg-surface border-[1.5px] border-accent-blue text-accent-blue hover:bg-ice-surface focus-visible:ring-accent-blue",
   ghost:
-    "bg-transparent text-slate-muted hover:bg-surface-muted hover:text-midnight-ink focus-visible:ring-brand-blue",
+    "bg-transparent text-slate-muted hover:bg-surface-muted hover:text-midnight-ink focus-visible:ring-accent-blue",
   "dark-outline":
     "bg-transparent border border-white/25 text-white hover:bg-navy-glass hover:border-white/40 focus-visible:ring-brand-amber focus-visible:ring-offset-brand-navy",
 };
@@ -33,7 +33,7 @@ export function buttonVariants({
   return cn(
     "inline-flex items-center justify-center rounded-lg font-sans font-semibold leading-none whitespace-nowrap cursor-pointer select-none",
     "transition-colors duration-150 ease-out",
-    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2",
+    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-surface-canvas",
     "disabled:pointer-events-none disabled:opacity-50",
     VARIANT_CLASSES[variant],
     SIZE_CLASSES[size],

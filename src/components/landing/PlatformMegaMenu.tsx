@@ -138,10 +138,10 @@ export function PlatformMegaMenu({ isActive = false }: PlatformMegaMenuProps) {
         aria-haspopup="true"
         onClick={() => (open ? closeImmediately() : openMenu())}
         className={cn(
-          "relative inline-flex items-center gap-1 whitespace-nowrap rounded px-1.5 py-1 font-sans text-[14px] font-medium transition-colors duration-150 ease-out cursor-pointer",
-          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2",
+          "relative inline-flex items-center gap-1 whitespace-nowrap rounded px-1.5 py-1 font-sans text-[13.5px] font-medium transition-colors duration-150 ease-out cursor-pointer xl:text-[14px]",
+          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue focus-visible:ring-offset-2 focus-visible:ring-offset-surface-canvas",
           open || isActive
-            ? "text-[#0065CA]"
+            ? "text-accent-blue"
             : "text-slate-muted hover:text-midnight-ink"
         )}
       >
@@ -150,14 +150,14 @@ export function PlatformMegaMenu({ isActive = false }: PlatformMegaMenuProps) {
           aria-hidden="true"
           className={cn(
             "h-4 w-4 transition-transform duration-150 ease-out",
-            open && "rotate-180 text-[#0065CA]",
-            isActive && "text-[#0065CA]"
+            open && "rotate-180 text-accent-blue",
+            isActive && "text-accent-blue"
           )}
         />
         {isActive && (
           <span
             aria-hidden="true"
-            className="absolute inset-x-1.5 -bottom-[17px] h-[2px] rounded-full bg-[#0065CA]"
+            className="absolute inset-x-1.5 -bottom-[17px] h-[2px] rounded-full bg-accent-blue"
           />
         )}
       </button>
@@ -172,9 +172,9 @@ export function PlatformMegaMenu({ isActive = false }: PlatformMegaMenuProps) {
           onMouseLeave={scheduleClose}
           className="fixed left-1/2 top-16 z-50 w-[min(96vw,1060px)] -translate-x-1/2 pt-2.5"
         >
-          <div className="grid grid-cols-[240px_1fr_275px] overflow-hidden rounded-2xl border border-[#E2E8F0] bg-surface shadow-2xl">
+          <div className="grid grid-cols-[240px_1fr_275px] overflow-hidden rounded-2xl border border-outline bg-surface shadow-2xl dark:shadow-[0_24px_60px_rgba(0,0,0,0.6)]">
             {/* Columna Izquierda: 3 Categorías + Pie fijo */}
-            <div className="flex flex-col justify-between border-r border-outline bg-surface-subtle/75 p-4">
+            <div className="flex flex-col justify-between border-r border-outline bg-surface-subtle p-4">
               <div>
                 <p className="mb-2.5 px-2.5 font-sans text-[11px] font-bold uppercase tracking-[0.08em] text-slate-subtle">
                   {t("megaMenu.categoriesHeading")}
@@ -197,9 +197,9 @@ export function PlatformMegaMenu({ isActive = false }: PlatformMegaMenuProps) {
                         onClick={() => setActiveCategoryId(category.id)}
                         className={cn(
                           "w-full rounded-lg border-l-2 px-3 py-2.5 text-left transition-colors duration-150 cursor-pointer",
-                          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue",
+                          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue",
                           isCatActive
-                            ? "border-l-[#0065CA] bg-surface text-brand-blue shadow-xs"
+                            ? "border-l-accent-blue bg-surface text-accent-blue shadow-xs"
                             : "border-l-transparent text-midnight-ink hover:bg-surface/70"
                         )}
                       >
@@ -219,7 +219,7 @@ export function PlatformMegaMenu({ isActive = false }: PlatformMegaMenuProps) {
                 <SmoothAnchorLink
                   href="/#funcionalidades"
                   onNavigate={closeImmediately}
-                  className="inline-flex items-center gap-1.5 rounded px-2 py-1 font-sans text-[13px] font-semibold text-brand-blue transition-colors hover:text-brand-blue-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue"
+                  className="inline-flex items-center gap-1.5 rounded px-2 py-1 font-sans text-[13px] font-semibold text-accent-blue transition-colors hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue"
                 >
                   <span>{t("links.viewAllFeatures")} →</span>
                 </SmoothAnchorLink>
@@ -227,8 +227,8 @@ export function PlatformMegaMenu({ isActive = false }: PlatformMegaMenuProps) {
             </div>
 
             {/* Columna Central: Grilla 2x2 de módulos reales */}
-            <div className="p-5">
-              <p className="mb-3 font-sans text-[11px] font-bold uppercase tracking-[0.08em] text-brand-blue">
+            <div className="bg-surface p-5">
+              <p className="mb-3 font-sans text-[11px] font-bold uppercase tracking-[0.08em] text-accent-blue">
                 {t(`categories.${activeCategory.id}.label`)}
               </p>
 
@@ -241,17 +241,17 @@ export function PlatformMegaMenu({ isActive = false }: PlatformMegaMenuProps) {
                       href={item.href}
                       highlightFeature={item.highlightFeature}
                       onNavigate={closeImmediately}
-                      className="group flex items-start gap-3 rounded-xl border border-transparent p-3 transition-colors duration-150 hover:border-outline hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue"
+                      className="group flex items-start gap-3 rounded-xl border border-transparent p-3 transition-colors duration-150 hover:border-outline hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue"
                     >
                       <span
                         aria-hidden="true"
-                        className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F0F7FF] text-[#0065CA] transition-colors group-hover:bg-brand-blue group-hover:text-white"
+                        className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ice-surface text-accent-blue transition-colors group-hover:bg-brand-blue group-hover:text-white"
                       >
                         <Icon className="h-4 w-4 stroke-[1.9]" />
                       </span>
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-1.5">
-                          <span className="font-display text-[13.5px] font-bold leading-snug text-midnight-ink group-hover:text-brand-blue">
+                          <span className="font-display text-[13.5px] font-bold leading-snug text-midnight-ink group-hover:text-accent-blue">
                             {t(`modules.${item.messageKey}.title`)}
                           </span>
                           {item.isRoadmap && (
@@ -271,7 +271,7 @@ export function PlatformMegaMenu({ isActive = false }: PlatformMegaMenuProps) {
             </div>
 
             {/* Columna Derecha: Destacado */}
-            <div className="flex flex-col justify-between border-l border-outline bg-surface-subtle/50 p-5">
+            <div className="flex flex-col justify-between border-l border-outline bg-surface-subtle/70 p-5">
               <div>
                 <p className="mb-3 font-sans text-[11px] font-bold uppercase tracking-[0.08em] text-slate-subtle">
                   {t("megaMenu.featuredHeading")}
@@ -298,7 +298,7 @@ export function PlatformMegaMenu({ isActive = false }: PlatformMegaMenuProps) {
               <Link
                 href="/demo"
                 onClick={closeImmediately}
-                className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-brand-blue px-3.5 py-2 font-sans text-[13px] font-semibold text-white transition-colors hover:bg-brand-blue-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2"
+                className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-brand-blue px-3.5 py-2 font-sans text-[13px] font-semibold text-white transition-colors hover:bg-brand-blue-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
               >
                 <span>{t("links.exploreDemo")}</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

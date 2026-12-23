@@ -121,7 +121,7 @@ export function LocaleSwitcher({
 
   const buttonBase = cn(
     "relative z-10 inline-flex items-center justify-center rounded-full font-mono font-semibold uppercase tracking-[0.04em] transition-colors duration-[180ms] ease-out cursor-pointer select-none",
-    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-1",
+    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue focus-visible:ring-offset-1",
     size === "sm" ? "h-7 min-w-[34px] px-2 text-[11.5px]" : "h-8 min-w-[40px] px-2.5 text-[12px]"
   );
 
@@ -130,7 +130,7 @@ export function LocaleSwitcher({
       role="group"
       aria-label={t("localeSwitcher.ariaLabel")}
       className={cn(
-        "relative inline-grid shrink-0 grid-cols-2 rounded-full border border-outline bg-surface-subtle p-0.5",
+        "relative inline-grid shrink-0 grid-cols-2 rounded-full border border-outline bg-surface-muted p-0.5",
         className
       )}
     >
@@ -138,7 +138,7 @@ export function LocaleSwitcher({
       <span
         aria-hidden="true"
         className={cn(
-          "pointer-events-none absolute inset-y-0.5 left-0.5 w-[calc(50%-2px)] rounded-full bg-[#0065CA] shadow-xs transition-transform duration-[180ms] ease-out motion-reduce:transition-none",
+          "pointer-events-none absolute inset-y-0.5 left-0.5 w-[calc(50%-2px)] rounded-full bg-brand-blue shadow-xs transition-transform duration-[180ms] ease-out motion-reduce:transition-none",
           optimisticLocale === "en" ? "translate-x-full" : "translate-x-0"
         )}
       />

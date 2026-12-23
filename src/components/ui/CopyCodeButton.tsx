@@ -45,7 +45,7 @@ export function CopyCodeButton({
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-1",
         variant === "dark"
           ? "text-dark-slate-text hover:bg-white/10 hover:text-white focus-visible:ring-brand-amber focus-visible:ring-offset-brand-navy"
-          : "text-slate-subtle hover:bg-surface-muted hover:text-brand-blue focus-visible:ring-brand-blue",
+          : "text-slate-subtle hover:bg-surface-muted hover:text-accent-blue focus-visible:ring-accent-blue",
         className
       )}
     >

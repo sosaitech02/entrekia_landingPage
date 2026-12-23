@@ -114,16 +114,16 @@ export function NavbarCenterLinks() {
   return (
     <nav
       aria-label={t("primaryAriaLabel")}
-      className="hidden items-center lg:flex lg:gap-3.5 xl:gap-7"
+      className="hidden items-center lg:flex lg:gap-3 xl:gap-7"
     >
       <PlatformMegaMenu isActive={currentSection === "funcionalidades"} />
 
       <SmoothAnchorLink
         href="/#como-funciona"
         className={cn(
-          "relative whitespace-nowrap rounded py-1 font-sans text-[14px] font-medium transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2",
+          "relative whitespace-nowrap rounded py-1 font-sans text-[13.5px] font-medium transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue focus-visible:ring-offset-2 focus-visible:ring-offset-surface-canvas xl:text-[14px]",
           currentSection === "como-funciona"
-            ? "font-semibold text-[#0065CA]"
+            ? "font-semibold text-accent-blue"
             : "text-slate-muted hover:text-midnight-ink"
         )}
       >
@@ -131,7 +131,7 @@ export function NavbarCenterLinks() {
         {currentSection === "como-funciona" && (
           <span
             aria-hidden="true"
-            className="absolute inset-x-0 -bottom-[17px] h-[2px] rounded-full bg-[#0065CA]"
+            className="absolute inset-x-0 -bottom-[17px] h-[2px] rounded-full bg-accent-blue"
           />
         )}
       </SmoothAnchorLink>
@@ -139,9 +139,9 @@ export function NavbarCenterLinks() {
       <SmoothAnchorLink
         href="/#calculadora"
         className={cn(
-          "relative whitespace-nowrap rounded py-1 font-sans text-[14px] font-medium transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2",
+          "relative whitespace-nowrap rounded py-1 font-sans text-[13.5px] font-medium transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue focus-visible:ring-offset-2 focus-visible:ring-offset-surface-canvas xl:text-[14px]",
           currentSection === "calculadora"
-            ? "font-semibold text-[#0065CA]"
+            ? "font-semibold text-accent-blue"
             : "text-slate-muted hover:text-midnight-ink"
         )}
       >
@@ -149,7 +149,7 @@ export function NavbarCenterLinks() {
         {currentSection === "calculadora" && (
           <span
             aria-hidden="true"
-            className="absolute inset-x-0 -bottom-[17px] h-[2px] rounded-full bg-[#0065CA]"
+            className="absolute inset-x-0 -bottom-[17px] h-[2px] rounded-full bg-accent-blue"
           />
         )}
       </SmoothAnchorLink>
@@ -157,17 +157,17 @@ export function NavbarCenterLinks() {
       <SmoothAnchorLink
         href="/#empresas-piloto"
         className={cn(
-          "relative whitespace-nowrap rounded py-1 font-sans text-[14px] font-semibold transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-2",
+          "relative whitespace-nowrap rounded py-1 font-sans text-[13.5px] font-semibold transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-2 focus-visible:ring-offset-surface-canvas xl:text-[14px]",
           currentSection === "empresas-piloto"
-            ? "text-[#0065CA]"
-            : "text-brand-orange hover:opacity-85"
+            ? "text-accent-blue"
+            : "text-brand-orange hover:opacity-85 dark:text-brand-amber"
         )}
       >
         {t("links.pilotProgram")}
         {currentSection === "empresas-piloto" && (
           <span
             aria-hidden="true"
-            className="absolute inset-x-0 -bottom-[17px] h-[2px] rounded-full bg-[#0065CA]"
+            className="absolute inset-x-0 -bottom-[17px] h-[2px] rounded-full bg-accent-blue"
           />
         )}
       </SmoothAnchorLink>

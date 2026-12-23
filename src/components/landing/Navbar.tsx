@@ -23,7 +23,7 @@ export async function Navbar({ showScrollProgress = false }: NavbarProps) {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-outline bg-surface-canvas/92 backdrop-blur-md">
-      <div className="relative mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-6 xl:px-8">
+      <div className="relative mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-4 sm:px-6 lg:px-4 xl:gap-3 xl:px-8">
         <SmoothAnchorLink
           href="/"
           ariaLabel={tCommon("homeAriaLabel")}
@@ -36,24 +36,24 @@ export async function Navbar({ showScrollProgress = false }: NavbarProps) {
         <NavbarCenterLinks />
 
         {/* Acciones derecha */}
-        <div className="flex items-center gap-2.5 xl:gap-4">
-          <div className="hidden items-center lg:flex lg:gap-3 xl:gap-5">
+        <div className="flex shrink-0 items-center gap-2 xl:gap-4">
+          <div className="hidden items-center lg:flex lg:gap-2.5 xl:gap-5">
             <Link
               href="/track/ETK-4082"
-              className="whitespace-nowrap rounded font-sans text-[14px] font-medium text-slate-muted transition-colors duration-150 ease-out hover:text-midnight-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue focus-visible:ring-offset-2"
+              className="whitespace-nowrap rounded font-sans text-[13.5px] font-medium text-slate-muted transition-colors duration-150 ease-out hover:text-midnight-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue focus-visible:ring-offset-2 xl:text-[14px]"
             >
               {tNav("links.track")}
             </Link>
             <Link
               href="/demo"
-              className="whitespace-nowrap rounded font-sans text-[14px] font-semibold text-accent-blue transition-colors duration-150 ease-out hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue focus-visible:ring-offset-2"
+              className="whitespace-nowrap rounded font-sans text-[13.5px] font-semibold text-accent-blue transition-colors duration-150 ease-out hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue focus-visible:ring-offset-2 xl:text-[14px]"
             >
               {tNav("links.demo")}
             </Link>
           </div>
 
           {/* Contenedor reservado para utilidades de cabecera (ES | EN + tema) */}
-          <div className="hidden items-center gap-2 sm:flex">
+          <div className="hidden items-center gap-1.5 sm:flex xl:gap-2">
             <LocaleSwitcher size="sm" />
             <ThemeToggle size="sm" />
           </div>
@@ -66,7 +66,7 @@ export async function Navbar({ showScrollProgress = false }: NavbarProps) {
               variant: "primary",
               size: "md",
               className:
-                "hidden whitespace-nowrap sm:inline-flex lg:px-4 xl:px-5 shadow-[0_6px_16px_-4px_rgba(243,106,19,0.32)]",
+                "hidden whitespace-nowrap sm:inline-flex lg:h-10 lg:px-3.5 lg:text-[13.5px] xl:h-11 xl:px-5 xl:text-[14px] shadow-[0_6px_16px_-4px_rgba(243,106,19,0.32)]",
             })}
           >
             {tNav("links.requestDemo")}

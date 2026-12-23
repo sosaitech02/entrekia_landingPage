@@ -47,7 +47,7 @@ export async function DarkConnectedSection() {
   return (
     <section
       id="empresas-piloto"
-      className="w-full scroll-mt-20 bg-gradient-entrekia-navy py-16 text-white lg:py-20"
+      className="w-full scroll-mt-20 bg-gradient-entrekia-navy py-16 text-white dark:border-y dark:border-white/10 lg:py-20"
     >
       <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-16">
         {/* Encabezado Centrado */}
@@ -65,7 +65,7 @@ export async function DarkConnectedSection() {
             <span className="text-brand-amber">{t("titleAccent")}</span>
           </h2>
 
-          <p className="max-w-[640px] font-sans text-[15px] leading-[1.55] text-outline-strong text-pretty">
+          <p className="max-w-[640px] font-sans text-[15px] leading-[1.55] text-[#CBD5E1] text-pretty">
             {t("subtitle")}
           </p>
         </header>
@@ -77,7 +77,7 @@ export async function DarkConnectedSection() {
         >
           <div className="flex items-center justify-between">
             {/* Caja Izquierda: Tu Operación Actual */}
-            <div className="flex h-[72px] w-[72px] shrink-0 items-center justify-center rounded-xl bg-surface text-brand-blue shadow-dark-card">
+            <div className="flex h-[72px] w-[72px] shrink-0 items-center justify-center rounded-xl bg-white text-[#0065CA] shadow-dark-card">
               <LayoutGrid className="h-7 w-7 stroke-[1.75]" aria-hidden="true" />
             </div>
 
@@ -91,7 +91,7 @@ export async function DarkConnectedSection() {
             </div>
 
             {/* Caja Derecha: Isotipo ENTREKIA */}
-            <div className="flex h-[72px] w-[72px] shrink-0 items-center justify-center rounded-xl bg-surface shadow-dark-card">
+            <div className="flex h-[72px] w-[72px] shrink-0 items-center justify-center rounded-xl bg-white shadow-dark-card">
               <EntrekiaLogo variant="light" showWordmark={false} size="md" />
             </div>
           </div>
@@ -147,7 +147,7 @@ export async function DarkConnectedSection() {
           {COMPATIBILITY_CHIP_KEYS.map((chipKey) => (
             <span
               key={chipKey}
-              className="inline-flex items-center rounded-full border border-white/15 bg-white/8 px-3.5 py-1.5 font-mono text-[11.5px] font-medium text-outline-strong backdrop-blur-xs"
+              className="inline-flex items-center rounded-full border border-white/15 bg-white/8 px-3.5 py-1.5 font-mono text-[11.5px] font-medium text-[#CBD5E1] backdrop-blur-xs"
             >
               {t(`chips.${chipKey}`)}
             </span>
