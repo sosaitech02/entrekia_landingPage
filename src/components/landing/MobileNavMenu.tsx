@@ -7,6 +7,7 @@ import { cn } from "@/lib/cn";
 import { buttonVariants } from "@/components/ui/Button";
 import { LocaleSwitcher } from "@/components/ui/LocaleSwitcher";
 import { SmoothAnchorLink } from "@/components/ui/SmoothAnchorLink";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { Link } from "@/i18n/navigation";
 import {
   PLATFORM_CATEGORIES,
@@ -59,18 +60,21 @@ export function MobileNavMenu() {
       {open && (
         <div
           id="mobile-primary-nav"
-          className="absolute inset-x-0 top-full max-h-[calc(100svh-64px)] overflow-y-auto border-b border-outline bg-white/98 px-5 pb-6 pt-4 shadow-elevated backdrop-blur-md"
+          className="absolute inset-x-0 top-full max-h-[calc(100svh-64px)] overflow-y-auto border-b border-outline bg-surface/98 px-5 pb-6 pt-4 shadow-elevated backdrop-blur-md"
         >
           <nav
             aria-label={tNav("mobileAriaLabel")}
             className="flex flex-col gap-1.5"
           >
-            {/* Selector de idioma móvil */}
-            <div className="mb-2 flex items-center justify-between rounded-xl border border-outline bg-surface-subtle/60 px-3.5 py-2.5 sm:hidden">
+            {/* Selector de idioma y tema móvil */}
+            <div className="mb-2 flex items-center justify-between gap-2 rounded-xl border border-outline bg-surface-subtle/60 px-3.5 py-2.5 sm:hidden">
               <span className="font-sans text-[13px] font-semibold text-midnight-ink">
                 {tCommon("localeSwitcher.ariaLabel")}
               </span>
-              <LocaleSwitcher size="md" onSwitch={closeMenu} />
+              <div className="flex items-center gap-2">
+                <LocaleSwitcher size="md" onSwitch={closeMenu} />
+                <ThemeToggle size="sm" showLabel />
+              </div>
             </div>
 
             {/* Acordeón táctil de Plataforma (3 categorías) */}

@@ -114,7 +114,7 @@ export function NavbarCenterLinks() {
   return (
     <nav
       aria-label={t("primaryAriaLabel")}
-      className="hidden items-center gap-5 xl:gap-7 lg:flex"
+      className="hidden items-center lg:flex lg:gap-3.5 xl:gap-7"
     >
       <PlatformMegaMenu isActive={currentSection === "funcionalidades"} />
 

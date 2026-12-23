@@ -9,6 +9,7 @@ import { InteractiveDemo } from "@/components/landing/InteractiveDemo";
 import { buttonVariants } from "@/components/ui/Button";
 import { LocaleSwitcher } from "@/components/ui/LocaleSwitcher";
 import { SmoothAnchorLink } from "@/components/ui/SmoothAnchorLink";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { pickMessages, type AppMessages } from "@/i18n/messages";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
@@ -75,17 +76,17 @@ export default async function DemoPage() {
 
   return (
     <div className="flex min-h-screen flex-col bg-surface-subtle text-midnight-ink">
-      <header className="sticky top-0 z-50 w-full border-b border-outline bg-white/95 backdrop-blur-md">
+      <header className="sticky top-0 z-50 w-full border-b border-outline bg-surface-canvas/92 backdrop-blur-md">
         <div className="relative mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-4">
             <SmoothAnchorLink
               href="/"
               ariaLabel={tCommon("homeAriaLabel")}
-              className="shrink-0 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2"
+              className="shrink-0 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue focus-visible:ring-offset-2"
             >
-              <EntrekiaLogo variant="light" size="md" showWordmark />
+              <EntrekiaLogo variant="auto" size="md" showWordmark />
             </SmoothAnchorLink>
-            <span className="hidden rounded-full bg-ice-surface px-3 py-1 font-mono text-[11.5px] font-semibold text-brand-blue sm:inline-flex">
+            <span className="hidden rounded-full bg-ice-surface px-3 py-1 font-mono text-[11.5px] font-semibold text-accent-blue sm:inline-flex">
               {tDemo("page.headerBadge")}
             </span>
           </div>
@@ -115,6 +116,7 @@ export default async function DemoPage() {
             </Link>
             <div className="flex items-center gap-2">
               <LocaleSwitcher size="sm" />
+              <ThemeToggle size="sm" />
             </div>
             <a
               href={whatsappDemoUrl}

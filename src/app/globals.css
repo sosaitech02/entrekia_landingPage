@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 @import "../styles/tokens.css";
 
 @theme inline {
@@ -12,6 +13,7 @@
 
   --color-brand-blue: var(--entrekia-brand-blue);
   --color-brand-blue-hover: var(--entrekia-brand-blue-hover);
+  --color-accent-blue: var(--entrekia-accent-blue);
   --color-brand-cyan: var(--entrekia-brand-cyan);
   --color-gradient-mid: var(--entrekia-gradient-mid);
   --color-gradient-end: var(--entrekia-gradient-end);
@@ -28,6 +30,7 @@
   --color-ice-surface: var(--entrekia-ice-surface);
   --color-cream-surface: var(--entrekia-cream-surface);
 
+  --color-surface-canvas: var(--entrekia-surface-canvas);
   --color-surface: var(--entrekia-surface);
   --color-surface-subtle: var(--entrekia-surface-subtle);
   --color-surface-muted: var(--entrekia-surface-muted);
@@ -58,12 +61,12 @@
 
 @layer base {
   html {
-    background-color: var(--entrekia-surface);
+    background-color: var(--entrekia-surface-canvas);
     color: var(--entrekia-midnight-ink);
   }
 
   body {
-    background-color: var(--entrekia-surface);
+    background-color: var(--entrekia-surface-canvas);
     color: var(--entrekia-midnight-ink);
     font-family: var(--font-inter), "Inter", system-ui, -apple-system, sans-serif;
     text-rendering: optimizeLegibility;
@@ -108,7 +111,7 @@ input[type="range"].entrekia-slider {
 }
 
 input[type="range"].entrekia-slider:focus-visible {
-  outline: 2px solid #0065ca;
+  outline: 2px solid var(--entrekia-accent-blue);
   outline-offset: 4px;
 }
 
@@ -118,8 +121,8 @@ input[type="range"].entrekia-slider::-webkit-slider-thumb {
   width: 22px;
   height: 22px;
   border-radius: 9999px;
-  background: #0065ca;
-  border: 3px solid #ffffff;
+  background: var(--entrekia-accent-blue);
+  border: 3px solid var(--entrekia-surface);
   box-shadow: 0 2px 8px rgba(0, 101, 202, 0.38);
   cursor: pointer;
   transition: transform 150ms ease-out;
@@ -133,8 +136,8 @@ input[type="range"].entrekia-slider::-moz-range-thumb {
   width: 22px;
   height: 22px;
   border-radius: 9999px;
-  background: #0065ca;
-  border: 3px solid #ffffff;
+  background: var(--entrekia-accent-blue);
+  border: 3px solid var(--entrekia-surface);
   box-shadow: 0 2px 8px rgba(0, 101, 202, 0.38);
   cursor: pointer;
   transition: transform 150ms ease-out;
@@ -195,10 +198,34 @@ html[data-locale-switching="true"] [data-locale-content] {
   }
 
   html,
+  html[data-theme="dark"] {
+    color-scheme: light !important;
+    --entrekia-surface-canvas: #FFFFFF;
+    --entrekia-surface: #FFFFFF;
+    --entrekia-surface-subtle: #F8FAFC;
+    --entrekia-surface-muted: #F1F5F9;
+    --entrekia-midnight-ink: #111A2B;
+    --entrekia-slate-body: #334155;
+    --entrekia-slate-muted: #475569;
+    --entrekia-slate-subtle: #64748B;
+    --entrekia-outline: #E2E8F0;
+    --entrekia-outline-strong: #CBD5E1;
+    --entrekia-accent-blue: #0065CA;
+    --entrekia-coral-danger: #DD4C4C;
+    --entrekia-ice-surface: #F0F7FF;
+    --entrekia-cream-surface: #FEF5EC;
+    --entrekia-mint-surface: #EBFCF4;
+    --entrekia-emerald-ink: #1D5743;
+    --entrekia-mint-ink: #0F766E;
+    --entrekia-mint-border: #A7F3D0;
+  }
+
+  html,
   body {
     height: auto !important;
     min-height: 0 !important;
     background: #ffffff !important;
+    color: #111a2b !important;
     overflow: visible !important;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;

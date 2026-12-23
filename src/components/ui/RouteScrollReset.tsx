@@ -1,20 +1,30 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { useLocale } from "next-intl";
 import { usePathname } from "@/i18n/navigation";
 import { LOCALE_SCROLL_RESTORE_KEY } from "@/lib/scrollytelling-bridge";
+import { syncThemeFromStorage } from "@/lib/theme";
+
+const useIsomorphicLayoutEffect =
+  typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
 /**
- * 1. Limpia de forma incondicional `html[data-locale-switching]` al asentarse un nuevo `locale`
+ * 1. Sincroniza `html[data-theme]` desde `localStorage` antes de pintar al montar o cambiar `locale`
+ *    (blinda React 19 Strict Mode y remounts de `[locale]` sin `setState` en efectos).
+ * 2. Limpia de forma incondicional `html[data-locale-switching]` al asentarse un nuevo `locale`
  *    (garantiza fade-in 0.72 -> 1 en 180ms incluso en rutas PPR con <Suspense> y Strict Mode).
- * 2. Resetea el scroll a `y = 0` de forma determinista al navegar entre rutas lógicas distintas
+ * 3. Resetea el scroll a `y = 0` de forma determinista al navegar entre rutas lógicas distintas
  *    (sin disparar reset al alternar solo de idioma `/` <-> `/en`).
  */
 export function RouteScrollReset() {
   const locale = useLocale();
   const pathname = usePathname();
   const prevPathnameRef = useRef<string | null>(null);
+
+  useIsomorphicLayoutEffect(() => {
+    syncThemeFromStorage();
+  }, [locale]);
 
   // Limpieza determinista del estado visual de cross-fade al montar/actualizar `locale`
   // Doble rAF: asegura que el primer frame del nuevo locale pinte en 0.72 y haga fade-in real a 1 en 180ms

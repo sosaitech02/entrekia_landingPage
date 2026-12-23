@@ -16,6 +16,7 @@ import { buttonVariants } from "@/components/ui/Button";
 import { LocaleSwitcher } from "@/components/ui/LocaleSwitcher";
 import { SmoothAnchorLink } from "@/components/ui/SmoothAnchorLink";
 import { StatusBadge } from "@/components/ui/StatusBadge";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { TrackingCode } from "@/components/ui/TrackingCode";
 import { getMockCourierData } from "@/data/mock-courier";
 import { Link } from "@/i18n/navigation";
@@ -73,15 +74,15 @@ export default async function DashboardPage() {
   return (
     <div className="flex min-h-screen flex-col bg-surface-subtle text-midnight-ink">
       {/* Barra superior unificada */}
-      <header className="sticky top-0 z-50 w-full border-b border-outline bg-white/95 backdrop-blur-md">
+      <header className="sticky top-0 z-50 w-full border-b border-outline bg-surface-canvas/92 backdrop-blur-md">
         <div className="relative mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-4">
             <SmoothAnchorLink
               href="/"
               ariaLabel={tCommon("homeAriaLabel")}
-              className="shrink-0 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2"
+              className="shrink-0 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue focus-visible:ring-offset-2"
             >
-              <EntrekiaLogo variant="light" size="md" showWordmark />
+              <EntrekiaLogo variant="auto" size="md" showWordmark />
             </SmoothAnchorLink>
             <span className="hidden rounded-full bg-cream-surface px-3 py-1 font-mono text-[11px] font-semibold text-brand-orange sm:inline-flex">
               {t("headerBadge")}
@@ -102,6 +103,7 @@ export default async function DashboardPage() {
             </Link>
             <div className="flex items-center gap-2">
               <LocaleSwitcher size="sm" />
+              <ThemeToggle size="sm" />
             </div>
             <Link
               href="/demo"

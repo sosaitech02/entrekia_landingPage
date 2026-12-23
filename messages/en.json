@@ -305,6 +305,13 @@
       "switchToEs": "Cambiar a Español",
       "switchToEn": "Switch to English"
     },
+    "themeSwitcher": {
+      "ariaLabel": "Toggle color theme",
+      "switchToDark": "Switch to dark mode",
+      "switchToLight": "Switch to light mode",
+      "darkLabel": "Dark",
+      "lightLabel": "Light"
+    },
     "copyCode": {
       "copy": "Copy code",
       "copied": "Copied",
